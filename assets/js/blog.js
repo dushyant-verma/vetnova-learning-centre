@@ -311,6 +311,27 @@
     });
   }
 
+  function getAuthorInitials(name) {
+    if (!name) return 'VN';
+    const clean = String(name).trim();
+    if (/^vetnova/i.test(clean)) return 'VN';
+    const parts = clean.split(/\s+/).filter(Boolean);
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function formatCardDate(dateStr) {
+    if (!dateStr) return '';
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  function formatReadTime(rt) {
+    const raw = String(rt || '6 min read').trim();
+    return raw.replace(/Min Read/i, 'min read');
+  }
+
   /**
    * Render published articles into the grid
    */
@@ -324,33 +345,38 @@
 
     gridContainer.innerHTML = blogs.map(blog => {
       const slug = encodeURIComponent(blog.slug || blog._id);
+      const articleUrl = `blog-single.html?slug=${slug}`;
       const catList = Array.isArray(blog.categories) && blog.categories.length > 0
         ? blog.categories
-        : [blog.category || 'CLINICAL SKILLS'];
-      const authorImg = blog.authorImage || 'assets/images/blog/blog-author-amit.webp';
-      const coverImg = blog.image || 'assets/images/hero-veterinary-training.webp';
+        : [blog.category || 'Clinical Skills'];
+      const primaryCat = formatCategoryDisplayName(catList[0]);
+      const authorName = blog.author || 'VetNova Advisory Team';
+      const authorImg = blog.authorImage || '';
+      const initials = getAuthorInitials(authorName);
+      const coverImg = blog.image || '';
+      const dateStr = formatCardDate(blog.publishedAt || blog.createdAt);
+      const readTimeStr = formatReadTime(blog.readTime || '6 min read');
+      const metaLine = dateStr ? `${dateStr} · ${readTimeStr}` : readTimeStr;
 
       return `
-        <div class="blog-card" data-id="${escapeHtml(blog._id || '')}" data-slug="${escapeHtml(blog.slug || '')}">
+        <div class="blog-card" data-id="${escapeHtml(blog._id || '')}" data-slug="${escapeHtml(blog.slug || '')}" onclick="if(!event.target.closest('a')) window.location.href='${articleUrl}';">
           <div class="blog-card-media">
-            <img src="${escapeHtml(coverImg)}"
-              onerror="this.onerror=null; this.src='assets/images/hero-veterinary-training.webp';"
-              alt="${escapeHtml(blog.title)}" loading="lazy" decoding="async" />
+            <span class="blog-card-category-badge">${escapeHtml(primaryCat)}</span>
+            ${coverImg ? `<img src="${escapeHtml(coverImg)}" onerror="this.style.display='none';" alt="${escapeHtml(blog.title)}" loading="lazy" decoding="async" />` : ''}
           </div>
           <div class="blog-card-body">
-            <div class="post-meta">
-              ${catList.map(c => `<span class="post-category-badge">${escapeHtml(c.toUpperCase())}</span>`).join(' ')}
-              <span>${escapeHtml(blog.readTime || '8 Min Read')}</span>
-            </div>
-            <h3><a href="blog-single.html?slug=${slug}">${escapeHtml(blog.title)}</a></h3>
+            <div class="blog-card-meta-line">${escapeHtml(metaLine)}</div>
+            <h3><a href="${articleUrl}">${escapeHtml(blog.title)}</a></h3>
             <p>${escapeHtml(blog.excerpt || '')}</p>
-            <div class="post-author" style="margin-top: auto;">
-              <img src="${escapeHtml(authorImg)}"
-                onerror="this.onerror=null; this.src='assets/images/blog/blog-author-amit.webp';"
-                alt="${escapeHtml(blog.author || 'VetNova Advisory Team')}" loading="lazy" decoding="async" />
-              <div class="post-author-info">
-                <strong>${escapeHtml(blog.author || 'VetNova Advisory Team')}</strong>
+            <div class="blog-card-footer">
+              <div class="blog-card-author">
+                <div class="blog-card-avatar">
+                  ${authorImg ? `<img src="${escapeHtml(authorImg)}" onerror="this.remove();" alt="${escapeHtml(authorName)}" loading="lazy" decoding="async" />` : ''}
+                  <span>${escapeHtml(initials)}</span>
+                </div>
+                <span class="blog-card-author-name">${escapeHtml(authorName)}</span>
               </div>
+              <a href="${articleUrl}" class="blog-card-read-link">Read <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </div>
         </div>

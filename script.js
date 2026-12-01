@@ -3782,71 +3782,78 @@ async function initProgramFilters() {
           // Duration & Course Length from CMS/dataset
           const durationVal = p.duration || '3 Days';
           const courseLengthVal = p.dailyDuration || p.courseLength || p.trainingSchedule || p.availability || '8 Hours / Day';
+          const totalDurationVal = p.totalDuration || '';
 
-          // Program link, syllabus URL & Level badge based on active level
-          let viewSyllabusUrl = `${progUrl}#syllabus`;
-          let viewSyllabusText = 'Syllabus';
+          const formatShortDuration = (str) => {
+            if (!str) return '';
+            const dayMatch = String(str).match(/(\d+)\s*days?/i);
+            if (dayMatch) return `${dayMatch[1]} days`;
+            return String(str).trim();
+          };
+          const formatShortDaily = (str) => {
+            if (!str) return '';
+            const hrMatch = String(str).match(/(\d+)\s*(?:hours?|hrs?)\s*(?:\/|per)?\s*day/i);
+            if (hrMatch) return `${hrMatch[1]} hrs/day`;
+            return String(str).trim();
+          };
+          const computeTotalHours = (durStr, dailyStr, explicitTotal) => {
+            if (explicitTotal) return String(explicitTotal).trim();
+            const dMatch = String(durStr || '').match(/(\d+)\s*days?/i);
+            const hMatch = String(dailyStr || '').match(/(\d+)\s*(?:hours?|hrs?)/i);
+            if (dMatch && hMatch) {
+              const total = parseInt(dMatch[1], 10) * parseInt(hMatch[1], 10);
+              if (!Number.isNaN(total) && total > 0) return `${total} hrs total`;
+            }
+            return '';
+          };
+
+          const shortDuration = formatShortDuration(durationVal);
+          const shortDaily = formatShortDaily(courseLengthVal);
+          const computedTotal = computeTotalHours(durationVal, courseLengthVal, totalDurationVal);
+
+          const durationBadgesHtml = [
+            shortDuration ? `<span class="meta-item"><i class="fa-regular fa-calendar"></i> ${shortDuration}</span>` : '',
+            shortDaily ? `<span class="meta-item"><i class="fa-regular fa-clock"></i> ${shortDaily}</span>` : '',
+            computedTotal ? `<span class="meta-item"><i class="fa-regular fa-hourglass"></i> ${computedTotal}</span>` : ''
+          ].filter(Boolean).join('');
 
           let activeLevelName = 'Foundation';
-          let activeBadgeClass = 'badge-foundation';
-          let activeIcon = 'fa-seedling';
-
           if (levelFilter === 'intermediate') {
             activeLevelName = 'Intermediate';
-            activeBadgeClass = 'badge-intermediate';
-            activeIcon = 'fa-chart-line';
-            viewSyllabusUrl = `${progUrl}?level=intermediate#syllabus`;
           } else if (levelFilter === 'advanced') {
             activeLevelName = 'Advanced';
-            activeBadgeClass = 'badge-advanced';
-            activeIcon = 'fa-award';
-            viewSyllabusUrl = `${progUrl}?level=advanced#syllabus`;
           } else if (levelFilter === 'foundation' || levelFilter === 'beginner') {
             activeLevelName = 'Foundation';
-            activeBadgeClass = 'badge-foundation';
-            activeIcon = 'fa-seedling';
-            viewSyllabusUrl = `${progUrl}?level=foundation#syllabus`;
           } else {
-            // "all" levels selected: show 3-level badge
-            activeLevelName = 'Foundation • Interm. • Adv.';
-            activeBadgeClass = 'badge-foundation';
-            activeIcon = 'fa-graduation-cap';
-            viewSyllabusUrl = `${progUrl}#syllabus`;
+            activeLevelName = '3 Learning Levels';
           }
 
-          const levelBadgesHTML = `
-            <div class="card-level-badges">
-              <span class="level-badge ${activeBadgeClass} active"><i class="fa-solid ${activeIcon}"></i> ${activeLevelName}</span>
-            </div>
-          `;
+          const isPopular = Boolean(p.isPopular || p.popular || p.isFeatured);
+          const topBadgeText = isPopular ? 'Popular track' : categoryBadge;
+          const topBadgeHtml = topBadgeText
+            ? `<span class="program-card-badge">${topBadgeText}</span>`
+            : '';
 
+          const demandText = p.popularityLabel || p.demandLabel || (isPopular ? 'In high demand' : activeLevelName);
+          const demandIcon = isPopular ? 'fa-regular fa-star' : 'fa-regular fa-bookmark';
           const exploreUrl = `${progUrl}#hero`;
 
           return `
             <div class="program-card" data-order="${orderNum}" data-slug="${p.slug || ''}" data-category="${p.category || ''}">
-              <div class="program-card-media" style="position: relative;">
-                <div class="card-grade-badge-wrap" style="position: absolute; top: 12px; left: 12px; z-index: 2;">
-                  <span class="badge-grade-pill" style="background: rgba(15, 45, 74, 0.9); color: #fff;">${categoryBadge}</span>
-                </div>
-                <img src="${pImg}" alt="${programTitle}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='assets/images/programs/program-skill-up.webp';" />
+              <div class="program-card-media">
+                ${topBadgeHtml}
+                ${pImg ? `<img src="${pImg}" alt="${programTitle}" loading="lazy" decoding="async" onerror="this.style.display='none';" />` : ''}
               </div>
               <div class="program-card-body">
-                ${levelBadgesHTML}
                 <h3 class="program-card-title"><a href="${exploreUrl}">${programTitle}</a></h3>
                 <p class="program-card-desc">${p.description || ''}</p>
                 <div class="program-card-meta">
-                  <div class="meta-item"><i class="fa-solid fa-clock text-teal"></i> <strong>Duration:</strong> ${durationVal}</div>
-                  <div class="meta-item"><i class="fa-solid fa-calendar-check text-teal"></i> <strong>Daily Duration:</strong> ${courseLengthVal}</div>
+                  ${durationBadgesHtml}
                 </div>
                 <div class="program-card-footer">
-                  <div class="program-card-price-row">
-                    <span class="program-card-price-tag" style="color: var(--teal); font-weight: 700;">
-                      <i class="fa-solid fa-award"></i> Practical Certificate
-                    </span>
-                  </div>
                   <div class="program-card-actions">
-                    <a class="btn btn-outline btn-sm" href="${viewSyllabusUrl}">${viewSyllabusText} <i class="fa-solid fa-arrow-right"></i></a>
-                    <a href="${exploreUrl}" class="btn btn-primary btn-sm">Explore</a>
+                    <span class="program-demand-indicator"><i class="${demandIcon}"></i> ${demandText}</span>
+                    <a href="${exploreUrl}" class="btn program-explore-btn">Explore program <i class="fa-solid fa-arrow-right"></i></a>
                   </div>
                 </div>
               </div>
@@ -4275,18 +4282,19 @@ function updateRelatedPrograms(activeTrack) {
     <div class="program-card related-card" data-track="${item.track}" onclick="window.location.href='${item.href}';">
       <div class="program-card-media">
         <span class="program-card-badge ${item.track === 'emergency' ? 'emergency' : ''}">${item.badge}</span>
-        <img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async" />
+        <img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async" onerror="this.style.display='none';" />
       </div>
       <div class="program-card-body">
         <h3 class="program-card-title"><a href="${item.href}">${item.title}</a></h3>
         <p class="program-card-desc">${item.desc}</p>
         <div class="program-card-meta">
-          <div class="meta-item"><i class="fa-solid fa-clock text-teal"></i> <strong>Duration:</strong> ${item.duration || '3 Days'}</div>
-          <div class="meta-item"><i class="fa-solid fa-calendar-check text-teal"></i> <strong>Daily Duration:</strong> ${item.dailyDuration || item.courseLength || '8 Hours / Day'}</div>
+          <span class="meta-item"><i class="fa-regular fa-calendar"></i> 3 days</span>
+          <span class="meta-item"><i class="fa-regular fa-clock"></i> 8 hrs/day</span>
+          <span class="meta-item"><i class="fa-regular fa-hourglass"></i> 24 hrs total</span>
         </div>
         <div class="program-card-footer">
-          <div class="program-card-actions" style="display: flex; width: 100%; justify-content: flex-end;">
-            <a class="btn btn-outline btn-sm" href="${item.href}">Explore <i class="fa-solid fa-arrow-right"></i></a>
+          <div class="program-card-actions">
+            <a class="btn program-explore-btn" href="${item.href}">Explore program <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </div>
       </div>
@@ -4405,12 +4413,17 @@ function initPopularCoursesFilter() {
           };
         }
         if (liveP.duration) {
+          const dMatch = String(liveP.duration).match(/(\d+)\s*days?/i);
+          const durLabel = dMatch ? `${dMatch[1]} days` : liveP.duration;
           const durEl = card.querySelector('.popular-course-meta-bar .popular-course-meta-item:first-child');
-          if (durEl) durEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${liveP.duration}`;
+          if (durEl) durEl.innerHTML = `<i class="fa-regular fa-calendar"></i> ${durLabel}`;
         }
-        if (liveP.availability) {
+        if (liveP.availability || liveP.dailyDuration || liveP.courseLength) {
+          const dailyRaw = liveP.dailyDuration || liveP.courseLength || liveP.availability;
+          const hMatch = String(dailyRaw).match(/(\d+)\s*(?:hours?|hrs?)/i);
+          const dailyLabel = hMatch ? `${hMatch[1]} hrs/day` : dailyRaw;
           const availEl = card.querySelector('.popular-course-meta-bar .popular-course-meta-item:nth-child(2)');
-          if (availEl) availEl.innerHTML = `<i class="fa-solid fa-calendar-check text-teal"></i> ${liveP.availability}`;
+          if (availEl) availEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${dailyLabel}`;
         }
       }
     });
@@ -4427,29 +4440,34 @@ function initPopularCoursesFilter() {
         newCard.style.opacity = '0';
 
         const progUrl = liveP.slug.endsWith('.html') ? liveP.slug : `${liveP.slug}.html`;
-        const highlightsHtml = (liveP.learningOutcomes && liveP.learningOutcomes.length > 0)
-          ? liveP.learningOutcomes.slice(0, 2).map(h => `<li class="popular-course-highlight-item"><i class="fa-solid fa-check"></i> ${h}</li>`).join('')
-          : `<li class="popular-course-highlight-item"><i class="fa-solid fa-check"></i> Supervised clinical execution</li><li class="popular-course-highlight-item"><i class="fa-solid fa-check"></i> Verified competency certificate</li>`;
+
+        const durRaw = liveP.duration || '3 Days';
+        const dailyRaw = liveP.dailyDuration || liveP.courseLength || liveP.availability || '8 Hours / Day';
+        const dMatch = String(durRaw).match(/(\d+)\s*days?/i);
+        const hMatch = String(dailyRaw).match(/(\d+)\s*(?:hours?|hrs?)/i);
+        const durLabel = dMatch ? `${dMatch[1]} days` : durRaw;
+        const dailyLabel = hMatch ? `${hMatch[1]} hrs/day` : dailyRaw;
+        const totalLabel = (dMatch && hMatch) ? `${parseInt(dMatch[1], 10) * parseInt(hMatch[1], 10)} hrs total` : '';
+        const topBadge = (liveP.isPopular || liveP.popular || liveP.isFeatured)
+          ? 'Popular track'
+          : (liveP.category || 'Clinical').split(' ')[0];
 
         newCard.innerHTML = `
           <div class="popular-course-image-frame">
-            <img src="${liveP.image || 'assets/images/programs/program-skill-up.webp'}" alt="${liveP.title}" class="popular-course-image" loading="lazy" decoding="async" />
-            <span class="popular-course-badge">${(liveP.category || 'Clinical').split(' ')[0]}</span>
+            <img src="${liveP.image || 'assets/images/programs/program-skill-up.webp'}" alt="${liveP.title}" class="popular-course-image" loading="lazy" decoding="async" onerror="this.style.display='none';" />
+            <span class="popular-course-badge">${topBadge}</span>
           </div>
           <div class="popular-course-body">
             <div class="popular-course-meta-bar">
-              <span class="popular-course-meta-item"><i class="fa-regular fa-clock"></i> ${liveP.duration || '3 Days'}</span>
-              <span class="popular-course-meta-item"><i class="fa-solid fa-calendar-check text-teal"></i> ${liveP.dailyDuration || liveP.courseLength || liveP.availability || '8 Hours / Day'}</span>
-              <span class="popular-course-level-tag">Accredited</span>
+              <span class="popular-course-meta-item"><i class="fa-regular fa-calendar"></i> ${durLabel}</span>
+              <span class="popular-course-meta-item"><i class="fa-regular fa-clock"></i> ${dailyLabel}</span>
+              ${totalLabel ? `<span class="popular-course-meta-item"><i class="fa-regular fa-hourglass"></i> ${totalLabel}</span>` : ''}
             </div>
             <h3 class="popular-course-card-title">${liveP.title}</h3>
             <p class="popular-course-card-desc">${liveP.shortDescription || liveP.description || ''}</p>
-            <ul class="popular-course-highlights">
-              ${highlightsHtml}
-            </ul>
             <div class="popular-course-card-actions">
               <a class="popular-course-btn popular-course-btn-outline popular-course-btn-sm" href="${progUrl}" data-action="enquire" data-program="${liveP.title}">Enquire</a>
-              <a class="popular-course-btn popular-course-btn-primary popular-course-btn-sm" href="${progUrl}">Explore</a>
+              <a class="popular-course-btn popular-course-btn-primary popular-course-btn-sm" href="${progUrl}">Explore program <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </div>
         `;

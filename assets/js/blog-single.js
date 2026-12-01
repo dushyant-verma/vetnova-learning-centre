@@ -394,27 +394,41 @@ async function loadRelatedArticles(currentBlog) {
 
   if (relatedSection) relatedSection.style.display = '';
 
-  relatedContainer.innerHTML = related.map(b => `
-    <div class="blog-card" data-category="${escapeHtml(b.category || '')}">
-      <div class="blog-card-media">
-        <img src="${escapeHtml(b.image || 'assets/images/hero-veterinary-training.webp')}" alt="${escapeHtml(b.title)}" loading="lazy" decoding="async" />
-      </div>
-      <div class="blog-card-body">
-        <div class="post-meta">
-          <span class="post-category-badge">${escapeHtml((b.category || 'CLINICAL').toUpperCase())}</span>
-          <span>${escapeHtml(b.readTime || '5 Min Read')}</span>
+  relatedContainer.innerHTML = related.map(b => {
+    const articleUrl = `blog-single.html?slug=${encodeURIComponent(b.slug || b._id)}`;
+    const catName = (b.category || 'Clinical skills').replace(/-/g, ' ');
+    const catDisplay = catName.charAt(0).toUpperCase() + catName.slice(1).toLowerCase();
+    const authorName = b.author || 'VetNova Advisory Team';
+    const initials = /^vetnova/i.test(authorName) ? 'VN' : authorName.split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase();
+    const d = b.publishedAt || b.createdAt ? new Date(b.publishedAt || b.createdAt) : null;
+    const dateStr = d && !isNaN(d.getTime()) ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    const readTimeStr = String(b.readTime || '5 min read').replace(/Min Read/i, 'min read');
+    const metaLine = dateStr ? `${dateStr} · ${readTimeStr}` : readTimeStr;
+
+    return `
+      <div class="blog-card" data-category="${escapeHtml(b.category || '')}" onclick="if(!event.target.closest('a')) window.location.href='${articleUrl}';">
+        <div class="blog-card-media">
+          <span class="blog-card-category-badge">${escapeHtml(catDisplay)}</span>
+          ${b.image ? `<img src="${escapeHtml(b.image)}" onerror="this.style.display='none';" alt="${escapeHtml(b.title)}" loading="lazy" decoding="async" />` : ''}
         </div>
-        <h3><a href="blog-single.html?slug=${encodeURIComponent(b.slug || b._id)}">${escapeHtml(b.title)}</a></h3>
-        <p>${escapeHtml(b.excerpt || '')}</p>
-        <div class="post-author" style="margin-top: auto;">
-          <img src="${escapeHtml(b.authorImage || 'assets/images/blog/blog-author-amit.webp')}" alt="VetNova Advisory Team" loading="lazy" decoding="async" />
-          <div class="post-author-info">
-            <strong>VetNova Advisory Team</strong>
+        <div class="blog-card-body">
+          <div class="blog-card-meta-line">${escapeHtml(metaLine)}</div>
+          <h3><a href="${articleUrl}">${escapeHtml(b.title)}</a></h3>
+          <p>${escapeHtml(b.excerpt || '')}</p>
+          <div class="blog-card-footer">
+            <div class="blog-card-author">
+              <div class="blog-card-avatar">
+                ${b.authorImage ? `<img src="${escapeHtml(b.authorImage)}" onerror="this.remove();" alt="${escapeHtml(authorName)}" loading="lazy" decoding="async" />` : ''}
+                <span>${escapeHtml(initials)}</span>
+              </div>
+              <span class="blog-card-author-name">${escapeHtml(authorName)}</span>
+            </div>
+            <a href="${articleUrl}" class="blog-card-read-link">Read <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </div>
       </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 function renderNotFoundState() {
