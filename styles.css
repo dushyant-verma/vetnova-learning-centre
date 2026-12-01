@@ -11926,8 +11926,8 @@ section#faq .container {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  background-color: #0F6F56 !important;
-  border: 1px solid #0F6F56 !important;
+  background-color: #0CA8A3 !important;
+  border: 1px solid #0CA8A3 !important;
   color: #FFFFFF !important;
   text-decoration: none;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
@@ -11935,11 +11935,11 @@ section#faq .container {
 
 .program-card-actions .btn:hover,
 .program-card-actions .program-explore-btn:hover {
-  background-color: #0C5945 !important;
-  border-color: #0C5945 !important;
+  background-color: #098E8A !important;
+  border-color: #098E8A !important;
   color: #FFFFFF !important;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(15, 111, 86, 0.26);
+  box-shadow: 0 4px 12px rgba(12, 168, 163, 0.28);
 }
 
 .program-card-actions .btn i,
@@ -13747,14 +13747,14 @@ section#faculty-experts,
 }
 
 .popular-course-card-actions .popular-course-btn-primary {
-  background: #0F6F56;
-  border-color: #0F6F56;
+  background: #0CA8A3;
+  border-color: #0CA8A3;
   color: #FFFFFF;
 }
 
 .popular-course-card-actions .popular-course-btn-primary:hover {
-  background: #0C5945;
-  border-color: #0C5945;
+  background: #098E8A;
+  border-color: #098E8A;
   color: #FFFFFF;
 }
 
