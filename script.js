@@ -1127,12 +1127,6 @@ function initProgramFinder() {
       levelName: 'Advanced',
       levelBadge: 'Advanced Level Program',
       defaultCategory: 'Advanced'
-    },
-    'pet-owner': {
-      name: 'pet owner',
-      levelName: 'First aid',
-      levelBadge: 'First Aid Workshop Program',
-      defaultCategory: 'First Aid'
     }
   };
 
@@ -1487,85 +1481,6 @@ function initProgramFinder() {
           url: 'oncology.html'
         }
       ]
-    },
-
-    'pet-owner': {
-      'surgery': [
-        {
-          title: 'Pet First Aid & Wound Management Workshop',
-          level: 'First Aid Workshop',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Enrolling Now',
-          url: 'emergency-medicine.html'
-        }
-      ],
-      'orthopaedics': [
-        {
-          title: 'Pet Trauma, Bandaging & Safe Handling',
-          level: 'First Aid Workshop',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'emergency-medicine.html'
-        }
-      ],
-      'imaging': [
-        {
-          title: 'Pet Emergency Triage & First Aid',
-          level: 'First Aid Workshop',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Enrolling Now',
-          url: 'emergency-medicine.html'
-        }
-      ],
-      'emergency': [
-        {
-          title: 'Pet CPR, Choking & Emergency Life Support',
-          level: 'First Aid Workshop',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Enrolling Now',
-          url: 'emergency-medicine.html'
-        },
-        {
-          title: 'Pet Emergency & Critical Care Workshop',
-          level: 'First Aid Workshop',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'emergency-medicine.html'
-        }
-      ],
-      'medicine': [
-        {
-          title: 'Pet Poisoning, Toxin & Home Emergency Care',
-          level: 'First Aid Workshop',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Enrolling Now',
-          url: 'emergency-medicine.html'
-        }
-      ],
-      'default': [
-        {
-          title: 'Pet CPR, Choking & Emergency Life Support',
-          level: 'First Aid Workshop',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Enrolling Now',
-          url: 'emergency-medicine.html'
-        },
-        {
-          title: 'Pet Emergency & Critical Care Workshop',
-          level: 'First Aid Workshop',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'emergency-medicine.html'
-        }
-      ]
     }
   };
 
@@ -1655,40 +1570,16 @@ function initProgramFinder() {
     });
 
     if (step3Title) {
-      if (currentRole === 'pet-owner') {
-        step3Title.textContent = 'Step 3 · Your matches (pet owner + first aid)';
-      } else if (currentInterests.has('not-sure') || interestNames.length === 0) {
+      if (currentInterests.has('not-sure') || interestNames.length === 0) {
         step3Title.textContent = `Step 3 · Your matches (${meta.name} + all tracks)`;
       } else {
         step3Title.textContent = `Step 3 · Your matches (${meta.name} + ${interestNames.join(', ')})`;
       }
     }
 
-    // Resolve matching programs
+    // Resolve matching veterinary programs
     let results = [];
-    if (currentRole === 'pet-owner') {
-      const petPool = finderDatabase['pet-owner'];
-      const addedTitles = new Set();
-      if (currentInterests.has('not-sure') || currentInterests.size === 0) {
-        petPool['default'].forEach(p => {
-          results.push(p);
-          addedTitles.add(p.title.toLowerCase());
-        });
-      } else {
-        currentInterests.forEach(intKey => {
-          const list = petPool[intKey] || petPool['default'] || [];
-          list.forEach(p => {
-            if (!addedTitles.has(p.title.toLowerCase())) {
-              results.push(p);
-              addedTitles.add(p.title.toLowerCase());
-            }
-          });
-        });
-      }
-      if (results.length === 0) {
-        results = petPool['default'] || [];
-      }
-    } else {
+    {
       const rolePool = finderDatabase[currentRole] || {};
       const addedTitles = new Set();
 

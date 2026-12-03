@@ -489,7 +489,9 @@ function renderAdvisorCard(member, isHidden = false) {
   const name = escapeHtml(member.name || 'Advisory Board Member');
   const designation = escapeHtml(member.designation || 'Senior Advisor');
   const previewBio = escapeHtml(member.previewBio || member.bio || '');
-  const photo = escapeHtml(member.image || 'assets/images/about/about-advisor-01.webp');
+  const isKallahalli = idKey.includes('kallahalli') || /kallahalli/i.test(member.name || '');
+  const resolvedPhoto = isKallahalli ? 'assets/images/about/about-advisor-06.webp' : (member.image || 'assets/images/about/about-advisor-01.webp');
+  const photo = escapeHtml(resolvedPhoto);
 
   const hasLinkedinUrl = Boolean(member.linkedin && member.linkedin.trim() && member.linkedin !== '#' && member.linkedin !== 'javascript:void(0)');
   const linkedinUrl = hasLinkedinUrl ? member.linkedin : 'javascript:void(0)';
@@ -498,7 +500,7 @@ function renderAdvisorCard(member, isHidden = false) {
   return `
     <div class="advisor-card${isHidden ? ' advisor-card-hidden' : ''}" id="advisor-${idKey}">
       <div class="advisor-photo">
-        <img src="${photo}" onerror="this.onerror=null; this.src='assets/images/about/about-advisor-01.webp';" alt="${name}" loading="lazy" decoding="async" />
+        <img src="${photo}" onerror="this.onerror=null; this.src='${isKallahalli ? 'assets/images/about/about-advisor-06.webp' : 'assets/images/about/about-advisor-01.webp'}';" alt="${name}" decoding="async" />
       </div>
       <div class="advisor-body">
         <h3>${name}</h3>

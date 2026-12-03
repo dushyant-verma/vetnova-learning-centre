@@ -128,7 +128,7 @@
     "Gawadewadi – Wagholi, Pune": "गावडेवाड़ी – वाघोली, पुणे",
     "Empowering Veterinary Professionals Through Practical Clinical Excellence.": "व्यावहारिक क्लिनिकल उत्कृष्टता के माध्यम से पशु चिकित्सा पेशेवरों को सशक्त बनाना।",
     "Learn • Practice • Lead": "सीखें • अभ्यास करें • नेतृत्व करें",
-    "Pune's premier practical veterinary learning centre, empowering veterinarians, nurses, and pet professionals with hands-on clinical skills, expert faculty mentorship, and verified skill competency certifications.": "पुणे का प्रमुख व्यावहारिक पशु चिकित्सा शिक्षण केंद्र, जो पशु चिकित्सकों, नर्सों और पेशेवरों को हैंड्स-ऑन क्लिनिकल कौशल, विशेषज्ञ संकाय मेंटरशिप और सत्यापित कौशल प्रमाणन के साथ सशक्त बनाता है।",
+    "India's premier practical veterinary learning centre, empowering veterinarians, nurses, and pet professionals with hands-on clinical skills, expert faculty mentorship, and verified skill competency certifications.": "भारत का प्रमुख व्यावहारिक पशु चिकित्सा शिक्षण केंद्र, जो पशु चिकित्सकों, नर्सों और पेशेवरों को हैंड्स-ऑन क्लिनिकल कौशल, विशेषज्ञ संकाय मेंटरशिप और सत्यापित कौशल प्रमाणन के साथ सशक्त बनाता है।",
     "ADMISSIONS OPEN 2026": "प्रवेश प्रारंभ 2026",
     "Ready to Build Your Veterinary Career?": "क्या आप अपना पशु चिकित्सा करियर संवारने के लिए तैयार हैं?",
     "Join India's practical-first veterinary training institute and gain hands-on clinical confidence through structured programs.": "भारत के व्यावहारिक पशु चिकित्सा प्रशिक्षण संस्थान से जुड़ें और संरचित कार्यक्रमों के माध्यम से क्लिनिकल आत्मविश्वास हासिल करें।",

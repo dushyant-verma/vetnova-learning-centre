@@ -432,9 +432,9 @@
               </div>
             </div> -->
 
-            <!-- 5. Pet Owners & NGO Rescuers -->
+            <!-- 5. Pet Owners & NGO Rescuers (Separate Category) -->
             <div class="path-card persona-card-pet-owner">
-              <span class="tag tag-pet-owner"><i class="fa-solid fa-paw"></i> Pet Owners &amp; Volunteers</span>
+              <span class="tag tag-pet-owner"><i class="fa-solid fa-paw"></i> Separate Category · Pet First Aid</span>
               <div class="photo">
                 <img src="assets/vet_selector_petcare_card.webp"
                   alt="Indian veterinary instructor teaching pet first aid" />
@@ -443,7 +443,7 @@
                 <h3>Pet Owners &amp; Rescuers</h3>
                 <p>Know what to do in a pet emergency. Simple, hands-on workshops on first aid, choking, CPR and safe
                   handling.</p>
-                <a class="link link-pet-owner" href="emergency-medicine.html">Join Pet First Aid Workshop <i
+                <a class="link link-pet-owner" href="/for/pet-owners">Explore Pet First Aid Workshops <i
                     class="fa-solid fa-chevron-right"></i></a>
               </div>
             </div>
@@ -507,13 +507,6 @@
                   <strong class="role-name">Specialist</strong>
                   <span class="role-level">Advanced</span>
                   <span class="role-meta">5+ yrs</span>
-                </button>
-
-                <!-- Role 4: Pet Owner -->
-                <button type="button" class="finder-role-card" data-role="pet-owner" role="radio" aria-checked="false">
-                  <strong class="role-name">Pet owner</strong>
-                  <span class="role-level">First aid</span>
-                  <span class="role-meta">Goes to workshop</span>
                 </button>
               </div>
 
@@ -619,6 +612,65 @@
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Practical Training Batches (Unified Tabs) -->
+      <section class="section soft" id="practical-batches">
+        <div id="upcoming-batches"></div>
+        <div id="ongoing-batches"></div>
+        <div class="container">
+          <div class="section-head center">
+            <span class="eyebrow"><i class="fa-solid fa-calendar-days"></i> BATCH CALENDAR</span>
+            <h2>Practical Training Batches</h2>
+            <p>Explore upcoming intakes and connect with us about ongoing practical training programs.</p>
+          </div>
+
+          <!-- Tab Navigation Controls -->
+          <div class="batch-tabs-wrapper">
+            <div class="batch-tabs-nav" role="tablist" aria-label="Batch Schedule Selection">
+              <button type="button" class="batch-tab-btn active" id="tab-upcoming-batches" role="tab"
+                aria-selected="true" aria-controls="panel-upcoming-batches" tabindex="0">
+                <i class="fa-solid fa-calendar-check"></i> Upcoming Batches
+              </button>
+              <button type="button" class="batch-tab-btn" id="tab-ongoing-batches" role="tab" aria-selected="false"
+                aria-controls="panel-ongoing-batches" tabindex="0">
+                <i class="fa-solid fa-circle-play"></i> Ongoing Batches
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab Panels Container -->
+          <div class="batch-tab-panels">
+            <!-- TAB 1: Upcoming Batches (Active by default) -->
+            <div class="batch-tab-panel active" id="panel-upcoming-batches" role="tabpanel"
+              aria-labelledby="tab-upcoming-batches">
+              <div
+                style="background-color: var(--white); border-radius: var(--radius-xl); border: 1px solid #e2e8f0; padding: 48px 24px; text-align: center; box-shadow: var(--soft-shadow);">
+                <i class="fa-solid fa-spinner fa-spin fa-2x"
+                  style="color: var(--teal, #12c7c1); margin-bottom: 12px;"></i>
+                <p style="font-size: 15px; color: #64748b; margin: 0; font-weight: 500;">Loading training batch
+                  schedules...</p>
+              </div>
+            </div>
+
+            <!-- TAB 2: Ongoing Batches -->
+            <div class="batch-tab-panel" id="panel-ongoing-batches" role="tabpanel"
+              aria-labelledby="tab-ongoing-batches" style="display: none;">
+              <div
+                style="background-color: var(--white); border-radius: var(--radius-xl); border: 1px solid #e2e8f0; padding: 48px 24px; text-align: center; box-shadow: var(--soft-shadow);">
+                <i class="fa-solid fa-spinner fa-spin fa-2x"
+                  style="color: var(--teal, #12c7c1); margin-bottom: 12px;"></i>
+                <p style="font-size: 15px; color: #64748b; margin: 0; font-weight: 500;">Loading ongoing batches...</p>
+              </div>
+            </div>
+          </div>
+          <p style="margin: 16px 0 0; text-align: center; font-size: 14px; color: var(--muted, #64748b);">
+            Looking to enquire about active workshop observer seats or custom scheduling?
+            <a href="contact.html#contact-form"
+              style="color: var(--teal, #12c7c1); font-weight: 600; text-decoration: underline; margin-left: 4px;">Contact
+              Us <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i></a>
+          </p>
         </div>
       </section>
 
@@ -1013,67 +1065,6 @@
         </div>
       </section>
 
-      <!-- SECTION: Practical Training Batches (Unified Tabs) -->
-      <section class="section soft" id="practical-batches">
-        <div id="upcoming-batches"></div>
-        <div id="ongoing-batches"></div>
-        <div class="container">
-          <div class="section-head center">
-            <span class="eyebrow"><i class="fa-solid fa-calendar-days"></i> BATCH CALENDAR</span>
-            <h2>Practical Training Batches</h2>
-            <p>Explore upcoming intakes and connect with us about ongoing practical training programs.</p>
-          </div>
-
-          <!-- Tab Navigation Controls -->
-          <div class="batch-tabs-wrapper">
-            <div class="batch-tabs-nav" role="tablist" aria-label="Batch Schedule Selection">
-              <button type="button" class="batch-tab-btn active" id="tab-upcoming-batches" role="tab"
-                aria-selected="true" aria-controls="panel-upcoming-batches" tabindex="0">
-                <i class="fa-solid fa-calendar-check"></i> Upcoming Batches
-              </button>
-              <button type="button" class="batch-tab-btn" id="tab-ongoing-batches" role="tab" aria-selected="false"
-                aria-controls="panel-ongoing-batches" tabindex="0">
-                <i class="fa-solid fa-circle-play"></i> Ongoing Batches
-              </button>
-            </div>
-          </div>
-
-          <!-- Tab Panels Container -->
-          <div class="batch-tab-panels">
-            <!-- TAB 1: Upcoming Batches (Active by default) -->
-            <div class="batch-tab-panel active" id="panel-upcoming-batches" role="tabpanel"
-              aria-labelledby="tab-upcoming-batches">
-              <div
-                style="background-color: var(--white); border-radius: var(--radius-xl); border: 1px solid #e2e8f0; padding: 48px 24px; text-align: center; box-shadow: var(--soft-shadow);">
-                <i class="fa-solid fa-spinner fa-spin fa-2x"
-                  style="color: var(--teal, #12c7c1); margin-bottom: 12px;"></i>
-                <p style="font-size: 15px; color: #64748b; margin: 0; font-weight: 500;">Loading training batch
-                  schedules...</p>
-              </div>
-            </div>
-
-            <!-- TAB 2: Ongoing Batches -->
-            <div class="batch-tab-panel" id="panel-ongoing-batches" role="tabpanel"
-              aria-labelledby="tab-ongoing-batches" style="display: none;">
-              <div
-                style="background-color: var(--white); border-radius: var(--radius-xl); border: 1px solid #e2e8f0; padding: 48px 24px; text-align: center; box-shadow: var(--soft-shadow);">
-                <i class="fa-solid fa-spinner fa-spin fa-2x"
-                  style="color: var(--teal, #12c7c1); margin-bottom: 12px;"></i>
-                <p style="font-size: 15px; color: #64748b; margin: 0; font-weight: 500;">Loading ongoing batches...</p>
-              </div>
-            </div>
-          </div>
-          <p style="margin: 16px 0 0; text-align: center; font-size: 14px; color: var(--muted, #64748b);">
-            Looking to enquire about active workshop observer seats or custom scheduling?
-            <a href="contact.html#contact-form"
-              style="color: var(--teal, #12c7c1); font-weight: 600; text-decoration: underline; margin-left: 4px;">Contact
-              Us <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i></a>
-          </p>
-        </div>
-  </div>
-  </div>
-  </section>
-
 
 
 
@@ -1311,411 +1302,64 @@
 
 
 
-  <!-- Facility & Campus Section -->
-  <section class="section facility-redesign-section" id="facility">
-
-    <div class="facility-bg-effects" aria-hidden="true">
-      <div class="facility-orb orb-1"></div>
-      <div class="facility-orb orb-2"></div>
-    </div>
-
-    <div class="container facility-container">
-
-      <div class="facility-header-block">
-        <div class="facility-header-left">
-          <span class="facility-eyebrow">
-            <i class="fa-solid fa-map-location-dot"></i> Pune Practical Campus
-          </span>
-          <h2 class="facility-title">A dedicated 3,000 sq. ft. veterinary training environment.</h2>
-        </div>
-        <div class="facility-header-right">
-          <p class="facility-description">
-            Located in Gawadewadi – Wagholi, Pune, our practical campus is designed to simulate a real
-            multi-specialty clinical workflow. Featuring a practical training zone, modern AV lecture facilities,
-            and standard clinical diagnostics equipment.
-          </p>
-        </div>
-      </div>
-
-
-      <div class="facility-collage-wrapper">
-
-        <div class="facility-main-card">
-          <img src="assets/images/vetnova-institute-building.webp"
-            alt="VetNova Training Institute building with branding in Pune" loading="lazy" decoding="async"
-            style="object-position: center top;" />
-          <div class="facility-main-overlay">
-            <span class="facility-img-tag">
-              <i class="fa-solid fa-building-columns"></i> Institute Campus
-            </span>
-            <div class="facility-main-info">
-              <h3>VetNova Training Institute</h3>
-              <p>Dedicated clinical training building with full branding in Wagholi, Pune.</p>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="facility-side-collage">
-          <div class="facility-side-card">
-            <img src="assets/images/vetnova-building-exterior.webp"
-              alt="VetNova Training Institute Campus Building Exterior" loading="lazy" decoding="async" />
-            <div class="facility-side-overlay">
-              <span class="facility-img-tag">
-                <i class="fa-solid fa-sun"></i> Building Exterior
-              </span>
-            </div>
-          </div>
-
-          <div class="facility-side-card">
-            <img src="assets/images/vetnova-building-golden-hour.webp"
-              alt="VetNova Training Institute Building in Golden-Hour Lighting" loading="lazy" decoding="async" />
-            <div class="facility-side-overlay">
-              <span class="facility-img-tag">
-                <i class="fa-solid fa-city"></i> Golden-Hour Architecture
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-
-      <div class="facility-features-grid">
-
-        <div class="facility-feature-card">
-          <div class="feature-card-header">
-            <div class="feature-icon-container">
-              <i class="fa-solid fa-hospital"></i>
-            </div>
-            <h3 class="feature-card-title">3,000 sq. ft. Facility</h3>
-          </div>
-          <p class="feature-card-desc">Simulated multi-specialty clinical environment built to scale real-world
-            practice.</p>
-        </div>
-
-
-        <div class="facility-feature-card">
-          <div class="feature-card-header">
-            <div class="feature-icon-container">
-              <i class="fa-solid fa-users"></i>
-            </div>
-            <h3 class="feature-card-title">100–150 Seating Hall</h3>
-          </div>
-          <p class="feature-card-desc">Spacious lecture auditorium designed for interactive seminars and
-            masterclasses.</p>
-        </div>
-
-
-        <div class="facility-feature-card">
-          <div class="feature-card-header">
-            <div class="feature-icon-container">
-              <i class="fa-solid fa-tv"></i>
-            </div>
-            <h3 class="feature-card-title">AV Learning Setup</h3>
-          </div>
-          <p class="feature-card-desc">High-definition audio-visual systems for crystal-clear procedure broadcasts.
-          </p>
-        </div>
-
-
-        <div class="facility-feature-card">
-          <div class="feature-card-header">
-            <div class="feature-icon-container">
-              <i class="fa-solid fa-stethoscope"></i>
-            </div>
-            <h3 class="feature-card-title">Clinical Practice Zone</h3>
-          </div>
-          <p class="feature-card-desc">Dedicated wet-lab workstations for hands-on surgical and diagnostic training.
-          </p>
-        </div>
-
-
-        <div class="facility-feature-card">
-          <div class="feature-card-header">
-            <div class="feature-icon-container">
-              <i class="fa-solid fa-user-check"></i>
-            </div>
-            <h3 class="feature-card-title">Registration Desk</h3>
-          </div>
-          <p class="feature-card-desc">On-site student check-in, orientation desk, and administrative support.</p>
-        </div>
-
-
-        <div class="facility-feature-card">
-          <div class="feature-card-header">
-            <div class="feature-icon-container">
-              <i class="fa-solid fa-square-parking"></i>
-            </div>
-            <h3 class="feature-card-title">Ample Parking &amp; Amenities</h3>
-          </div>
-          <p class="feature-card-desc">Convenient campus parking, refreshments lounge, and trainee amenities.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-
-
-
-  <!-- Why VetNova Section -->
-  <section class="section partner-section" id="industry-partners" aria-label="Partnership Areas and Collaborations">
+  <!-- Partnership Areas Section (Concise Homepage Overview) -->
+  <section class="section partner-section partner-compact-section" id="industry-partners" aria-label="Partnership Areas and Collaborations">
     <div class="container">
-
-      <!-- Section Head -->
       <div class="section-head center partnerSec">
         <span class="eyebrow"><i class="fa-solid fa-handshake"></i> OUR INDUSTRY NETWORK</span>
         <h2>Partnership Areas</h2>
-        <p style="max-width: 760px; margin: 12px auto 0; font-size: 1.1rem; color: var(--muted); line-height: 1.6;">
-          Trusted by leading veterinary hospitals, pharmaceutical companies, equipment manufacturers and academic
-          institutions.
+        <p style="max-width: 700px; margin: 12px auto 0; font-size: 1.05rem; color: var(--muted); line-height: 1.6;">
+          Collaborating across India with veterinary hospitals, equipment manufacturers, diagnostic laboratories,
+          academic institutions, and industry leaders to advance practical clinical training.
         </p>
       </div>
 
-      <!-- Large Logo Strip Showcase -->
-      <div class="partner-large-logo-strip" aria-label="Industry Partner Logos Showcase">
-        <div class="partner-logo-item">
-          <div class="partner-logo-icon"><i class="fa-solid fa-hospital"></i></div>
-          <span class="partner-logo-name">Hospital Partners</span>
-          <span class="partner-logo-sub">Partner Logo • coming soon</span>
-        </div>
-        <div class="partner-logo-item">
-          <div class="partner-logo-icon"><i class="fa-solid fa-pills"></i></div>
-          <span class="partner-logo-name">Pharmaceutical Leaders</span>
-          <span class="partner-logo-sub">Partner Logo • coming soon</span>
-        </div>
-        <div class="partner-logo-item">
-          <div class="partner-logo-icon"><i class="fa-solid fa-microscope"></i></div>
-          <span class="partner-logo-name">Equipment Manufacturers</span>
-          <span class="partner-logo-sub">Partner Logo • coming soon</span>
-        </div>
-        <div class="partner-logo-item">
-          <div class="partner-logo-icon"><i class="fa-solid fa-vial-circle-check"></i></div>
-          <span class="partner-logo-name">Diagnostic Laboratories</span>
-          <span class="partner-logo-sub">Partner Logo • coming soon</span>
-        </div>
-        <div class="partner-logo-item">
-          <div class="partner-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-          <span class="partner-logo-name">Academic Institutions</span>
-          <span class="partner-logo-sub">Partner Logo • coming soon</span>
-        </div>
-        <div class="partner-logo-item">
-          <div class="partner-logo-icon"><i class="fa-solid fa-paw"></i></div>
-          <span class="partner-logo-name">Animal Welfare NGOs</span>
-          <span class="partner-logo-sub">Partner Logo • coming soon</span>
-        </div>
-      </div>
-
-      <!-- Partnership Areas Heading & Grid -->
-      <div style="margin-top: 56px;">
-        <div class="section-head center" style="margin-bottom: 32px;">
-          <span class="eyebrow"><i class="fa-solid fa-layer-group"></i> COLLABORATION DOMAINS</span>
-          <h3 style="font-size: 1.75rem; color: var(--navy-2); margin-top: 8px;">Partnership Areas</h3>
-          <p style="color: var(--muted); font-size: 0.95rem;">Empowering practical veterinary clinical training
-            through specialized sector collaborations.</p>
-        </div>
-
-        <div class="partner-areas-grid">
-          <!-- Card 1: Hospital Partners -->
-          <div class="partner-area-card">
-            <div class="partner-area-icon"><i class="fa-solid fa-hospital-user"></i></div>
-            <h4>Hospital Partners</h4>
-            <p>Connecting veterinary practitioners with real-world clinical rotations, surgical procedures, and
-              referral hospital networks.</p>
-            <ul class="partner-area-list">
-              <li><i class="fa-solid fa-check"></i> Clinical rotation pathways</li>
-              <li><i class="fa-solid fa-check"></i> Live procedural shadowing</li>
-              <li><i class="fa-solid fa-check"></i> Career placement networks</li>
-            </ul>
+      <div class="partner-compact-grid">
+        <div class="partner-compact-card">
+          <div class="partner-compact-icon"><i class="fa-solid fa-hospital-user"></i></div>
+          <div class="partner-compact-text">
+            <h3>Hospital Partners</h3>
+            <span>Clinical rotations &amp; referral networks</span>
           </div>
+        </div>
 
-          <!-- Card 2: Equipment Partners -->
-          <div class="partner-area-card">
-            <div class="partner-area-icon"><i class="fa-solid fa-kit-medical"></i></div>
-            <h4>Equipment Partners</h4>
-            <p>Equipping hands-on wet labs with state-of-the-art surgical instruments, digital X-rays, ultrasound
-              probes, and ICU monitors.</p>
-            <ul class="partner-area-list">
-              <li><i class="fa-solid fa-check"></i> Modern OT instrument labs</li>
-              <li><i class="fa-solid fa-check"></i> Ultrasound probe handling</li>
-              <li><i class="fa-solid fa-check"></i> Equipment demonstrations</li>
-            </ul>
+        <div class="partner-compact-card">
+          <div class="partner-compact-icon"><i class="fa-solid fa-kit-medical"></i></div>
+          <div class="partner-compact-text">
+            <h3>Equipment Partners</h3>
+            <span>OT instruments, imaging &amp; ICU labs</span>
           </div>
+        </div>
 
-          <!-- Card 3: Diagnostic Partners -->
-          <div class="partner-area-card">
-            <div class="partner-area-icon"><i class="fa-solid fa-dna"></i></div>
-            <h4>Diagnostic Partners</h4>
-            <p>Collaborating with pathology reference labs and diagnostic experts to provide advanced interpretation
-              and case-based training.</p>
-            <ul class="partner-area-list">
-              <li><i class="fa-solid fa-check"></i> Clinical pathology panels</li>
-              <li><i class="fa-solid fa-check"></i> Radiograph reading workshops</li>
-              <li><i class="fa-solid fa-check"></i> Diagnostic lab workflows</li>
-            </ul>
+        <div class="partner-compact-card">
+          <div class="partner-compact-icon"><i class="fa-solid fa-dna"></i></div>
+          <div class="partner-compact-text">
+            <h3>Diagnostic Partners</h3>
+            <span>Pathology panels &amp; lab workflows</span>
           </div>
+        </div>
 
-          <!-- Card 4: Academic Partners -->
-          <div class="partner-area-card">
-            <div class="partner-area-icon"><i class="fa-solid fa-university"></i></div>
-            <h4>Academic Partners</h4>
-            <p>Partnering with veterinary universities, colleges, and research bodies to complement theoretical
-              curricula with practical skill validation.</p>
-            <ul class="partner-area-list">
-              <li><i class="fa-solid fa-check"></i> Curriculum enhancement</li>
-              <li><i class="fa-solid fa-check"></i> Faculty exchange programs</li>
-              <li><i class="fa-solid fa-check"></i> Evidence-based research</li>
-            </ul>
+        <div class="partner-compact-card">
+          <div class="partner-compact-icon"><i class="fa-solid fa-university"></i></div>
+          <div class="partner-compact-text">
+            <h3>Academic Partners</h3>
+            <span>Curriculum &amp; research collaboration</span>
           </div>
+        </div>
 
-          <!-- Card 5: Industry Partners -->
-          <div class="partner-area-card">
-            <div class="partner-area-icon"><i class="fa-solid fa-briefcase"></i></div>
-            <h4>Industry Partners</h4>
-            <p>Collaborating with veterinary industry leaders, pet-care businesses, pharmaceutical companies, and
-              animal health organizations to strengthen practical training and career opportunities.</p>
-            <ul class="partner-area-list">
-              <li><i class="fa-solid fa-check"></i> Industry-led training initiatives</li>
-              <li><i class="fa-solid fa-check"></i> Corporate collaborations and sponsorships</li>
-              <li><i class="fa-solid fa-check"></i> Career development and networking</li>
-            </ul>
+        <div class="partner-compact-card">
+          <div class="partner-compact-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <div class="partner-compact-text">
+            <h3>Industry Partners</h3>
+            <span>Training initiatives &amp; sponsorships</span>
           </div>
         </div>
       </div>
 
-      <!-- Become a Partner CTA Banner -->
-      <div class="become-partner-cta-card">
-        <div class="become-partner-cta-content">
-          <span class="partner-cta-badge"><i class="fa-solid fa-handshake"></i> COLLABORATE WITH VETNOVA</span>
-          <h3>Become an Industry Partner</h3>
-          <p>Join VetNova in advancing veterinary education through clinical innovation, equipment sponsorship, and
-            practical learning initiatives.</p>
-        </div>
-        <div class="become-partner-cta-action">
-          <a href="partnerships.html" class="btn btn-primary btn-lg">Partner With VetNova <i
-              class="fa-solid fa-arrow-right"></i></a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-
-
-
-  <!-- Global Footer Container -->
-  <section class="section selector_bg" id="contact">
-    <div id="enquire-form"></div>
-    <div class="container contact-container">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <span class="eyebrow">Connect With Us</span>
-          <h2>Start your practical learning journey</h2>
-          <p>Confused which module fits your career goals? Fill out this enquiry form, and our academic
-            coordinators
-            will assist you in mapping your path.</p>
-
-          <div class="info-list">
-            <div class="info-item">
-              <span class="icon"><i class="fa-solid fa-location-dot"></i></span>
-              <div>
-                <b>Location:</b>
-                <p>Survey No. 299/2, Gat No. 67, Gavade Wadi, Wadebolhai, Shirawadi, Pune, Maharashtra – 412207</p>
-              </div>
-            </div>
-            <div class="info-item">
-              <span class="icon"><i class="fa-solid fa-phone"></i></span>
-              <div>
-                <b>Phone Support:</b>
-                <p>+91 92725 61089</p>
-              </div>
-            </div>
-            <div class="info-item">
-              <span class="icon"><i class="fa-solid fa-envelope"></i></span>
-              <div>
-                <b>Email Enquiries:</b>
-                <p>contact@vetnovainstitute.com</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="contact-form-wrap">
-          <form class="contact-form" id="enquiry-form" action="#" method="POST">
-            <div class="form-group">
-              <label for="form-name">Full Name *</label>
-              <input type="text" id="form-name" name="name" placeholder="Enter your full name" required="">
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="form-email">Email Address *</label>
-                <input type="email" id="form-email" name="email" placeholder="name@domain.com" required="">
-              </div>
-              <div class="form-group">
-                <label for="form-phone">Phone Number *</label>
-                <div class="phone-input-wrap">
-                  <select class="country-code" name="country_code">
-                    <option value="+91" selected="">🇮🇳 +91</option>
-                    <option value="+1">🇺🇸 +1</option>
-                    <option value="+44">🇬🇧 +44</option>
-                    <option value="+61">🇦🇺 +61</option>
-                    <option value="+971">🇦🇪 +971</option>
-                    <option value="+966">🇸🇦 +966</option>
-                    <option value="+65">🇸🇬 +65</option>
-                    <option value="+977">🇳🇵 +977</option>
-                    <option value="+880">🇧🇩 +880</option>
-                    <option value="+94">🇱🇰 +94</option>
-                  </select>
-                  <input type="tel" id="form-phone" name="phone" placeholder="Enter your number" required="">
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="form-role">Your Role / Profile *</label>
-              <select id="form-role" name="role" required="">
-                <option value="" disabled="" selected="">Select your profile</option>
-                <option value="early-career">Early-Career Veterinary Doctor (1-3 yrs)</option>
-                <option value="experienced">Experienced Veterinary Doctor (5-10 yrs)</option>
-                <option value="student">Final-Year Veterinary Student</option>
-                <option value="graduate">Recently Passed-Out Graduate (0-1 yr)</option>
-                <option value="pet-owner">Pet Owner / Rescuer / NGO Volunteer</option>
-                <option value="nurse">Vet Nurse / Paravet Aspirant</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="form-program">Select Program of Interest *</label>
-              <select id="form-program" name="program" required="">
-                <option value="" disabled="" selected="">Select program</option>
-                <option value="skill-up">Veterinary Skill-Up Program</option>
-                <option value="surgery">Surgery &amp; Radiology Workshops</option>
-                <option value="foundation">Clinic-Ready Foundation Program</option>
-                <option value="first-aid">Pet Emergency First Aid Workshop</option>
-                <option value="nurse">Online Vet Nurse Program</option>
-                <option value="counselling">Undecided / Career Counselling</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="form-message">Custom Query or Concerns</label>
-              <textarea id="form-message" name="message" rows="4"
-                placeholder="Let us know your learning requirements or experience goals..."></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-block">Submit Enquiry <i
-                class="fa-solid fa-paper-plane"></i></button>
-          </form>
-          <div class="form-success-state" id="form-success-message" style="display:none">
-            <i class="fa-solid fa-circle-check success-icon"></i>
-            <h3>Thank you for your enquiry!</h3>
-            <p>Our academic coordinators have received your details. We will reach out to you within 24 business
-              hours to discuss your matched curriculum brochure, schedules, and pricing packages.</p>
-            <button class="btn btn-outline" id="form-reset-btn">Send Another Message</button>
-          </div>
-        </div>
+      <div class="partner-compact-cta-wrap">
+        <a href="partnerships.html" class="btn btn-primary btn-lg">
+          Explore Partnership Opportunities <i class="fa-solid fa-arrow-right"></i>
+        </a>
       </div>
     </div>
   </section>

@@ -118,7 +118,7 @@
       return {
         reply: isHi
           ? "वेटनोवा पुणे में 5 विशेष व्यावहारिक क्लिनिकल प्रशिक्षण ट्रैक प्रदान करता है:\n\n1. **पशु चिकित्सा स्किल-अप कार्यक्रम** (3 दिन)\n2. **सॉफ्ट टिश्यू सर्जरी ट्रैक** (3 दिन)\n3. **रेडियोलॉजी एवं अल्ट्रासाउंड मास्टरक्लास** (3 दिन)\n4. **आपातकालीन एवं गहन चिकित्सा** (3 दिन)\n5. **वेट नर्स एवं सहायक कार्यक्रम** (3 दिन)\n\nसभी पाठ्यक्रमों में हमारे वाघोली परिसर में 80%+ व्यावहारिक लैब अभ्यास शामिल है।"
-          : "VetNova offers 5 specialized practical clinical training tracks in Pune:\n\n1. **Veterinary Skill-Up Program** (3 Days)\n2. **Soft Tissue Surgery Track** (3 Days)\n3. **Radiology & Ultrasound Masterclass** (3 Days)\n4. **Emergency & Critical Care** (3 Days)\n5. **Vet Nurse & Assistant Programme** (3 Days)\n\nAll courses feature 80%+ tactile lab practice in our modern Wagholi facility.",
+          : "VetNova offers 5 specialized practical clinical training tracks at our Pune campus for veterinary professionals across India:\n\n1. **Veterinary Skill-Up Program** (3 Days)\n2. **Soft Tissue Surgery Track** (3 Days)\n3. **Radiology & Ultrasound Masterclass** (3 Days)\n4. **Emergency & Critical Care** (3 Days)\n5. **Vet Nurse & Assistant Programme** (3 Days)\n\nAll courses feature 80%+ tactile lab practice in our modern Wagholi facility.",
         ctas: [ctaPrograms, ctaCounselling]
       };
     }
