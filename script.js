@@ -249,6 +249,26 @@ function initScrollSpy() {
    Curriculum Accordion Controller
    ========================================================================== */
 function initCurriculumAccordion() {
+  const urlLevel = (new URLSearchParams(window.location.search).get('level') || '').toLowerCase();
+  if (urlLevel === 'foundation' || urlLevel === 'intermediate' || urlLevel === 'advanced') {
+    const stageMap = {
+      foundation: 'stage-foundation',
+      intermediate: 'stage-intermediate',
+      advanced: 'stage-advanced'
+    };
+    const targetBadgeClass = stageMap[urlLevel];
+    document.querySelectorAll('.curriculum-list .curriculum-item').forEach(item => {
+      const badge = item.querySelector('.curriculum-mod-badge');
+      if (badge && !badge.classList.contains(targetBadgeClass)) {
+        item.remove();
+      } else if (badge && badge.classList.contains(targetBadgeClass)) {
+        item.classList.add('active');
+        const h = item.querySelector('.curriculum-header');
+        if (h) h.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+
   const headers = document.querySelectorAll('.curriculum-header');
   headers.forEach(header => {
     if (header.dataset.curriculumBound) return;

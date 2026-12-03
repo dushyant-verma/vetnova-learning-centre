@@ -1642,8 +1642,17 @@ function renderThreeStageSyllabusHTML(program, preferredLevel) {
   const isIntermediateActive = activeLvl === "intermediate" || activeLvl.includes("inter");
   const isAdvancedActive = activeLvl === "advanced" || activeLvl.includes("adv");
 
+  const urlLevel = (typeof window !== "undefined" && window.location && window.location.search)
+    ? (new URLSearchParams(window.location.search).get("level") || "").toLowerCase()
+    : "";
+  const filterByLevel = urlLevel === "foundation" || urlLevel === "intermediate" || urlLevel === "advanced";
+  const showFoundation = !filterByLevel || urlLevel === "foundation";
+  const showIntermediate = !filterByLevel || urlLevel === "intermediate";
+  const showAdvanced = !filterByLevel || urlLevel === "advanced";
+
   return `
     <div class="curriculum-list">
+      ${showFoundation ? `
       <!-- Stage 1 — Foundation -->
       <div class="curriculum-item ${isFoundationActive ? 'active' : ''}">
         <button type="button" class="curriculum-header" aria-expanded="${isFoundationActive ? 'true' : 'false'}" aria-controls="curriculum-stage-1-${slug}">
@@ -1667,7 +1676,9 @@ function renderThreeStageSyllabusHTML(program, preferredLevel) {
           `}
         </div>
       </div>
+      ` : ''}
 
+      ${showIntermediate ? `
       <!-- Stage 2 — Intermediate -->
       <div class="curriculum-item ${isIntermediateActive ? 'active' : ''}">
         <button type="button" class="curriculum-header" aria-expanded="${isIntermediateActive ? 'true' : 'false'}" aria-controls="curriculum-stage-2-${slug}">
@@ -1691,7 +1702,9 @@ function renderThreeStageSyllabusHTML(program, preferredLevel) {
           `}
         </div>
       </div>
+      ` : ''}
 
+      ${showAdvanced ? `
       <!-- Stage 3 — Advanced -->
       <div class="curriculum-item ${isAdvancedActive ? 'active' : ''}">
         <button type="button" class="curriculum-header" aria-expanded="${isAdvancedActive ? 'true' : 'false'}" aria-controls="curriculum-stage-3-${slug}">
@@ -1715,6 +1728,7 @@ function renderThreeStageSyllabusHTML(program, preferredLevel) {
           `}
         </div>
       </div>
+      ` : ''}
     </div>
   `;
 }
