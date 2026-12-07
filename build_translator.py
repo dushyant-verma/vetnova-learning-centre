@@ -152,7 +152,7 @@ DICTIONARY = {
 
     # Modals & Floating Components
     "Enquire Now": "पूछताछ करें",
-    "Fill out the form below, and our academic counsellor will get in touch with you shortly.": "कृपया नीचे दिया गया फॉर्म भरें, हमारे शैक्षणिक परामर्शदाता शीघ्र ही आपसे संपर्क करेंगे।",
+    "Fill out the form below, and our academic counsellor will Contact VetNova with you shortly.": "कृपया नीचे दिया गया फॉर्म भरें, हमारे शैक्षणिक परामर्शदाता शीघ्र ही आपसे संपर्क करेंगे।",
     "Full Name *": "पूरा नाम *",
     "Enter your full name": "अपना पूरा नाम दर्ज करें",
     "Phone Number *": "फ़ोन नंबर *",
@@ -946,7 +946,7 @@ DICTIONARY = {
     "Your Clinical Experience or Background": "आपका क्लिनिकल अनुभव या पृष्ठभूमि",
     "Message or Specific Questions": "संदेश या विशिष्ट प्रश्न",
     "Send Inquiry": "पूछताछ भेजें",
-    "Get In Touch": "संपर्क करें",
+    "Contact VetNova": "संपर्क करें",
     "Enquire for Next Batch": "अगले बैच के लिए पूछताछ करें",
     "Faculty Mentor": "संकाय मार्गदर्शक",
     "Current Status": "वर्तमान स्थिति",
