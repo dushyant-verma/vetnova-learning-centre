@@ -4450,7 +4450,7 @@ body.page-vet-nurse .drawer-lang-switcher {
 
 .glass-bottom-left {
   bottom: 25px;
-  left: -30px;
+  left: -65px;
 }
 
 /* Floating Animations */
@@ -25679,7 +25679,7 @@ a.btn.btn-outline.btn-sm.footer-quick-btn,
    Role Picker Modal
    ========================================================================== */
 .role-picker-box {
-  max-width: 860px !important;
+  max-width: 960px !important;
   width: 95% !important;
   max-height: 90vh !important;
   overflow-y: auto !important;
@@ -25690,7 +25690,7 @@ a.btn.btn-outline.btn-sm.footer-quick-btn,
 
 .role-picker-grid {
   display: grid !important;
-  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-columns: repeat(3, 1fr) !important;
   gap: 16px !important;
   margin-top: 24px !important;
 }
@@ -26518,6 +26518,7 @@ body.partnerships-page .footer-cta-card {
 }
 
 @media (max-width: 992px) {
+
   .partner-benefits-grid,
   .partner-models-grid,
   .partner-personas-grid {
@@ -26526,6 +26527,7 @@ body.partnerships-page .footer-cta-card {
 }
 
 @media (max-width: 640px) {
+
   .partner-benefits-grid,
   .partner-models-grid,
   .partner-personas-grid {

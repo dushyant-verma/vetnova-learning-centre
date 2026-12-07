@@ -751,7 +751,7 @@ DICTIONARY = {
     "Ideal for anyone aspiring to build a career in professional veterinary nursing and hospital care.": "पेशेवर पशु चिकित्सा नर्सिंग और अस्पताल देखभाल में करियर बनाने के इच्छुक किसी भी व्यक्ति के लिए आदर्श।",
     "Clinic Assistants & Paravets": "क्लिनिक सहायक एवं पैरा-वेट",
     "Clinic Assistants &amp; Paravets": "क्लिनिक सहायक एवं पैरा-वेट",
-    "Formalize your hospital experience with recognized credentials and advanced nursing skills.": "मान्यता प्राप्त प्रमाणपत्रों और उन्नत नर्सिंग कौशलों के साथ अपने अस्पताल के अनुभव को औपचारिक बनाएं।",
+    "Formalize your hospital experience with advanced nursing skills.": "मान्यता प्राप्त प्रमाणपत्रों और उन्नत नर्सिंग कौशलों के साथ अपने अस्पताल के अनुभव को औपचारिक बनाएं।",
     "Animal Care Aspirants": "पशु देखभाल आकांक्षी",
     "Start a rewarding career in veterinary healthcare with zero prior medical background required.": "शून्य पूर्व चिकित्सा पृष्ठभूमि की आवश्यकता के साथ पशु चिकित्सा स्वास्थ्य सेवा में एक पुरस्कृत करियर शुरू करें।",
     "Shelter & NGO Staff": "आश्रय एवं एनजीओ कर्मचारी",
