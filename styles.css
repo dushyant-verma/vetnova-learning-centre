@@ -14811,7 +14811,7 @@ a.btn.btn-primary.btn-block.btn-enquire-now {
 @media (max-width: 1024px) {
   .hero.hero-flagship .hero-container {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 10px;
   }
 
   .who-serve-grid {
