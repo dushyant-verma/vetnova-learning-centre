@@ -4117,7 +4117,7 @@ body.page-vet-nurse .drawer-lang-switcher {
 
 /* Trust Bar */
 .hero-trust-bar {
-  display: none;
+  display: none !important;
   align-items: center;
   gap: 20px;
   padding-top: 24px;
@@ -14849,7 +14849,7 @@ a.btn.btn-primary.btn-block.btn-enquire-now {
 
   /* 2-column statistics grid in hero */
   .hero-trust-bar {
-    display: grid !important;
+    display: none !important;
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 16px !important;
     width: 100%;
