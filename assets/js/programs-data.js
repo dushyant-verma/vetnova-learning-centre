@@ -20,7 +20,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Beginner",
     "level": "Beginner",
     "description": "Systematic clinical diagnostic and therapeutic protocols for small animal internal medicine practice, from physical examination through complex multisystem disease management.",
-    "image": "assets/images/programs/program-skill-up.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796905578/vetnova/media/general_tissue_1796905578053-798904256.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -76,7 +76,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Advanced",
     "level": "Advanced",
     "description": "Comprehensive practical surgical training from surgical asepsis and basic wound closure to life-saving abdominal, reconstructive, and emergency thoracic procedures.",
-    "image": "assets/images/programs/program-surgery.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796905691/vetnova/media/soft_tissue_1796905690847-581483541.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -132,7 +132,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Advanced",
     "level": "Advanced",
     "description": "Hands-on orthopaedic surgery curriculum covering fracture mechanics, splinting, internal/external fixation, joint stabilization, and corrective osteotomies.",
-    "image": "assets/images/programs/program-orthopaedics.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796905714/vetnova/media/ortho_1796905714369-185094193.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -188,7 +188,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Intermediate",
     "level": "Intermediate",
     "description": "Clinical approach to skin, ear, and allergic conditions in companion animals, with focus on in-house diagnostics, cytology, and evidence-based allergy therapies.",
-    "image": "assets/images/facility-main.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796905623/vetnova/media/vet_dermo_1796905623178-141978887.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -244,7 +244,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Intermediate",
     "level": "Intermediate",
     "description": "Clinical management of canine, feline, and zoonotic infectious diseases, outbreak containment, vector-borne diagnostics, and biosecurity protocols.",
-    "image": "assets/images/programs/program-infectious-diseases.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796905939/vetnova/media/infectious_1796905939161-732171198.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -300,7 +300,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Intermediate",
     "level": "Intermediate",
     "description": "Intensive training in triage algorithms, shock resuscitation, trauma stabilization, ventilator management, and high-stakes emergency clinical decision-making.",
-    "image": "assets/images/programs/program-emergency.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796905961/vetnova/media/emergency_1796905961904-684321364.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -356,7 +356,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Intermediate",
     "level": "Intermediate",
     "description": "Safe peri-operative anaesthetic protocols, ASA grading, airway management, multimodal analgesia, regional nerve blocks, and critical crisis mitigation.",
-    "image": "assets/images/facility-radiology.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796905917/vetnova/media/anastheisa_1796905917598-749223234.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -412,7 +412,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Advanced",
     "level": "Advanced",
     "description": "Clinical cardiology focusing on cardiac auscultation, ECG rhythm analysis, echocardiographic measurements, heart failure therapeutics, and interventional procedures.",
-    "image": "assets/images/program-skill-up.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796906039/vetnova/media/veterinary_cardio_1796906039070-228171370.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -468,7 +468,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Advanced",
     "level": "Advanced",
     "description": "Systematic neuro-localization, seizure management algorithms, spinal trauma first aid, neuro-imaging interpretation, and neuro-surgical foundations.",
-    "image": "assets/vet_facility_main_training.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796906394/vetnova/media/Veterinary_Neurology_1796906394297-574070607.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -524,7 +524,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Advanced",
     "level": "Advanced",
     "description": "Essential and advanced diagnostic workups for ophthalmic conditions, corneal micro-surgery, glaucoma tonometry, and ocular emergency management.",
-    "image": "assets/vet_selector_surgery_card.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796906377/vetnova/media/Veterinary_Ophthalmology_1796906376936-436296504.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -580,7 +580,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Intermediate",
     "level": "Intermediate",
     "description": "Periodontal therapy, dental radiography, closed and surgical extractions, and management of common oral pathologies in dogs and cats.",
-    "image": "assets/images/programs/program-dentistry.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796906335/vetnova/media/Veterinary_Dentistry_1796906335404-502867828.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -636,7 +636,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Beginner",
     "level": "Beginner",
     "description": "Cat-friendly handling, management of feline chronic kidney disease, retroviral infections, lower urinary tract disease, and diabetes mellitus.",
-    "image": "assets/images/programs/program-feline-medicine.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796906357/vetnova/media/Feline_Medicine_1796906357198-714844591.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -692,7 +692,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Intermediate",
     "level": "Intermediate",
     "description": "Husbandry, clinical handling, anaesthesia, and therapeutic management of avian, reptile, and small mammal companion patients.",
-    "image": "assets/images/facility-lecture.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796906670/vetnova/media/Exotic_Pet_Medicine_1796906670631-962272292.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -748,7 +748,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Intermediate",
     "level": "Intermediate",
     "description": "Digital radiography positioning and interpretation, abdominal ultrasound scanning protocols, echocardiography basics, and introductory CT/MRI concepts.",
-    "image": "assets/images/programs/program-radiology.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796906688/vetnova/media/Diagnostic_Imaging_1796906688026-131552728.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -804,7 +804,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Intermediate",
     "level": "Intermediate",
     "description": "In-house blood smear evaluation, cytology of masses and fluid aspirates, urinalysis, and biochemical profile interpretation for daily clinical practice.",
-    "image": "assets/vet_facility_diagnostics_room.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796906705/vetnova/media/Clinical_Pathology_1796906705716-185654279.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -860,7 +860,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Beginner",
     "level": "Beginner",
     "description": "Sample collection, in-clinic stain techniques, bacterial culture and antimicrobial susceptibility testing, and fungal identification.",
-    "image": "assets/images/facility-main.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796906722/vetnova/media/Clinical_Microbiology_1796906722609-354474822.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -916,7 +916,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Advanced",
     "level": "Advanced",
     "description": "Acute kidney injury, chronic kidney disease staging (IRIS), urolithiasis, urinary tract infections, and urethral obstruction intervention.",
-    "image": "assets/images/programs/program-nephrology.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796907426/vetnova/media/Nephrology_and_Urology_1796907426875-481138250.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -972,7 +972,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Intermediate",
     "level": "Intermediate",
     "description": "Diagnostic approach to chronic vomiting, diarrhoea, protein-losing enteropathy, pancreatitis, inflammatory bowel disease, and GI endoscopy basics.",
-    "image": "assets/images/program-skill-up.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796907407/vetnova/media/gastrology_1796907406957-52025493.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -1028,7 +1028,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Advanced",
     "level": "Advanced",
     "description": "Clinical tumor staging, safe chemotherapy administration protocols, oncologic surgical margins, and palliative patient care.",
-    "image": "assets/vet_facility_main_training.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796907593/vetnova/media/onology_1796907593220-264186477.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -1084,7 +1084,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Advanced",
     "level": "Advanced",
     "description": "Diabetes mellitus regulation, hyper/hypoadrenocorticism testing protocols, feline hyperthyroidism, and canine hypothyroidism management.",
-    "image": "assets/images/programs/program-endocrinology.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796907450/vetnova/media/Endocrinology_1796907450788-539645670.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -1140,7 +1140,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Intermediate",
     "level": "Intermediate",
     "description": "Breeding management, artificial insemination, pregnancy ultrasonography, dystocia intervention, and elective/emergency caesarean sections.",
-    "image": "assets/images/programs/program-surgery.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796907468/vetnova/media/Reproduction_and_Obstetrics_1796907468901-384801099.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -1196,7 +1196,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Beginner",
     "level": "Beginner",
     "description": "Nutritional assessment, therapeutic dietary formulation for renal, hepatic, and metabolic diseases, and feeding tube placement.",
-    "image": "assets/images/facility-main.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796907487/vetnova/media/Veterinary_Nutrition_1796907486909-99958771.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -1252,7 +1252,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Beginner",
     "level": "Beginner",
     "description": "Core and non-core vaccination protocols (WSAVA guidelines), parasite prevention regimens, geriatric screening, and puppy/kitten wellness programs.",
-    "image": "assets/images/programs/program-preventive-medicine.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796907505/vetnova/media/Preventive_Medicine_and_Vaccinology_1796907505488-1267252.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -1308,7 +1308,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Beginner",
     "level": "Beginner",
     "description": "Canine and feline fear-free handling, separation anxiety, aggression assessment, noise phobias, and psychopharmacology in practice.",
-    "image": "assets/vet_selector_foundation_card.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796907527/vetnova/media/Behavioural_Medicine_1796907527375-532948204.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -1364,7 +1364,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Intermediate",
     "level": "Intermediate",
     "description": "Comprehensive care for aging pets: chronic osteoarthritis, cognitive dysfunction syndrome, multi-morbidities, and hospice care planning.",
-    "image": "assets/images/programs/program-geriatric-medicine.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796907796/vetnova/media/Geriatric_Medicine_1796907796541-871923695.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -1420,7 +1420,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Beginner",
     "level": "Beginner",
     "description": "Operating and troubleshooting clinical lab analyzers, point-of-care testing kits, quality control, and laboratory workflow optimization.",
-    "image": "assets/vet_facility_diagnostics_room.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796907812/vetnova/media/Laboratory_Diagnostics_1796907812787-925066404.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -1476,7 +1476,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Beginner",
     "level": "Beginner",
     "description": "Post-surgical orthopedic rehabilitation, neurological recovery protocols, therapeutic exercises, laser therapy, and passive range of motion.",
-    "image": "assets/vet_selector_nurse_card.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796907832/vetnova/media/Veterinary_Physiotherapy_and_Rehabilitation_1796907832859-771644230.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -1532,7 +1532,7 @@ window.VETNOVA_28_PROGRAMS = [
     "learningLevel": "Beginner",
     "level": "Beginner",
     "description": "Clinical communication, client consent, medical negligence avoidance, ethical euthanasia decision-making, and veterinary practice business fundamentals.",
-    "image": "assets/images/facility-lecture.webp",
+    "image": "https://res.cloudinary.com/b6f4rcyn/image/upload/v1796907848/vetnova/media/Veterinary_Ethics_and_Practice_Management_1796907848884-540767150.webp",
     "status": "Published",
     "syllabusStatus": "Available",
     "stageTitles": {
@@ -1782,12 +1782,13 @@ async function syncProgramsWithApi() {
         // Sync or append into window.VETNOVA_28_PROGRAMS
         if (Array.isArray(window.VETNOVA_28_PROGRAMS)) {
           livePrograms.forEach(liveP => {
-            const match = window.VETNOVA_28_PROGRAMS.find(p => p.slug === liveP.slug || p.order === liveP.order);
+            const match = window.VETNOVA_28_PROGRAMS.find(p => (p._id && liveP._id && p._id === liveP._id) || p.slug === liveP.slug || p.order === liveP.order);
             if (match) {
               match._id = liveP._id;
               match.title = liveP.title || match.title;
               match.description = liveP.description || match.description;
               match.category = liveP.category || match.category;
+              match.targetAudience = Array.isArray(liveP.targetAudience) ? liveP.targetAudience : (Array.isArray(match.targetAudience) ? match.targetAudience : []);
               match.duration = (liveP.duration && liveP.duration.toLowerCase().includes('day')) ? liveP.duration : "3 Days";
               match.dailyDuration = liveP.dailyDuration || "8 Hours / Day";
               match.trainingSchedule = liveP.trainingSchedule || "8 Hours Per Day";
@@ -1817,6 +1818,7 @@ async function syncProgramsWithApi() {
                 title: liveP.title,
                 slug: liveP.slug,
                 category: liveP.category || "Clinical Training",
+                targetAudience: Array.isArray(liveP.targetAudience) ? liveP.targetAudience : [],
                 duration: (liveP.duration && liveP.duration.toLowerCase().includes('day')) ? liveP.duration : "3 Days",
                 dailyDuration: liveP.dailyDuration || "8 Hours / Day",
                 trainingSchedule: liveP.trainingSchedule || "8 Hours Per Day",

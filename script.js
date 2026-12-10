@@ -3779,7 +3779,7 @@ function updateRelatedPrograms(activeTrack) {
   const itemsToDisplay = allRelatedCards.filter(item => item.track !== activeTrack).slice(0, 3);
 
   relatedGrid.innerHTML = itemsToDisplay.map(item => `
-    <div class="program-card related-card" data-track="${item.track}" onclick="window.location.href='${item.href}';">
+    <div class="program-card related-card" data-track="${item.track}" data-slug="${item.href.replace(/\.html.*$/, '')}" onclick="window.location.href='${item.href}';">
       <div class="program-card-media">
         <span class="program-card-badge ${item.track === 'emergency' ? 'emergency' : ''}">${item.badge}</span>
         <img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async" onerror="this.style.display='none';" />
@@ -3897,16 +3897,8 @@ function initPopularCoursesFilter() {
           descEl.textContent = liveP.shortDescription || liveP.description;
         }
         const imgEl = card.querySelector('.popular-course-image');
-        if (imgEl) {
-          let resolvedImg = liveP.image || '';
-          if (slug === 'orthopaedics' || (liveP.slug === 'orthopaedics')) {
-            resolvedImg = 'assets/images/programs/program-orthopaedics.webp';
-          } else if (resolvedImg.includes('facility-diagnostics-room')) {
-            resolvedImg = 'assets/vet_facility_diagnostics_room.webp';
-          }
-          if (resolvedImg) {
-            imgEl.src = resolvedImg;
-          }
+        if (imgEl && liveP.image) {
+          imgEl.src = liveP.image;
           imgEl.onerror = function() {
             this.onerror = null;
             this.src = 'assets/images/programs/program-surgery.webp';
@@ -5539,3 +5531,224 @@ function initRolePickerModal() {
   window.openRolePickerModal = openModal;
   window.closeRolePickerModal = closeModal;
 }
+
+/* ==========================================================================
+   Global CMS Programme Image Synchronizer (Single Source of Truth)
+   ========================================================================== */
+(function initCmsProgramImageSync() {
+  const SLUG_ALIASES = {
+    'radiology-ultrasound': 'diagnostic-imaging',
+    'emergency-medicine': 'emergency-and-critical-care'
+  };
+
+  function normalizeSlug(s) {
+    const clean = String(s || '').trim().toLowerCase();
+    return SLUG_ALIASES[clean] || clean;
+  }
+
+  function extractSlugFromHref(href) {
+    if (!href) return '';
+    const clean = String(href).split('#')[0].split('?')[0].trim();
+    if (!clean) return '';
+    const last = clean.split('/').pop() || '';
+    return normalizeSlug(last.replace(/\.html$/i, ''));
+  }
+
+  function applyProgramImages(programs) {
+    if (!Array.isArray(programs) || programs.length === 0) return;
+
+    const byId = new Map();
+    const bySlug = new Map();
+    programs.forEach(p => {
+      if (!p || !p.image) return;
+      if (p._id) byId.set(String(p._id), p);
+      if (p.id) byId.set(String(p.id), p);
+      if (p.slug) bySlug.set(normalizeSlug(p.slug), p);
+    });
+
+    const resolveProg = (idOrSlug) => {
+      if (!idOrSlug) return null;
+      const key = String(idOrSlug).trim();
+      return byId.get(key) || bySlug.get(normalizeSlug(key)) || null;
+    };
+
+    // 1. Individual programme detail page hero banner (.ps-hero-image-frame img)
+    const heroImg = document.querySelector('.ps-hero-image-frame img');
+    if (heroImg) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const pathParts = window.location.pathname.split('/').filter(Boolean);
+      let pageSlug = (urlParams.get('slug') || '').toLowerCase();
+      if (!pageSlug && pathParts.length > 0) {
+        const last = pathParts[pathParts.length - 1].toLowerCase();
+        if (last === 'index.html' && pathParts.length > 1) {
+          pageSlug = pathParts[pathParts.length - 2].toLowerCase();
+        } else {
+          pageSlug = last.replace(/\.html$/, '');
+        }
+      }
+      if (!pageSlug || pageSlug === 'programs-single') pageSlug = 'general-medicine';
+      const heroProg = resolveProg(urlParams.get('id') || pageSlug);
+      if (heroProg && heroProg.image) {
+        heroImg.src = heroProg.image;
+      }
+    }
+
+    // 2. All programme cards across homepage, /programs, /for/*, and related tracks
+    document.querySelectorAll('.program-card, .popular-course-card, .related-card, .course-card, .track-card').forEach(card => {
+      const img = card.querySelector('img');
+      if (!img) return;
+      let slug = card.getAttribute('data-program-id') || card.getAttribute('data-slug') || '';
+      if (!slug) {
+        const linkEl = card.querySelector('a[href*=".html"], .popular-course-card-actions a, .program-card-title a, .program-card-footer a');
+        if (linkEl) {
+          slug = extractSlugFromHref(linkEl.getAttribute('href'));
+        }
+      }
+      if (!slug) {
+        const onclk = card.getAttribute('onclick') || '';
+        const m = onclk.match(/['"]([^'"]+\.html[^'"]*)['"]/);
+        if (m) slug = extractSlugFromHref(m[1]);
+      }
+      const match = resolveProg(slug);
+      if (match && match.image) {
+        img.src = match.image;
+      }
+    });
+  }
+
+  window.applyCmsProgramImages = applyProgramImages;
+
+  async function runSync() {
+    if (Array.isArray(window.VETNOVA_LIVE_PROGRAMS) && window.VETNOVA_LIVE_PROGRAMS.length > 0) {
+      applyProgramImages(window.VETNOVA_LIVE_PROGRAMS);
+      return;
+    }
+    if (typeof window.getPrograms === 'function') {
+      try {
+        const live = await window.getPrograms({ status: 'Published' });
+        if (Array.isArray(live) && live.length > 0) {
+          window.VETNOVA_LIVE_PROGRAMS = live;
+          applyProgramImages(live);
+          return;
+        }
+      } catch (e) {
+        // fallback to local synced dataset below
+      }
+    }
+    if (Array.isArray(window.VETNOVA_28_PROGRAMS) && window.VETNOVA_28_PROGRAMS.length > 0) {
+      applyProgramImages(window.VETNOVA_28_PROGRAMS);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', runSync);
+  window.addEventListener('vetnova:programs-synced', (e) => {
+    if (Array.isArray(e.detail) && e.detail.length > 0) {
+      applyProgramImages(e.detail);
+    }
+  });
+})();
+
+/* ==========================================================================
+   Audience-Based Programme Assignment Renderer (CMS targetAudience)
+   ========================================================================== */
+(function initAudiencePagePrograms() {
+  const path = window.location.pathname.toLowerCase();
+  let audienceLabel = '';
+  let levelParam = 'foundation';
+
+  if (path.includes('fresh-vets')) {
+    audienceLabel = 'Fresh Vets & Interns';
+    levelParam = 'foundation';
+  } else if (path.includes('practising-vets')) {
+    audienceLabel = 'Practising Veterinarians';
+    levelParam = 'intermediate';
+  } else if (path.includes('specialists')) {
+    audienceLabel = 'Specialists & Experienced Vets';
+    levelParam = 'advanced';
+  }
+
+  if (!audienceLabel) return;
+
+  function escHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderAudienceGrid(programs) {
+    const grid = document.querySelector('.category-grid');
+    if (!grid || !Array.isArray(programs) || programs.length === 0) return;
+
+    const published = programs.filter(p => p && p.status !== 'Draft');
+    const hasAnyAssignment = published.some(p => Array.isArray(p.targetAudience) && p.targetAudience.length > 0);
+    if (!hasAnyAssignment) return;
+
+    const assigned = published.filter(p => Array.isArray(p.targetAudience) && p.targetAudience.includes(audienceLabel));
+
+    if (assigned.length === 0) {
+      grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 48px 24px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; color: #475569;">
+        <p style="font-size: 16px; font-weight: 600; margin: 0;">No programmes are currently assigned to ${escHtml(audienceLabel)}.</p>
+      </div>`;
+      return;
+    }
+
+    grid.innerHTML = assigned.map(p => {
+      const title = escHtml((p.title || '').replace(/^#?\d+[\.\s\-#]+\s*/, ''));
+      const desc = escHtml(p.shortDescription || p.description || '');
+      const category = escHtml((p.category || 'Clinical Training').toUpperCase());
+      const img = escHtml(p.image || 'assets/images/programs/program-general-medicine.webp');
+      const slug = encodeURIComponent(p.slug || '');
+      const href = `/${slug}.html?level=${levelParam}`;
+      const durText = escHtml(p.duration || '3 Days');
+      const dailyText = escHtml(p.dailyDuration || p.courseLength || p.availability || '8 Hours / Day');
+      const isEmergency = /emergency/i.test(p.slug || '') || /emergency/i.test(p.category || '');
+
+      return `<div class="program-card" data-slug="${escHtml(p.slug)}" data-program-id="${escHtml(p._id || '')}">
+        <div class="program-card-media">
+          <span class="program-card-badge${isEmergency ? ' emergency' : ''}">${category}</span>
+          <img src="${img}" alt="${title}" loading="lazy" onerror="this.style.display='none';" />
+        </div>
+        <div class="program-card-body">
+          <h3 class="program-card-title"><a href="${href}">${title}</a></h3>
+          <p class="program-card-desc">${desc}</p>
+          <div class="program-card-meta">
+            <span class="meta-item"><i class="fa-regular fa-calendar"></i> ${durText}</span>
+            <span class="meta-item"><i class="fa-regular fa-clock"></i> ${dailyText}</span>
+          </div>
+          <div class="program-card-footer">
+            <div class="program-card-actions">
+              <a class="btn program-explore-btn" href="${href}">Explore programme <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  async function syncAudience() {
+    if (Array.isArray(window.VETNOVA_LIVE_PROGRAMS) && window.VETNOVA_LIVE_PROGRAMS.length > 0) {
+      renderAudienceGrid(window.VETNOVA_LIVE_PROGRAMS);
+      return;
+    }
+    if (typeof window.getPrograms === 'function') {
+      try {
+        const live = await window.getPrograms({ status: 'Published' });
+        if (Array.isArray(live) && live.length > 0) {
+          window.VETNOVA_LIVE_PROGRAMS = live;
+          renderAudienceGrid(live);
+        }
+      } catch (e) {
+        // retain fallback HTML cards if offline
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', syncAudience);
+  window.addEventListener('vetnova:programs-synced', (e) => {
+    if (Array.isArray(e.detail) && e.detail.length > 0) {
+      renderAudienceGrid(e.detail);
+    }
+  });
+})();

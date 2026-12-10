@@ -18,6 +18,13 @@ async function initProgramSinglePage() {
   if (!slug || slug === "programs-single" || slug === "index" || slug === "programs") {
     slug = "general-medicine";
   }
+  const SLUG_ALIASES = {
+    "radiology-ultrasound": "diagnostic-imaging",
+    "emergency-medicine": "emergency-and-critical-care"
+  };
+  if (SLUG_ALIASES[slug]) {
+    slug = SLUG_ALIASES[slug];
+  }
 
   // 1. First attempt to load verified local program data
   let program = typeof window.getProgramBySlug === "function" ? window.getProgramBySlug(slug) : null;
@@ -73,6 +80,13 @@ async function initProgramSinglePage() {
   const heroEyebrow = document.querySelector(".ps-hero-eyebrow");
   if (heroEyebrow && cleanCategory) {
     heroEyebrow.innerHTML = `<i class="fa-solid fa-award"></i> ${cleanCategory.toUpperCase()}`;
+  }
+
+  // Update Hero banner image from CMS
+  const heroImg = document.querySelector(".ps-hero-image-frame img");
+  if (heroImg && program.image) {
+    heroImg.src = program.image;
+    if (cleanTitle) heroImg.alt = cleanTitle;
   }
 
   // Clean up Program Summary Bar: remove Level and deduplicate Availability
