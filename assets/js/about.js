@@ -670,11 +670,12 @@ function initAdvisorLoadMore() {
 
   loadMoreBtn.addEventListener('click', (e) => {
     e.preventDefault();
-    const hiddenCards = document.querySelectorAll('.advisor-card.advisor-card-hidden');
-    hiddenCards.forEach(card => {
+    const hiddenCards = Array.from(document.querySelectorAll('.advisor-card.advisor-card-hidden'));
+    hiddenCards.slice(0, 3).forEach(card => {
       card.classList.remove('advisor-card-hidden');
     });
-    if (loadMoreWrap) {
+    const remaining = document.querySelectorAll('.advisor-card.advisor-card-hidden').length;
+    if (loadMoreWrap && remaining === 0) {
       loadMoreWrap.style.display = 'none';
     }
     bindAdvisorProfileButtons();
@@ -703,17 +704,17 @@ async function loadAdvisoryBoardSection() {
         window.loadedAdvisorMap[slug] = merged;
       });
 
-      // Render all active advisory board members (initial 4 visible, remainder hidden behind Load More)
+      // Render all active advisory board members (initial 3 visible, remainder hidden behind Load More)
       advisorGrid.innerHTML = rawBoardList
         .map((member, idx) => {
           const idKey = member._id || slugify(member.name);
           const fullMember = window.loadedAdvisorMap[idKey] || member;
-          return renderAdvisorCard(fullMember, idx >= 4);
+          return renderAdvisorCard(fullMember, idx >= 3);
         })
         .join('');
 
       if (loadMoreWrap) {
-        loadMoreWrap.style.display = rawBoardList.length > 4 ? 'block' : 'none';
+        loadMoreWrap.style.display = rawBoardList.length > 3 ? 'block' : 'none';
       }
 
       bindAdvisorProfileButtons();
@@ -736,11 +737,11 @@ async function loadAdvisoryBoardSection() {
   ];
 
   advisorGrid.innerHTML = defaultKeys
-    .map((key, idx) => renderAdvisorCard(window.loadedAdvisorMap[key], idx >= 4))
+    .map((key, idx) => renderAdvisorCard(window.loadedAdvisorMap[key], idx >= 3))
     .join('');
 
   if (loadMoreWrap) {
-    loadMoreWrap.style.display = 'block';
+    loadMoreWrap.style.display = defaultKeys.length > 3 ? 'block' : 'none';
   }
 
   bindAdvisorProfileButtons();
