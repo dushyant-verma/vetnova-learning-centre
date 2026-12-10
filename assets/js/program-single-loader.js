@@ -60,6 +60,11 @@ async function initProgramSinglePage() {
     heroTitle.textContent = cleanTitle;
   }
 
+  const batchHeaderTitle = document.querySelector(".single-batch-header h3");
+  if (batchHeaderTitle) {
+    batchHeaderTitle.textContent = cleanTitle;
+  }
+
   const heroDesc = document.getElementById("program-single-desc");
   if (heroDesc) {
     heroDesc.textContent = program.description;
@@ -128,7 +133,7 @@ async function initProgramSinglePage() {
 
   // Update WhatsApp enquiry buttons with official number and program-specific prefilled message
   const waNumber = (window.VETNOVA_CONTACT && window.VETNOVA_CONTACT.whatsappIntl) || '919272561089';
-  const waMsg = encodeURIComponent(`Hello VetNova Academy, I would like to enquire about the ${cleanTitle} program.`);
+  const waMsg = encodeURIComponent(`Hello VetNova Academy, I would like to enquire about the ${cleanTitle} programme.`);
   document.querySelectorAll("a[href*='wa.me']").forEach(btn => {
     btn.setAttribute("href", `https://wa.me/${waNumber}?text=${waMsg}`);
   });

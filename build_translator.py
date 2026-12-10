@@ -101,8 +101,8 @@ DICTIONARY = {
     "Download Syllabus": "पाठ्यक्रम डाउनलोड करें",
     "Download Prospectus": "प्रॉस्पेक्टस डाउनलोड करें",
     "Wagholi, Pune": "वाघोली, पुणे",
-    "Gawadewadi, Wagholi, Pune, MH 412207": "गावडेवाड़ी, वाघोली, पुणे, महाराष्ट्र 412207",
-    "Gawadewadi – Wagholi, Pune": "गावडेवाड़ी – वाघोली, पुणे",
+    "Gavadewadi, Wagholi, Pune, MH 412207": "गावडेवाड़ी, वाघोली, पुणे, महाराष्ट्र 412207",
+    "Gavadewadi – Wagholi, Pune": "गावडेवाड़ी – वाघोली, पुणे",
 
     # Global Footer & Trust Strip
     "Empowering Veterinary Professionals Through Practical Clinical Excellence.": "व्यावहारिक क्लिनिकल उत्कृष्टता के माध्यम से पशु चिकित्सा पेशेवरों को सशक्त बनाना।",
@@ -485,7 +485,7 @@ DICTIONARY = {
     "Response < 2 Hours": "प्रतिक्रिया < 2 घंटे",
     "Book Free Counselling Session": "निःशुल्क परामर्श सत्र बुक करें",
     "Select your profile below so we can tailor course guidance to your exact learning background.": "नीचे अपना प्रोफ़ाइल चुनें ताकि हम आपके सीखने के अनुसार पाठ्यक्रम मार्गदर्शन तैयार कर सकें।",
-    "I am a... *": "मैं एक हूँ... *",
+    "I am enquiring as a... *": "मैं एक हूँ... *",
     "Practicing Vet": "अभ्यास करने वाले पशु चिकित्सक",
     "Fresh Grad / Intern": "नए स्नातक / इंटर्न",
     "Vet Nurse / Paravet": "वेट नर्स / पैरा-वेट",
@@ -497,7 +497,7 @@ DICTIONARY = {
     "Complete curriculum & batch schedules": "पूर्ण पाठ्यक्रम और बैच कार्यक्रम",
     "Complete curriculum &amp; batch schedules": "पूर्ण पाठ्यक्रम और बैच कार्यक्रम",
     "Download our official prospectus detailing wet lab hours, faculty credentials, and fee structures.": "वेट लैब घंटे, संकाय साख और शुल्क संरचना का विवरण देने वाला हमारा आधिकारिक प्रॉस्पेक्टस डाउनलोड करें।",
-    "Preferred Training Period *": "पसंदीदा प्रशिक्षण अवधि *",
+    "Preferred Training Dates or Period *": "पसंदीदा प्रशिक्षण अवधि *",
     "Select Preferred Timeline": "पसंदीदा समय-सीमा चुनें",
     "Next 1 month": "अगले 1 महीने में",
     "1–3 months": "1–3 महीने में",

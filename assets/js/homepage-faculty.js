@@ -120,7 +120,7 @@ function renderFacultyDirectoryCards(facultyArray) {
     directoryGrid.innerHTML = `
       <div class="faculty-empty-state" style="grid-column: 1 / -1; text-align: center; padding: 60px 24px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 20px;">
         <i class="fa-solid fa-user-doctor" style="font-size: 40px; color: #94a3b8; margin-bottom: 16px; display: block;"></i>
-        <h3 style="font-size: 1.2rem; color: #334155; margin-bottom: 8px; font-weight: 600;">No Faculty Members Found</h3>
+        <h3 style="font-size: 1.2rem; color: #334155; margin-bottom: 8px; font-weight: 600;">Faculty profiles are being updated. Please contact our academic team for information about programme instructors.</h3>
         <p style="font-size: 0.95rem; color: #64748b; margin: 0;">No matching published faculty members for this selection.</p>
       </div>
     `;

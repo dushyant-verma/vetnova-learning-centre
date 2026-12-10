@@ -8,55 +8,73 @@ document.addEventListener('DOMContentLoaded', () => {
   initBatches();
 });
 
+const FACULTY_PLACEHOLDER = 'Faculty Mentor — To Be Announced';
+
+const BATCH_LEGACY_SLUG_ALIASES = {
+  'radiology-ultrasound': 'diagnostic-imaging',
+  'emergency-medicine': 'emergency-and-critical-care'
+};
+
 const DEFAULT_UPCOMING_BATCHES = [
   {
-    _id: 'batch-1',
-    programName: 'Veterinary Skill-Up Program (Flagship)',
-    programSlug: 'veterinary-skill-up',
-    facultyName: 'Dr. Purushottam Narute & Specialist Faculty',
-    startDate: new Date(Date.now() + 14 * 86400000).toISOString(),
-    endDate: new Date(Date.now() + 16 * 86400000).toISOString(),
-    duration: '3 Days',
-    seatStatus: '🟢 4 Seats Available',
-    status: 'Upcoming'
-  },
-  {
-    _id: 'batch-2',
-    programName: 'Soft Tissue Surgery Track',
+    _id: 'upcoming-batch-1',
+    programName: 'Soft Tissue Surgery',
     programSlug: 'soft-tissue-surgery',
-    facultyName: 'Dr. V. M. Chariar & Surgery Fellows',
-    startDate: new Date(Date.now() + 28 * 86400000).toISOString(),
-    endDate: new Date(Date.now() + 30 * 86400000).toISOString(),
-    duration: '3 Days',
-    seatStatus: '🟡 2 Seats Remaining',
-    status: 'Upcoming'
-  },
-  {
-    _id: 'batch-3',
-    programName: 'Emergency and Critical Care',
-    programSlug: 'emergency-and-critical-care',
-    facultyName: 'Dr. M. Chandrasekar & Emergency Team',
-    startDate: new Date(Date.now() + 42 * 86400000).toISOString(),
-    endDate: new Date(Date.now() + 44 * 86400000).toISOString(),
-    duration: '3 Days',
-    seatStatus: '🟢 6 Seats Available',
+    facultyName: FACULTY_PLACEHOLDER,
+    startDate: null,
+    endDate: null,
+    seatStatus: 'Admissions to Be Announced',
     status: 'Upcoming'
   }
 ];
 
-const DEFAULT_ONGOING_BATCHES = [
-  {
-    _id: 'batch-4',
-    programName: 'Diagnostic Imaging & Radiology',
-    programSlug: 'diagnostic-imaging',
-    facultyName: 'Dr. V. M. Chariar',
-    startDate: new Date(Date.now() - 2 * 86400000).toISOString(),
-    endDate: new Date(Date.now() + 0 * 86400000).toISOString(),
-    duration: '3 Days',
-    seatStatus: '🔴 Batch In Progress',
-    status: 'Ongoing'
+const DEFAULT_ONGOING_BATCHES = [];
+
+function normalizeBatchWithCatalog(batch) {
+  if (!batch || typeof batch !== 'object') return null;
+
+  // Exclude test, dummy, or placeholder CMS records
+  const notes = (batch.notes || '').trim();
+  const batchTitle = (batch.batchTitle || '').trim();
+  if (
+    batch.isDemo ||
+    batch.isDummy ||
+    /^(test|dummy|sample|placeholder)\b/i.test(notes) ||
+    /^(test|dummy|sample|placeholder)\b/i.test(batchTitle)
+  ) {
+    return null;
   }
-];
+
+  const catalog = (typeof window.getVetNovaAuthoritativePrograms === 'function')
+    ? window.getVetNovaAuthoritativePrograms()
+    : ((Array.isArray(window.VETNOVA_28_PROGRAMS) ? window.VETNOVA_28_PROGRAMS : [])
+        .filter(p => p && p.status !== 'Draft' && !(typeof window.isVetNovaDummyProgram === 'function' && window.isVetNovaDummyProgram(p))));
+
+  const rawSlug = (batch.programSlug || '').toLowerCase().trim().replace(/\.html$/, '');
+  const canonicalSlug = BATCH_LEGACY_SLUG_ALIASES[rawSlug] || rawSlug;
+  const rawName = (batch.programName || '').toLowerCase().trim();
+
+  let match = null;
+  if (canonicalSlug) {
+    match = catalog.find(p => (p.slug || '').toLowerCase() === canonicalSlug);
+  }
+  if (!match && rawName) {
+    match = catalog.find(p => (p.title || '').toLowerCase() === rawName);
+  }
+
+  // Only render batches tied to genuine /programs offerings
+  if (catalog.length > 0 && !match) {
+    return null;
+  }
+
+  return {
+    ...batch,
+    programName: match ? match.title : batch.programName,
+    programSlug: match ? match.slug : canonicalSlug,
+    duration: batch.duration || (match && match.duration) || '3 Days',
+    facultyName: FACULTY_PLACEHOLDER
+  };
+}
 
 async function initBatches() {
   const upcomingPanel = document.getElementById('panel-upcoming-batches');
@@ -92,8 +110,10 @@ async function initBatches() {
   let ongoingBatches = [];
 
   if (Array.isArray(batches) && batches.length > 0) {
-    // Genuine CMS Data: Filter into Upcoming and Ongoing based on status precedence
-    batches.forEach(batch => {
+    // Genuine CMS Data: Normalize with /programs catalog, exclude dummy/non-catalog programs, and classify
+    batches.forEach(rawBatch => {
+      const batch = normalizeBatchWithCatalog(rawBatch);
+      if (!batch) return;
       const classification = classifyBatch(batch);
       if (classification === 'upcoming') {
         upcomingBatches.push(batch);
@@ -102,19 +122,21 @@ async function initBatches() {
       }
     });
 
-    if (upcomingBatches.length === 0 && ongoingBatches.length === 0) {
-      upcomingBatches = DEFAULT_UPCOMING_BATCHES;
-      ongoingBatches = DEFAULT_ONGOING_BATCHES;
+    if (upcomingBatches.length === 0) {
+      upcomingBatches = DEFAULT_UPCOMING_BATCHES.map(normalizeBatchWithCatalog).filter(Boolean);
+    }
+    if (ongoingBatches.length === 0) {
+      ongoingBatches = DEFAULT_ONGOING_BATCHES.map(normalizeBatchWithCatalog).filter(Boolean);
     }
   } else {
-    upcomingBatches = DEFAULT_UPCOMING_BATCHES;
-    ongoingBatches = DEFAULT_ONGOING_BATCHES;
+    upcomingBatches = DEFAULT_UPCOMING_BATCHES.map(normalizeBatchWithCatalog).filter(Boolean);
+    ongoingBatches = DEFAULT_ONGOING_BATCHES.map(normalizeBatchWithCatalog).filter(Boolean);
   }
 
-  // Sort upcoming batches by startDate ascending
-  upcomingBatches.sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime());
-  // Sort ongoing batches by startDate ascending
-  ongoingBatches.sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime());
+  // Sort upcoming & ongoing batches safely (allowing null startDate)
+  const sortByStart = (a, b) => (a.startDate ? new Date(a.startDate).getTime() : 0) - (b.startDate ? new Date(b.startDate).getTime() : 0);
+  upcomingBatches.sort(sortByStart);
+  ongoingBatches.sort(sortByStart);
 
   // Render both panels
   if (upcomingPanel) {
@@ -161,7 +183,16 @@ function classifyBatch(batch) {
   if (rawStatus === 'upcoming') {
     return 'upcoming';
   }
+  // If explicitly ongoing, still treat cohorts whose endDate has already passed as completed
   if (rawStatus === 'ongoing') {
+    if (batch.endDate) {
+      const e = new Date(batch.endDate);
+      const todayStart = new Date();
+      todayStart.setHours(0, 0, 0, 0);
+      if (!isNaN(e.getTime()) && e.getTime() < todayStart.getTime()) {
+        return 'completed';
+      }
+    }
     return 'ongoing';
   }
 
@@ -253,10 +284,10 @@ function renderUpcomingBatches(batches, container, isDemoFallback = false) {
   if (!batches || batches.length === 0) {
     container.innerHTML = `
       <div style="background-color: var(--white); border-radius: var(--radius-xl); border: 1px solid #e2e8f0; padding: 48px 24px; text-align: center; box-shadow: var(--soft-shadow);">
-        <i class="fa-solid fa-calendar-xmark" style="font-size: 38px; color: #94a3b8; margin-bottom: 14px; display: inline-block;"></i>
-        <h3 style="margin: 0 0 8px; color: var(--navy-2, #14194b); font-size: 19px; font-weight: 700;">No Upcoming Batches Scheduled</h3>
+        <i class="fa-solid fa-calendar-days" style="font-size: 38px; color: var(--teal, #12c7c1); margin-bottom: 14px; display: inline-block;"></i>
+        <h3 style="margin: 0 0 8px; color: var(--navy-2, #14194b); font-size: 19px; font-weight: 700;">Upcoming Practical Batches</h3>
         <p style="color: #64748b; margin: 0 0 20px; font-size: 14.5px; max-width: 520px; margin-left: auto; margin-right: auto; line-height: 1.6;">
-          New batch schedules will be published shortly. Connect with our academic advisors to reserve priority admission.
+          New batches will start soon. Upcoming schedules will be announced shortly.
         </p>
         <a href="contact.html#contact-form" class="btn btn-primary btn-sm btn-apply-now">
           Enquire for Priority Registration <i class="fa-solid fa-arrow-right" style="margin-left: 6px;"></i>
@@ -271,11 +302,11 @@ function renderUpcomingBatches(batches, container, isDemoFallback = false) {
     const bgStyle = isOdd ? 'background-color: #fafcfd;' : '';
     const dateRange = 'Schedule to Be Announced';
     const duration = escapeBatchHtml(batch.duration || '3 Days');
-    const faculty = escapeBatchHtml(batch.facultyName || 'Senior Faculty Mentor');
-    const program = escapeBatchHtml(batch.programName || 'Clinical Program');
+    const faculty = escapeBatchHtml(FACULTY_PLACEHOLDER);
+    const program = escapeBatchHtml(batch.programName || 'Clinical Programme');
     const programLink = batch.programSlug ? `${batch.programSlug}.html` : 'programs.html';
     const enquiryLink = `contact.html?program=${encodeURIComponent(batch.programSlug || batch.programName)}#contact-form`;
-    const seatStatus = escapeBatchHtml(batch.seatStatus || '🟢 Admissions Open');
+    const seatStatus = escapeBatchHtml(batch.seatStatus || 'Admissions to Be Announced');
 
     // Seat status color styling
     let seatColor = 'color: var(--teal, #12c7c1);';
@@ -325,7 +356,7 @@ function renderUpcomingBatches(batches, container, isDemoFallback = false) {
         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14.5px;">
           <thead>
             <tr style="background-color: var(--navy-2, #14194b); color: var(--white, #ffffff);">
-              <th style="padding: 16px 20px; font-weight: 600;">Program Track</th>
+              <th style="padding: 16px 20px; font-weight: 600;">Programme Track</th>
               <th style="padding: 16px 20px; font-weight: 600;">Faculty Mentor</th>
               <th style="padding: 16px 20px; font-weight: 600;">Start Date</th>
               <th style="padding: 16px 20px; font-weight: 600;">Duration</th>
@@ -349,10 +380,10 @@ function renderOngoingBatches(batches, container, isDemoFallback = false) {
   if (!batches || batches.length === 0) {
     container.innerHTML = `
       <div style="background-color: var(--white); border-radius: var(--radius-xl); border: 1px solid #e2e8f0; padding: 48px 24px; text-align: center; box-shadow: var(--soft-shadow);">
-        <i class="fa-solid fa-circle-check" style="font-size: 38px; color: var(--teal, #12c7c1); margin-bottom: 14px; display: inline-block;"></i>
-        <h3 style="margin: 0 0 8px; color: var(--navy-2, #14194b); font-size: 19px; font-weight: 700;">No Batches Currently In Session</h3>
+        <i class="fa-solid fa-calendar-days" style="font-size: 38px; color: var(--teal, #12c7c1); margin-bottom: 14px; display: inline-block;"></i>
+        <h3 style="margin: 0 0 8px; color: var(--navy-2, #14194b); font-size: 19px; font-weight: 700;">Ongoing Practical Batches</h3>
         <p style="color: #64748b; margin: 0 0 20px; font-size: 14.5px; max-width: 520px; margin-left: auto; margin-right: auto; line-height: 1.6;">
-          Active clinical cohorts have concluded. Check upcoming batches to reserve your seat in the next scheduled intake.
+          New batches will start soon. Upcoming schedules will be announced shortly.
         </p>
         <button type="button" class="btn btn-outline btn-sm btn-switch-upcoming">
           View Upcoming Batches <i class="fa-solid fa-arrow-right" style="margin-left: 6px;"></i>
@@ -367,8 +398,8 @@ function renderOngoingBatches(batches, container, isDemoFallback = false) {
     const bgStyle = isOdd ? 'background-color: #fafcfd;' : '';
     const dateRange = 'Batch Currently in Progress';
     const duration = escapeBatchHtml(batch.duration || '3 Days');
-    const faculty = escapeBatchHtml(batch.facultyName || 'Senior Faculty Mentor');
-    const program = escapeBatchHtml(batch.programName || 'Clinical Program');
+    const faculty = escapeBatchHtml(FACULTY_PLACEHOLDER);
+    const program = escapeBatchHtml(batch.programName || 'Clinical Programme');
     const programLink = batch.programSlug ? `${batch.programSlug}.html` : 'programs.html';
     const enquiryLink = `contact.html?program=${encodeURIComponent(batch.programSlug || batch.programName)}#contact-form`;
     const currentStatus = escapeBatchHtml(batch.seatStatus || 'In Session');
@@ -415,7 +446,7 @@ function renderOngoingBatches(batches, container, isDemoFallback = false) {
         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14.5px;">
           <thead>
             <tr style="background-color: var(--navy-2, #14194b); color: var(--white, #ffffff);">
-              <th style="padding: 16px 20px; font-weight: 600;">Program Track</th>
+              <th style="padding: 16px 20px; font-weight: 600;">Programme Track</th>
               <th style="padding: 16px 20px; font-weight: 600;">Faculty Mentor</th>
               <th style="padding: 16px 20px; font-weight: 600;">Batch Dates</th>
               <th style="padding: 16px 20px; font-weight: 600;">Duration</th>

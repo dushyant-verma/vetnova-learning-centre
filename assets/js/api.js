@@ -93,6 +93,20 @@ async function getAdvisoryBoard() {
   return Array.isArray(data) ? data : [];
 }
 
+function isVetNovaDummyProgram(p) {
+  if (!p || typeof p !== 'object') return true;
+  if (p.isDemo || p.isDummy) return true;
+  const title = (p.title || '').trim();
+  const slug = (p.slug || '').trim();
+  const desc = (p.description || '').trim();
+  if (!title || !slug) return true;
+  if (/^(test|dummy|mock|sample|placeholder)\b/i.test(title)) return true;
+  if (/^(test|dummy|mock|sample|placeholder)([-_]|$)/i.test(slug)) return true;
+  if (/^(test|dummy|mock|sample|placeholder)$/i.test(desc)) return true;
+  return false;
+}
+window.isVetNovaDummyProgram = isVetNovaDummyProgram;
+
 /**
  * Fetch all published programs with optional filtering
  * @param {Object} options - Query filters (category, search, status, syllabusStatus)
@@ -106,7 +120,7 @@ async function getPrograms(options = {}) {
   if (options.all) query.all = options.all;
 
   const data = await fetchFromApi('/programs', query);
-  return Array.isArray(data) ? data : [];
+  return Array.isArray(data) ? data.filter(p => !isVetNovaDummyProgram(p)) : [];
 }
 
 /**

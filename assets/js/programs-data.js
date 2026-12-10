@@ -1638,17 +1638,37 @@ function renderThreeStageSyllabusHTML(program, preferredLevel) {
 
   const slug = program.slug || 'program';
 
-  const isFoundationActive = activeLvl === "foundation" || activeLvl === "beginner" || (!activeLvl.includes("inter") && !activeLvl.includes("adv"));
-  const isIntermediateActive = activeLvl === "intermediate" || activeLvl.includes("inter");
-  const isAdvancedActive = activeLvl === "advanced" || activeLvl.includes("adv");
-
-  const urlLevel = (typeof window !== "undefined" && window.location && window.location.search)
-    ? (new URLSearchParams(window.location.search).get("level") || "").toLowerCase()
+  const rawUrlLevel = (typeof window !== "undefined" && window.location && window.location.search)
+    ? (new URLSearchParams(window.location.search).get("level") || "").toLowerCase().trim()
     : "";
-  const filterByLevel = urlLevel === "foundation" || urlLevel === "intermediate" || urlLevel === "advanced";
-  const showFoundation = !filterByLevel || urlLevel === "foundation";
-  const showIntermediate = !filterByLevel || urlLevel === "intermediate";
-  const showAdvanced = !filterByLevel || urlLevel === "advanced";
+  const urlLevel = rawUrlLevel === "beginner" ? "foundation" : rawUrlLevel;
+
+  const isSpecificLevel = urlLevel === "foundation" || urlLevel === "intermediate" || urlLevel === "advanced";
+  const isAllLevels = urlLevel === "all";
+
+  const isFoundationActive = isAllLevels || activeLvl === "foundation" || activeLvl === "beginner" || (!activeLvl.includes("inter") && !activeLvl.includes("adv"));
+  const isIntermediateActive = isAllLevels || activeLvl === "intermediate" || activeLvl.includes("inter");
+  const isAdvancedActive = isAllLevels || activeLvl === "advanced" || activeLvl.includes("adv");
+
+  const hasFoundationData = fStatus === "Available" && foundation.length > 0;
+  const hasIntermediateData = iStatus === "Available" && intermediate.length > 0;
+  const hasAdvancedData = aStatus === "Available" && advanced.length > 0;
+  const hasAnyData = hasFoundationData || hasIntermediateData || hasAdvancedData;
+
+  let showFoundation = true;
+  let showIntermediate = true;
+  let showAdvanced = true;
+
+  if (isSpecificLevel) {
+    showFoundation = urlLevel === "foundation";
+    showIntermediate = urlLevel === "intermediate";
+    showAdvanced = urlLevel === "advanced";
+  } else if (hasAnyData) {
+    // When showing all levels (explicit ?level=all or direct URL), show available levels clearly separated
+    showFoundation = hasFoundationData || fStatus !== "Unavailable";
+    showIntermediate = hasIntermediateData || iStatus !== "Unavailable";
+    showAdvanced = hasAdvancedData || aStatus !== "Unavailable";
+  }
 
   return `
     <div class="curriculum-list">
@@ -1664,14 +1684,16 @@ function renderThreeStageSyllabusHTML(program, preferredLevel) {
         </button>
         <div class="curriculum-body" id="curriculum-stage-1-${slug}" role="region" aria-label="Stage 1 Foundation Details">
           <p class="curriculum-stage-desc">${stageDescriptions.foundation || "Foundational clinical knowledge, core concepts, essential terminology, safety, and basic procedure preparation."}</p>
-          ${fStatus === "Available" && foundation.length > 0 ? `
+          ${hasFoundationData ? `
             <ul class="curriculum-topics">
               ${foundation.map(t => `<li>${t}</li>`).join("")}
             </ul>
           ` : `
             <div class="curriculum-stage-pending" style="padding: 10px 0; color: #64748b; font-style: italic;">
-              <i class="fa-solid fa-clock" style="color: #d97706; margin-right: 6px;"></i>
-              Detailed Foundation syllabus coming soon. Please contact VetNova for preliminary course outline.
+              <i class="fa-solid fa-circle-info" style="color: #0d9488; margin-right: 6px;"></i>
+              ${isSpecificLevel
+                ? "This programme does not currently offer a Foundation level curriculum. Explore Intermediate or Advanced levels or contact VetNova admissions."
+                : "Detailed Foundation syllabus coming soon. Please contact VetNova for preliminary course outline."}
             </div>
           `}
         </div>
@@ -1690,14 +1712,16 @@ function renderThreeStageSyllabusHTML(program, preferredLevel) {
         </button>
         <div class="curriculum-body" id="curriculum-stage-2-${slug}" role="region" aria-label="Stage 2 Intermediate Details">
           <p class="curriculum-stage-desc">${stageDescriptions.intermediate || "Hands-on diagnostic approaches, guided demonstrations, case-based learning, and supervised procedural practice."}</p>
-          ${iStatus === "Available" && intermediate.length > 0 ? `
+          ${hasIntermediateData ? `
             <ul class="curriculum-topics">
               ${intermediate.map(t => `<li>${t}</li>`).join("")}
             </ul>
           ` : `
             <div class="curriculum-stage-pending" style="padding: 10px 0; color: #64748b; font-style: italic;">
-              <i class="fa-solid fa-clock" style="color: #d97706; margin-right: 6px;"></i>
-              Detailed Intermediate syllabus coming soon. Please contact VetNova for preliminary course outline.
+              <i class="fa-solid fa-circle-info" style="color: #0d9488; margin-right: 6px;"></i>
+              ${isSpecificLevel
+                ? "This programme does not currently offer an Intermediate level curriculum. Explore Foundation or Advanced levels or contact VetNova admissions."
+                : "Detailed Intermediate syllabus coming soon. Please contact VetNova for preliminary course outline."}
             </div>
           `}
         </div>
@@ -1716,14 +1740,16 @@ function renderThreeStageSyllabusHTML(program, preferredLevel) {
         </button>
         <div class="curriculum-body" id="curriculum-stage-3-${slug}" role="region" aria-label="Stage 3 Advanced Details">
           <p class="curriculum-stage-desc">${stageDescriptions.advanced || "Advanced procedural techniques, complex clinical scenario management, complication mitigation, and competency validation."}</p>
-          ${aStatus === "Available" && advanced.length > 0 ? `
+          ${hasAdvancedData ? `
             <ul class="curriculum-topics">
               ${advanced.map(t => `<li>${t}</li>`).join("")}
             </ul>
           ` : `
             <div class="curriculum-stage-pending" style="padding: 10px 0; color: #64748b; font-style: italic;">
-              <i class="fa-solid fa-clock" style="color: #d97706; margin-right: 6px;"></i>
-              Detailed Advanced syllabus coming soon. Please contact VetNova for preliminary course outline.
+              <i class="fa-solid fa-circle-info" style="color: #0d9488; margin-right: 6px;"></i>
+              ${isSpecificLevel
+                ? "This programme does not currently offer an Advanced level curriculum. Explore Foundation or Intermediate levels or contact VetNova admissions."
+                : "Detailed Advanced syllabus coming soon. Please contact VetNova for preliminary course outline."}
             </div>
           `}
         </div>
@@ -1740,8 +1766,17 @@ window.renderThreeStageSyllabusHTML = renderThreeStageSyllabusHTML;
 async function syncProgramsWithApi() {
   if (typeof getPrograms === "function") {
     try {
-      const livePrograms = await getPrograms({ status: "Published" });
-      if (Array.isArray(livePrograms) && livePrograms.length > 0) {
+      const rawPrograms = await getPrograms({ status: "Published" });
+      const livePrograms = Array.isArray(rawPrograms)
+        ? rawPrograms.filter(p => {
+            if (typeof window.isVetNovaDummyProgram === "function" && window.isVetNovaDummyProgram(p)) return false;
+            if (p.isDemo || p.isDummy || !p.title || !p.slug) return false;
+            if (/^(test|dummy|mock|sample|placeholder)\b/i.test(p.title.trim())) return false;
+            if (/^(test|dummy|mock|sample|placeholder)([-_]|$)/i.test(p.slug.trim())) return false;
+            return true;
+          })
+        : [];
+      if (livePrograms.length > 0) {
         window.VETNOVA_LIVE_PROGRAMS = livePrograms;
 
         // Sync or append into window.VETNOVA_28_PROGRAMS

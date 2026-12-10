@@ -249,23 +249,54 @@ function initScrollSpy() {
    Curriculum Accordion Controller
    ========================================================================== */
 function initCurriculumAccordion() {
-  const urlLevel = (new URLSearchParams(window.location.search).get('level') || '').toLowerCase();
-  if (urlLevel === 'foundation' || urlLevel === 'intermediate' || urlLevel === 'advanced') {
+  const urlLevelRaw = (new URLSearchParams(window.location.search).get('level') || '').toLowerCase().trim();
+  const urlLevel = urlLevelRaw === 'beginner' ? 'foundation' : urlLevelRaw;
+  const isSpecificLevel = urlLevel === 'foundation' || urlLevel === 'intermediate' || urlLevel === 'advanced';
+  const isAllLevels = urlLevel === 'all';
+
+  if (isSpecificLevel) {
     const stageMap = {
       foundation: 'stage-foundation',
       intermediate: 'stage-intermediate',
       advanced: 'stage-advanced'
     };
+    const levelLabelMap = {
+      foundation: 'Foundation',
+      intermediate: 'Intermediate',
+      advanced: 'Advanced'
+    };
     const targetBadgeClass = stageMap[urlLevel];
-    document.querySelectorAll('.curriculum-list .curriculum-item').forEach(item => {
+    const items = Array.from(document.querySelectorAll('.curriculum-list .curriculum-item'));
+    let matchedCount = 0;
+
+    items.forEach(item => {
       const badge = item.querySelector('.curriculum-mod-badge');
       if (badge && !badge.classList.contains(targetBadgeClass)) {
         item.remove();
       } else if (badge && badge.classList.contains(targetBadgeClass)) {
+        matchedCount++;
         item.classList.add('active');
         const h = item.querySelector('.curriculum-header');
         if (h) h.setAttribute('aria-expanded', 'true');
       }
+    });
+
+    if (items.length > 0 && matchedCount === 0) {
+      const listEl = document.querySelector('.curriculum-list');
+      if (listEl) {
+        listEl.innerHTML = `
+          <div class="curriculum-stage-pending" style="padding: 20px 24px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; color: #475569;">
+            <i class="fa-solid fa-circle-info" style="color: var(--teal, #12c7c1); margin-right: 8px;"></i>
+            This programme does not currently offer a ${levelLabelMap[urlLevel]} curriculum track.
+          </div>
+        `;
+      }
+    }
+  } else if (isAllLevels) {
+    document.querySelectorAll('.curriculum-list .curriculum-item').forEach(item => {
+      item.classList.add('active');
+      const h = item.querySelector('.curriculum-header');
+      if (h) h.setAttribute('aria-expanded', 'true');
     });
   }
 
@@ -799,246 +830,7 @@ const discoveryDatabase = {
       ]
     }
   },
-  programs: [
-    {
-      id: 'skill-up',
-      title: 'Veterinary Skill-Up Program',
-      badge: 'FLAGSHIP PROGRAM',
-      category: 'Comprehensive Clinical Track',
-      level: 'Foundation to Advanced',
-      duration: '3 Days',
-      url: 'veterinary-skill-up.html',
-      topics: ['skill-up', 'all'],
-      levels: ['foundation', 'intermediate', 'advanced'],
-      image: 'assets/images/programs/program-skill-up.webp',
-      description: 'Comprehensive clinical mastery module covering soft tissue surgery, digital radiology, abdominal ultrasound, and emergency triage.',
-      outcomes: ['Soft Tissue Surgery', 'Digital Radiology', 'ECG & Cardiology', 'Emergency Triage']
-    },
-    {
-      id: 'soft-tissue-surgery',
-      title: 'Soft Tissue Surgery Masterclass',
-      badge: 'SURGERY TRACK',
-      category: 'Surgery',
-      level: 'Intermediate to Advanced',
-      duration: '3 Days',
-      url: 'soft-tissue-surgery.html',
-      topics: ['surgery', 'all'],
-      levels: ['foundation', 'intermediate', 'advanced'],
-      image: 'assets/images/programs/program-surgery.webp',
-      description: 'Master standard surgical incisions, stitching techniques, spay/neuter protocols, and abdominal organ surgeries under direct mentor guidance.',
-      outcomes: ['Independent Surgical Cases', 'OT Sterilization Protocols', 'Abdominal Organ Surgeries', 'Tissue Handling']
-    },
-    {
-      id: 'orthopaedics',
-      title: 'Small Animal Orthopaedics',
-      badge: 'SURGERY SPECIALIST',
-      category: 'Surgery',
-      level: 'Intermediate to Advanced',
-      duration: '3 Days',
-      url: 'orthopaedics.html',
-      topics: ['surgery', 'all'],
-      levels: ['intermediate', 'advanced'],
-      image: 'assets/images/programs/program-orthopaedics.webp',
-      description: 'Hands-on orthopaedic surgery curriculum covering fracture mechanics, bone splinting, internal/external fixation, and joint stabilization.',
-      outcomes: ['Bone Fracture Fixation', 'Dynamic Bone Plating', 'IM Pinning', 'Post-Op Radiology']
-    },
-    {
-      id: 'radiology-ultrasound',
-      title: 'Ultrasound & Diagnostic Radiology',
-      badge: 'RADIOLOGY TRACK',
-      category: 'Diagnostics & Imaging',
-      level: 'Foundation to Intermediate',
-      duration: '3 Days',
-      url: 'radiology-ultrasound.html',
-      topics: ['radiology', 'all'],
-      levels: ['foundation', 'intermediate'],
-      image: 'assets/images/facility-radiology.webp',
-      description: 'Hands-on probe handling, acoustic windows, systematic abdominal scanning, and digital radiograph contrast reading.',
-      outcomes: ['Abdominal FAST Scanning', 'Probe Ergonomics', 'X-Ray Contrast Interpretation', 'Organ Mapping']
-    },
-    {
-      id: 'diagnostic-imaging',
-      title: 'Diagnostic Imaging',
-      badge: 'DIAGNOSTIC SPECIALIZATION',
-      category: 'Diagnostics & Imaging',
-      level: 'Foundation to Advanced',
-      duration: '3 Days',
-      url: 'diagnostic-imaging.html',
-      topics: ['radiology', 'all'],
-      levels: ['foundation', 'intermediate', 'advanced'],
-      image: 'assets/images/facility-radiology.webp',
-      description: 'In-depth radiographic positioning, contrast studies, thoracic evaluation, and abdominal ultrasonography interpretation.',
-      outcomes: ['Thoracic & Abdominal X-Ray', 'Ultrasound Interpretation', 'Artifact Recognition', 'Case Auditing']
-    },
-    {
-      id: 'emergency-care',
-      title: 'Emergency & Critical Care Triage',
-      badge: 'EMERGENCY TRACK',
-      category: 'Emergency & Critical Care',
-      level: 'Intermediate to Advanced',
-      duration: '3 Days',
-      url: 'emergency-and-critical-care.html',
-      topics: ['emergency', 'all'],
-      levels: ['foundation', 'intermediate', 'advanced'],
-      image: 'assets/images/learning-path-specialist.webp',
-      description: 'Rapid patient triage, RECOVER CPR resuscitation protocols, fluid therapy management, and ICU monitoring for small animals.',
-      outcomes: ['RECOVER CPR Protocols', 'IV Catheterization & Shock', 'Fluid Resuscitation', 'ICU Monitoring']
-    },
-    {
-      id: 'pet-first-aid',
-      title: 'Pet First Aid & Emergency Response',
-      badge: 'PET CARE WORKSHOP',
-      category: 'Emergency & Critical Care',
-      level: 'Foundational',
-      duration: '2 Days Workshop',
-      url: 'emergency-medicine.html',
-      topics: ['emergency', 'all'],
-      levels: ['foundation'],
-      image: 'assets/vet_selector_petcare_card.webp',
-      description: 'Essential hands-on training for pet owners, rescuers, and clinic assistants on wound dressing, toxin response, choking release, and pet CPR.',
-      outcomes: ['Choking & CPR Simulation', 'Wound Bandaging', 'Toxin Emergency Action', 'First Aid Kit Usage']
-    },
-    {
-      id: 'vet-nurse',
-      title: 'Certified Vet Nursing & Paravet Skills',
-      badge: 'VET NURSE TRACK',
-      category: 'Veterinary Nursing',
-      level: 'Foundational',
-      duration: '3 Days',
-      url: 'vet-nurse-programme.html',
-      topics: ['nurse', 'all'],
-      levels: ['foundation', 'intermediate'],
-      image: 'assets/images/learning-path-nurse.webp',
-      description: 'Designed for clinic assistants and nursing staff to master patient restraint, surgical scrub prep, anesthesia monitoring, and wound care.',
-      outcomes: ['Patient Restraint & IV Setup', 'OT Scrub & Sterilization', 'Anesthesia Monitoring', 'Clinic Workflow']
-    },
-    {
-      id: 'anaesthesia-and-pain-management',
-      title: 'Anaesthesia and Pain Management',
-      badge: 'ANAESTHESIA TRACK',
-      category: 'Anaesthesia',
-      level: 'Foundation to Advanced',
-      duration: '3 Days',
-      url: 'anaesthesia-and-pain-management.html',
-      topics: ['emergency', 'nurse', 'all'],
-      levels: ['foundation', 'intermediate', 'advanced'],
-      image: 'assets/images/programs/program-anaesthesia.webp',
-      description: 'Pre-anaesthetic patient evaluation, multi-modal analgesia, inhalation anaesthesia protocols, and intra-operative monitoring.',
-      outcomes: ['Inhalation Anaesthesia', 'Multi-Modal Analgesia', 'Vapour Machine Setup', 'Emergency Reversal']
-    },
-    {
-      id: 'general-medicine',
-      title: 'General Medicine',
-      badge: 'INTERNAL MEDICINE',
-      category: 'Internal Medicine',
-      level: 'Foundation to Advanced',
-      duration: '3 Days',
-      url: 'general-medicine.html',
-      topics: ['skill-up', 'all'],
-      levels: ['foundation', 'intermediate', 'advanced'],
-      image: 'assets/images/programs/program-skill-up.webp',
-      description: 'Systematic clinical diagnostic and therapeutic protocols for small animal internal medicine practice.',
-      outcomes: ['Clinical Exam & History', 'Fluid Therapy Plans', 'Diagnostic Workups', 'Rational Drug Use']
-    },
-    {
-      id: 'veterinary-cardiology',
-      title: 'Veterinary Cardiology',
-      badge: 'CARDIOLOGY TRACK',
-      category: 'Internal Medicine',
-      level: 'Intermediate to Advanced',
-      duration: '3 Days',
-      url: 'veterinary-cardiology.html',
-      topics: ['skill-up', 'all'],
-      levels: ['intermediate', 'advanced'],
-      image: 'assets/images/programs/program-cardiology.webp',
-      description: 'Cardiac auscultation, ECG rhythm interpretation, cardiac ultrasound Doppler basics, and heart failure management.',
-      outcomes: ['ECG Lead Placement', 'Arrhythmia Recognition', 'Heart Failure Triage', 'Cardiology Prescriptions']
-    },
-    {
-      id: 'laboratory-diagnostics',
-      title: 'Laboratory Diagnostics',
-      badge: 'LAB DIAGNOSTICS',
-      category: 'Diagnostics & Imaging',
-      level: 'Foundation to Intermediate',
-      duration: '3 Days',
-      url: 'laboratory-diagnostics.html',
-      topics: ['radiology', 'all'],
-      levels: ['foundation', 'intermediate'],
-      image: 'assets/images/programs/program-laboratory-diagnostics.webp',
-      description: 'Microscope calibration, rapid in-house test kits, gram staining, skin scraping, and cytological preparation techniques.',
-      outcomes: ['In-House Test Kits', 'Microscope Alignment', 'Skin Scraping Cytology', 'Sample Preservation']
-    },
-    {
-      id: 'clinical-pathology',
-      title: 'Clinical Pathology',
-      badge: 'PATHOLOGY TRACK',
-      category: 'Pathology & Diagnostics',
-      level: 'Foundation to Advanced',
-      duration: '3 Days',
-      url: 'clinical-pathology.html',
-      topics: ['radiology', 'all'],
-      levels: ['foundation', 'intermediate', 'advanced'],
-      image: 'assets/images/programs/program-clinical-pathology.webp',
-      description: 'Complete blood count, peripheral blood smear cytology, biochemical profiles, urinalysis, and body fluid interpretation.',
-      outcomes: ['Blood Smear Cytology', 'Biochemistry Reading', 'Urine Sediment Exam', 'Rapid Lab Staining']
-    },
-    {
-      id: 'clinical-microbiology',
-      title: 'Clinical Microbiology',
-      badge: 'MICROBIOLOGY TRACK',
-      category: 'Pathology & Diagnostics',
-      level: 'Intermediate to Advanced',
-      duration: '3 Days',
-      url: 'clinical-microbiology.html',
-      topics: ['radiology', 'all'],
-      levels: ['intermediate', 'advanced'],
-      image: 'assets/images/programs/program-microbiology.webp',
-      description: 'Bacterial culture techniques, antibiotic sensitivity testing, fungal identification, and antimicrobial resistance monitoring.',
-      outcomes: ['Culture & Sensitivity', 'Gram Staining', 'Fungal Diagnostics', 'Antimicrobial Stewardship']
-    },
-    {
-      id: 'veterinary-dentistry',
-      title: 'Veterinary Dentistry',
-      badge: 'DENTISTRY TRACK',
-      category: 'Dentistry & Oral Surgery',
-      level: 'Foundation to Advanced',
-      duration: '3 Days',
-      url: 'veterinary-dentistry.html',
-      topics: ['surgery', 'all'],
-      levels: ['foundation', 'intermediate', 'advanced'],
-      image: 'assets/images/programs/program-dentistry.webp',
-      description: 'Ultrasonic scaling, dental charting, nerve blocks, simple and surgical extractions, and periodontal disease therapy.',
-      outcomes: ['Dental Charting', 'Local Nerve Blocks', 'Surgical Extractions', 'Ultrasonic Scaling']
-    },
-    {
-      id: 'veterinary-ethics-and-practice-management',
-      title: 'Veterinary Ethics & Practice Management',
-      badge: 'PRACTICE MANAGEMENT',
-      category: 'Practice Management',
-      level: 'Foundation to Intermediate',
-      duration: '3 Days',
-      url: 'veterinary-ethics-and-practice-management.html',
-      topics: ['nurse', 'all'],
-      levels: ['foundation', 'intermediate'],
-      image: 'assets/images/programs/program-ethics-practice.webp',
-      description: 'Client communication, clinical consent protocols, medical record keeping, inventory control, and veterinary professional ethics.',
-      outcomes: ['Client Communication', 'Informed Consent Forms', 'Medical Records', 'Inventory Control']
-    },
-    {
-      id: 'veterinary-dermatology',
-      title: 'Veterinary Dermatology',
-      badge: 'DERMATOLOGY TRACK',
-      category: 'Dermatology',
-      level: 'Foundation to Advanced',
-      duration: '3 Days',
-      url: 'veterinary-dermatology.html',
-      topics: ['skill-up', 'all'],
-      levels: ['foundation', 'intermediate', 'advanced'],
-      image: 'assets/images/programs/program-dermatology.webp',
-      description: 'Clinical approach to pruritus, deep pyoderma, atopic dermatitis, allergy testing, and cytology of skin and ear lesions.',
-      outcomes: ['Skin & Ear Cytology', 'Allergy Workups', 'Ectoparasite Scrapes', 'Atopy Protocols']
-    }
-  ]
+  programs: []
 };
 
 let discoveryState = {
@@ -1052,21 +844,25 @@ let discoveryMatchedPrograms = [];
 let discoveryVisibleCount = 3;
 
 function getDiscoveryCatalog() {
-  const baseCatalog = (discoveryDatabase.programs || []).filter(p => !p.isDemo);
+  const baseCatalog = [];
+  const source = (Array.isArray(window.VETNOVA_LIVE_PROGRAMS) && window.VETNOVA_LIVE_PROGRAMS.length > 0)
+    ? window.VETNOVA_LIVE_PROGRAMS
+    : (Array.isArray(window.VETNOVA_28_PROGRAMS) ? window.VETNOVA_28_PROGRAMS : []);
 
-  // If window.VETNOVA_28_PROGRAMS is loaded, incorporate any published programs not yet in baseCatalog
-  if (Array.isArray(window.VETNOVA_28_PROGRAMS) && window.VETNOVA_28_PROGRAMS.length > 0) {
-    const existingSlugs = new Set(baseCatalog.map(p => p.url ? p.url.replace('.html', '').toLowerCase() : ''));
-    window.VETNOVA_28_PROGRAMS.forEach(p => {
+  if (source.length > 0) {
+    const existingSlugs = new Set();
+    source.forEach(p => {
+      if (!p || p.status === 'Draft') return;
+      if (typeof window.isVetNovaDummyProgram === 'function' && window.isVetNovaDummyProgram(p)) return;
       const slug = (p.slug || '').toLowerCase();
       if (!existingSlugs.has(slug) && p.title) {
         const cat = (p.category || '').toLowerCase();
         const topics = ['all'];
-        if (cat.includes('surgery')) topics.push('surgery');
+        if (cat.includes('surgery') || cat.includes('dentistry') || cat.includes('ophthalmology')) topics.push('surgery');
         if (cat.includes('imaging') || cat.includes('diagnostic') || cat.includes('pathology')) topics.push('radiology');
         if (cat.includes('emergency') || cat.includes('anaesthesia')) topics.push('emergency');
-        if (cat.includes('nurse') || cat.includes('nursing')) topics.push('nurse');
-        if (cat.includes('medicine') || cat.includes('skill')) topics.push('skill-up');
+        if (cat.includes('practice') || cat.includes('rehab')) topics.push('nurse');
+        if (cat.includes('medicine') || cat.includes('dermatology') || cat.includes('neurology') || cat.includes('oncology')) topics.push('skill-up');
 
         baseCatalog.push({
           id: slug,
@@ -1074,7 +870,7 @@ function getDiscoveryCatalog() {
           badge: (p.category || 'CLINICAL SPECIALTY').toUpperCase(),
           category: p.category || 'Clinical Discipline',
           level: 'Foundation to Advanced',
-          duration: p.duration || '2 to 4 Weeks',
+          duration: p.duration || '3 Days',
           url: `${slug}.html`,
           topics: topics,
           levels: ['foundation', 'intermediate', 'advanced'],
@@ -1133,376 +929,73 @@ function initProgramFinder() {
     'fresh-vet': {
       name: 'fresh vet',
       levelName: 'Foundation',
-      levelBadge: 'Foundation Level Program',
+      levelBadge: 'Foundation Level Programme',
       defaultCategory: 'Beginner'
     },
     'practising-vet': {
       name: 'practising vet',
       levelName: 'Intermediate',
-      levelBadge: 'Intermediate Level Program',
+      levelBadge: 'Intermediate Level Programme',
       defaultCategory: 'Intermediate'
     },
     'specialist': {
       name: 'specialist',
       levelName: 'Advanced',
-      levelBadge: 'Advanced Level Program',
+      levelBadge: 'Advanced Level Programme',
       defaultCategory: 'Advanced'
     }
   };
 
-  // Curated database of real verified VetNova programs matching role & topics
-  const finderDatabase = {
-    'fresh-vet': {
-      'surgery': [
-        {
-          title: 'Soft tissue surgery',
-          level: 'Foundation',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'soft-tissue-surgery.html'
-        },
-        {
-          title: 'Orthopaedics',
-          level: 'Foundation',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'orthopaedics.html'
-        },
-        {
-          title: 'Skill-up program',
-          level: 'Flagship, 4 weeks',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Enrolling Now',
-          url: 'veterinary-skill-up.html'
-        }
-      ],
-      'orthopaedics': [
-        {
-          title: 'Small animal orthopaedics',
-          level: 'Foundation',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'orthopaedics.html'
-        },
-        {
-          title: 'Veterinary skill-up program',
-          level: 'Flagship, 4 weeks',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Enrolling Now',
-          url: 'veterinary-skill-up.html'
-        },
-        {
-          title: 'Physiotherapy & rehabilitation',
-          level: 'Foundation',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'veterinary-physiotherapy-and-rehabilitation.html'
-        }
-      ],
-      'imaging': [
-        {
-          title: 'Diagnostic imaging',
-          level: 'Foundation',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'diagnostic-imaging.html'
-        },
-        {
-          title: 'Radiology & ultrasound',
-          level: 'Foundation',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'radiology-ultrasound.html'
-        },
-        {
-          title: 'General medicine & diagnostics',
-          level: 'Foundation',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'general-medicine.html'
-        }
-      ],
-      'emergency': [
-        {
-          title: 'Emergency and critical care',
-          level: 'Foundation',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'emergency-and-critical-care.html'
-        },
-        {
-          title: 'Anaesthesia & pain management',
-          level: 'Foundation',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'anaesthesia-and-pain-management.html'
-        },
-        {
-          title: 'Pet emergency & ICU triage',
-          level: 'Foundation',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'emergency-medicine.html'
-        }
-      ],
-      'medicine': [
-        {
-          title: 'General medicine',
-          level: 'Foundation',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'general-medicine.html'
-        },
-        {
-          title: 'Veterinary dermatology',
-          level: 'Foundation',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'veterinary-dermatology.html'
-        },
-        {
-          title: 'Infectious diseases',
-          level: 'Foundation',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'infectious-diseases.html'
-        }
-      ]
-    },
+  // Single source of truth: read only published, non-dummy programs matching /programs
+  function getAuthoritativePrograms() {
+    const source = (Array.isArray(window.VETNOVA_LIVE_PROGRAMS) && window.VETNOVA_LIVE_PROGRAMS.length > 0)
+      ? window.VETNOVA_LIVE_PROGRAMS
+      : (Array.isArray(window.VETNOVA_28_PROGRAMS) ? window.VETNOVA_28_PROGRAMS : []);
+    return source.filter(p => {
+      if (!p || p.status === 'Draft') return false;
+      if (typeof window.isVetNovaDummyProgram === 'function' && window.isVetNovaDummyProgram(p)) return false;
+      if (p.isDemo || p.isDummy) return false;
+      const t = (p.title || '').trim();
+      const s = (p.slug || '').trim();
+      if (!t || !s || /^(test|dummy|mock|sample|placeholder)\b/i.test(t) || /^(test|dummy|mock|sample|placeholder)([-_]|$)/i.test(s)) {
+        return false;
+      }
+      return true;
+    });
+  }
 
-    'practising-vet': {
-      'surgery': [
-        {
-          title: 'Soft tissue surgery track',
-          level: 'Intermediate',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'soft-tissue-surgery.html'
-        },
-        {
-          title: 'Veterinary dentistry & extractions',
-          level: 'Intermediate',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'veterinary-dentistry.html'
-        },
-        {
-          title: 'Anaesthesia & pain management',
-          level: 'Intermediate',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'anaesthesia-and-pain-management.html'
-        }
-      ],
-      'orthopaedics': [
-        {
-          title: 'Small animal orthopaedics',
-          level: 'Intermediate',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'orthopaedics.html'
-        },
-        {
-          title: 'Physiotherapy & rehabilitation',
-          level: 'Intermediate',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'veterinary-physiotherapy-and-rehabilitation.html'
-        }
-      ],
-      'imaging': [
-        {
-          title: 'Radiology & ultrasound masterclass',
-          level: 'Intermediate',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'radiology-ultrasound.html'
-        },
-        {
-          title: 'Diagnostic imaging',
-          level: 'Intermediate',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'diagnostic-imaging.html'
-        },
-        {
-          title: 'Clinical pathology',
-          level: 'Intermediate',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'clinical-pathology.html'
-        }
-      ],
-      'emergency': [
-        {
-          title: 'Emergency and critical care',
-          level: 'Intermediate',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'emergency-and-critical-care.html'
-        },
-        {
-          title: 'Anaesthesia and pain management',
-          level: 'Intermediate',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'anaesthesia-and-pain-management.html'
-        }
-      ],
-      'medicine': [
-        {
-          title: 'Veterinary dermatology',
-          level: 'Intermediate',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'veterinary-dermatology.html'
-        },
-        {
-          title: 'Feline medicine',
-          level: 'Intermediate',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'feline-medicine.html'
-        },
-        {
-          title: 'Infectious diseases',
-          level: 'Intermediate',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'infectious-diseases.html'
-        }
-      ]
+  // Interest-to-program mapping against genuine /programs catalog slugs & categories
+  const interestRules = {
+    'surgery': {
+      slugs: ['soft-tissue-surgery', 'veterinary-dentistry', 'anaesthesia-and-pain-management', 'veterinary-ophthalmology'],
+      match: (cat, title) => cat.includes('surgery') || cat.includes('dentistry') || cat.includes('ophthalmology')
     },
-
-    'specialist': {
-      'surgery': [
-        {
-          title: 'Advanced soft tissue organ surgery',
-          level: 'Advanced',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'soft-tissue-surgery.html'
-        },
-        {
-          title: 'Small animal orthopaedics masterclass',
-          level: 'Advanced',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'orthopaedics.html'
-        }
-      ],
-      'orthopaedics': [
-        {
-          title: 'Small animal orthopaedics (bone plating)',
-          level: 'Advanced',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'orthopaedics.html'
-        },
-        {
-          title: 'Veterinary physiotherapy & rehab',
-          level: 'Advanced',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'veterinary-physiotherapy-and-rehabilitation.html'
-        }
-      ],
-      'imaging': [
-        {
-          title: 'Diagnostic imaging & Doppler ultrasound',
-          level: 'Advanced',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'diagnostic-imaging.html'
-        },
-        {
-          title: 'Radiology & ultrasound masterclass',
-          level: 'Advanced',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'radiology-ultrasound.html'
-        }
-      ],
-      'emergency': [
-        {
-          title: 'Emergency and critical care (ICU & ventilator)',
-          level: 'Advanced',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'emergency-and-critical-care.html'
-        }
-      ],
-      'medicine': [
-        {
-          title: 'Veterinary cardiology',
-          level: 'Advanced',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'veterinary-cardiology.html'
-        },
-        {
-          title: 'Veterinary neurology',
-          level: 'Advanced',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'New Batch Dates Coming Soon',
-          url: 'veterinary-neurology.html'
-        },
-        {
-          title: 'Veterinary ophthalmology',
-          level: 'Advanced',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'veterinary-ophthalmology.html'
-        },
-        {
-          title: 'Veterinary oncology',
-          level: 'Advanced',
-          duration: '3 Days',
-          courseLength: '8 Hours / Day',
-          nextBatch: 'Available',
-          url: 'oncology.html'
-        }
-      ]
+    'orthopaedics': {
+      slugs: ['orthopaedics', 'veterinary-physiotherapy-and-rehabilitation'],
+      match: (cat, title) => cat.includes('rehabilitation') || title.includes('orthopaed')
+    },
+    'imaging': {
+      slugs: ['diagnostic-imaging', 'clinical-pathology', 'laboratory-diagnostics', 'clinical-microbiology'],
+      match: (cat) => cat.includes('imaging') || cat.includes('pathology') || cat.includes('diagnostic')
+    },
+    'emergency': {
+      slugs: ['emergency-and-critical-care', 'anaesthesia-and-pain-management', 'veterinary-cardiology'],
+      match: (cat, title) => cat.includes('emergency') || cat.includes('anaesthesia') || title.includes('cardiology')
+    },
+    'medicine': {
+      slugs: ['general-medicine', 'veterinary-dermatology', 'infectious-diseases', 'veterinary-cardiology', 'veterinary-neurology', 'feline-medicine', 'gastroenterology', 'endocrinology', 'nephrology-and-urology', 'oncology'],
+      match: (cat) => cat.includes('medicine') || cat.includes('dermatology') || cat.includes('neurology') || cat.includes('oncology') || cat.includes('exotic')
     }
   };
+
+  const featuredFallbackSlugs = [
+    'soft-tissue-surgery',
+    'diagnostic-imaging',
+    'emergency-and-critical-care',
+    'general-medicine',
+    'orthopaedics',
+    'anaesthesia-and-pain-management'
+  ];
 
   function scrollToFinder() {
     if (container) {
@@ -1597,44 +1090,50 @@ function initProgramFinder() {
       }
     }
 
-    // Resolve matching veterinary programs
+    // Resolve matching veterinary programs dynamically from authoritative /programs dataset
+    const catalog = getAuthoritativePrograms();
+    const bySlug = new Map(catalog.map(p => [(p.slug || '').toLowerCase(), p]));
+    const levelSlug = meta.levelName.toLowerCase();
+    const addedSlugs = new Set();
     let results = [];
-    {
-      const rolePool = finderDatabase[currentRole] || {};
-      const addedTitles = new Set();
 
-      if (currentInterests.has('not-sure') || currentInterests.size === 0) {
-        // Collect across all topics for this role
-        Object.values(rolePool).forEach(list => {
-          list.forEach(p => {
-            if (!addedTitles.has(p.title.toLowerCase())) {
-              results.push(p);
-              addedTitles.add(p.title.toLowerCase());
-            }
-          });
-        });
-      } else {
-        currentInterests.forEach(intKey => {
-          const list = rolePool[intKey] || [];
-          list.forEach(p => {
-            if (!addedTitles.has(p.title.toLowerCase())) {
-              results.push(p);
-              addedTitles.add(p.title.toLowerCase());
-            }
-          });
-        });
+    const addProgramRecord = (p) => {
+      if (!p || !p.slug || !p.title) return;
+      const slugKey = p.slug.toLowerCase();
+      if (addedSlugs.has(slugKey)) return;
+      addedSlugs.add(slugKey);
+      results.push({
+        title: p.title,
+        level: meta.levelName,
+        duration: p.duration || '3 Days',
+        courseLength: p.dailyDuration || p.courseLength || p.trainingSchedule || '8 Hours / Day',
+        url: `${p.slug}.html?level=${encodeURIComponent(levelSlug)}`
+      });
+    };
 
-        // If specific pool has fewer than 2 items, complement with other programs at that level
-        if (results.length < 2) {
-          Object.values(rolePool).forEach(list => {
-            list.forEach(p => {
-              if (results.length < 3 && !addedTitles.has(p.title.toLowerCase())) {
-                results.push(p);
-                addedTitles.add(p.title.toLowerCase());
-              }
-            });
-          });
-        }
+    if (currentInterests.has('not-sure') || currentInterests.size === 0) {
+      featuredFallbackSlugs.forEach(s => addProgramRecord(bySlug.get(s)));
+      if (results.length < 3) {
+        catalog.slice(0, 6).forEach(addProgramRecord);
+      }
+    } else {
+      currentInterests.forEach(intKey => {
+        const rule = interestRules[intKey];
+        if (!rule) return;
+        rule.slugs.forEach(s => addProgramRecord(bySlug.get(s)));
+        catalog.forEach(p => {
+          const cat = (p.category || '').toLowerCase();
+          const title = (p.title || '').toLowerCase();
+          if (rule.match(cat, title)) {
+            addProgramRecord(p);
+          }
+        });
+      });
+
+      if (results.length < 2) {
+        featuredFallbackSlugs.forEach(s => {
+          if (results.length < 3) addProgramRecord(bySlug.get(s));
+        });
       }
     }
 
@@ -1643,10 +1142,10 @@ function initProgramFinder() {
       const levelQuery = encodeURIComponent(meta.levelName);
       matchesGrid.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 36px 20px; background: #f8fafc; border-radius: 12px; border: 1.5px dashed #cbd5e1;">
-          <p style="font-size: 16px; font-weight: 600; color: #334155; margin-bottom: 8px;">No exact programs matched this specific combination for ${meta.name}.</p>
-          <p style="font-size: 14px; color: #64748b; margin-bottom: 18px;">Explore all ${meta.levelBadge} training programs or speak with an academic advisor.</p>
+          <p style="font-size: 16px; font-weight: 600; color: #334155; margin-bottom: 8px;">No exact programmes matched this specific combination for ${meta.name}.</p>
+          <p style="font-size: 14px; color: #64748b; margin-bottom: 18px;">Explore all ${meta.levelBadge} training programmes or speak with an academic advisor.</p>
           <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-            <a href="programs.html?level=${levelQuery}" class="btn btn-primary btn-sm">Explore All ${meta.levelName} Programs <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="programs.html?level=${levelQuery}" class="btn btn-primary btn-sm">Explore All ${meta.levelName} Programmes <i class="fa-solid fa-arrow-right"></i></a>
             <button type="button" class="btn btn-outline btn-sm btn-book-counselling" data-action="book-counselling">Book Free Counselling</button>
           </div>
         </div>
@@ -1662,7 +1161,7 @@ function initProgramFinder() {
           <div><strong>Training Schedule:</strong> ${p.courseLength}</div>
         </div>
         <div class="match-card-actions">
-          <a href="${p.url}" class="finder-view-link">View program <i class="fa-solid fa-arrow-right" style="font-size: 11px; margin-left: 3px;"></i></a>
+          <a href="${p.url}" class="finder-view-link">View programme <i class="fa-solid fa-arrow-right" style="font-size: 11px; margin-left: 3px;"></i></a>
         </div>
       </div>
     `).join('');
@@ -1801,7 +1300,64 @@ function initProgramFinder() {
   // Initial step setup (Step 1 without scrolling)
   updateStep2State();
   goToStep(1, false);
+
+  window.addEventListener('vetnova:programs-synced', () => {
+    if (currentStep === 3) {
+      updateMatches();
+    }
+  });
 }
+
+function getVetNovaAuthoritativePrograms() {
+  const source = (Array.isArray(window.VETNOVA_LIVE_PROGRAMS) && window.VETNOVA_LIVE_PROGRAMS.length > 0)
+    ? window.VETNOVA_LIVE_PROGRAMS
+    : (Array.isArray(window.VETNOVA_28_PROGRAMS) ? window.VETNOVA_28_PROGRAMS : []);
+
+  return source.filter(p => {
+    if (!p || p.status === 'Draft') return false;
+    if (typeof window.isVetNovaDummyProgram === 'function' && window.isVetNovaDummyProgram(p)) return false;
+    if (p.isDemo || p.isDummy) return false;
+    const t = (p.title || '').trim();
+    const s = (p.slug || '').trim();
+    if (!t || !s || /^(test|dummy|mock|sample|placeholder)\b/i.test(t) || /^(test|dummy|mock|sample|placeholder)([-_]|$)/i.test(s)) {
+      return false;
+    }
+    return true;
+  });
+}
+window.getVetNovaAuthoritativePrograms = getVetNovaAuthoritativePrograms;
+
+function populateProgramDropdown(selectEl, preselectTarget = '') {
+  if (!selectEl || selectEl.tagName !== 'SELECT') return;
+  const programs = getVetNovaAuthoritativePrograms();
+  if (!programs.length) return;
+
+  const currentVal = selectEl.value;
+  const previousSlug = (selectEl.selectedIndex >= 0 && selectEl.options[selectEl.selectedIndex]?.dataset?.slug) || '';
+  const target = (preselectTarget || previousSlug || currentVal || '').toLowerCase().trim();
+
+  selectEl.innerHTML = '';
+  let matchedIdx = -1;
+
+  programs.forEach((p, idx) => {
+    const opt = document.createElement('option');
+    opt.value = p.title;
+    opt.textContent = p.title;
+    opt.dataset.slug = (p.slug || '').toLowerCase();
+    selectEl.appendChild(opt);
+
+    if (target) {
+      const slugLower = (p.slug || '').toLowerCase();
+      const titleLower = (p.title || '').toLowerCase();
+      if (slugLower === target || titleLower === target || target.includes(slugLower)) {
+        matchedIdx = idx;
+      }
+    }
+  });
+
+  selectEl.selectedIndex = matchedIdx >= 0 ? matchedIdx : 0;
+}
+window.populateProgramDropdown = populateProgramDropdown;
 
 function initContactForm() {
   const form = document.getElementById('enquiry-form');
@@ -1811,6 +1367,16 @@ function initContactForm() {
   const errorText = document.getElementById('form-error-text');
 
   if (!form || !successState) return;
+
+  // Populate programme dropdowns from authoritative /programs dataset
+  const programSelectEl = document.getElementById('form-program');
+  const urlProgramParam = new URLSearchParams(window.location.search).get('program') || '';
+  if (programSelectEl) {
+    populateProgramDropdown(programSelectEl, urlProgramParam);
+    window.addEventListener('vetnova:programs-synced', () => {
+      populateProgramDropdown(programSelectEl, urlProgramParam);
+    });
+  }
 
   // Query persona pills globally or within form container
   const personaPills = document.querySelectorAll('.persona-pill');
@@ -2186,30 +1752,28 @@ function initEnquiryModal() {
     };
   }
 
-  const SPECIAL_PROGRAM_TITLES = {
-    'veterinary-skill-up': 'Veterinary Skill-Up Program',
-    'skill-up': 'Veterinary Skill-Up Program',
-    'soft-tissue-surgery': 'Soft Tissue Surgery',
-    'radiology-ultrasound': 'Radiology & Ultrasound',
-    'emergency-medicine': 'Emergency Medicine',
-    'emergency-and-critical-care': 'Emergency and Critical Care',
-    'vet-nurse-programme': 'Vet Nurse Programme',
-    'vet-nurse': 'Vet Nurse Programme'
+  const LEGACY_SLUG_PROGRAM_ALIASES = {
+    'radiology-ultrasound': 'diagnostic-imaging',
+    'emergency-medicine': 'emergency-and-critical-care'
   };
 
   function resolveProgramTitleFromSlug(slug) {
     if (!slug) return '';
-    const s = slug.toLowerCase().trim().replace(/\.html$/, '');
-    if (SPECIAL_PROGRAM_TITLES[s]) return SPECIAL_PROGRAM_TITLES[s];
+    const raw = slug.toLowerCase().trim().replace(/\.html$/, '');
+    const s = LEGACY_SLUG_PROGRAM_ALIASES[raw] || raw;
+
+    const catalog = (typeof getVetNovaAuthoritativePrograms === 'function') ? getVetNovaAuthoritativePrograms() : [];
+    const match = catalog.find(p => (p.slug || '').toLowerCase() === s);
+    if (match && match.title) return match.title;
 
     if (Array.isArray(window.VETNOVA_LIVE_PROGRAMS)) {
-      const match = window.VETNOVA_LIVE_PROGRAMS.find(p => (p.slug || '').toLowerCase() === s);
-      if (match && match.title) return match.title;
+      const liveMatch = window.VETNOVA_LIVE_PROGRAMS.find(p => (p.slug || '').toLowerCase() === s);
+      if (liveMatch && liveMatch.title) return liveMatch.title;
     }
 
     if (Array.isArray(window.VETNOVA_28_PROGRAMS)) {
-      const match = window.VETNOVA_28_PROGRAMS.find(p => (p.slug || '').toLowerCase() === s);
-      if (match && match.title) return match.title;
+      const localMatch = window.VETNOVA_28_PROGRAMS.find(p => (p.slug || '').toLowerCase() === s);
+      if (localMatch && localMatch.title) return localMatch.title;
     }
 
     return s.replace(/[-_]+/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
@@ -2322,7 +1886,7 @@ function initEnquiryModal() {
       return 'Specialists & Experienced Vets';
     }
     if (path.includes('pet-first-aid') || path.includes('pet-owners') || path.includes('pet-parents') || path.includes('rescuer')) {
-      return 'Pet Owners & Rescuers';
+      return 'Pet Parents & Rescuers';
     }
 
     return '';
@@ -2410,7 +1974,7 @@ function initEnquiryModal() {
     }
     if (els.modalDesc) {
       els.modalDesc.textContent = options.subtitle || (targetProgram
-        ? `Speak with our admissions mentors regarding the ${targetProgram} program.`
+        ? `Speak with our admissions mentors regarding the ${targetProgram} programme.`
         : 'Speak with our team to find the right veterinary learning programme for your goals.');
     }
 
@@ -2603,9 +2167,9 @@ function initEnquiryModal() {
       const progName = detectProgramName(triggerBtn);
       const isEnquire = triggerBtn.textContent.toLowerCase().includes('enquire') || triggerBtn.dataset.action === 'enquire';
       openModal(e, {
-        title: isEnquire ? 'Enquire About Program' : 'Book a Counselling Session',
+        title: isEnquire ? 'Enquire About Programme' : 'Book a Counselling Session',
         subtitle: progName
-          ? `Speak with our admissions mentors regarding the ${progName} program.`
+          ? `Speak with our admissions mentors regarding the ${progName} programme.`
           : 'Speak with our team to find the right veterinary learning programme for your goals.',
         source: triggerBtn.dataset.source || (isFloating ? (progName ? `Floating Apply Now - ${progName}` : 'Floating Apply Now Button') : (progName ? (isEnquire ? `Popular Courses - ${progName}` : `Program Page - ${progName}`) : (isEnquire ? 'Enquire Button' : 'Book Free Counselling Button'))),
         program: progName,
@@ -3485,7 +3049,7 @@ async function initProgramFilters() {
     : (window.VETNOVA_28_PROGRAMS || window.VETNOVA_PROGRAMS_DATA || []);
 
   const levelNameMap = {
-    'all': 'All Programs',
+    'all': 'All Programmes',
     'beginner': 'Foundation Level',
     'foundation': 'Foundation Level',
     'intermediate': 'Intermediate Level',
@@ -3605,7 +3169,7 @@ async function initProgramFilters() {
 
     // Update Level Selector title text
     if (selectedLevelTitle) {
-      const lLabel = levelNameMap[levelFilter] || 'All Programs';
+      const lLabel = levelNameMap[levelFilter] || 'All Programmes';
       const cLabel = selectedCategory !== 'all' ? ` • ${selectedCategory}` : '';
       selectedLevelTitle.innerHTML = `Active Filter: <strong>${lLabel}</strong>${cLabel}`;
     }
@@ -3642,9 +3206,25 @@ async function initProgramFilters() {
         matchesCategory = cat === sel || cat.includes(sel) || sel.includes(cat);
       }
 
-      // 3. Learning Level matching: All 28 programs are available at Foundation, Intermediate, and Advanced
-      // When a specific level is filtered, all 28 programs support that level with a dedicated syllabus.
-      const matchesLevel = true;
+      // 3. Learning Level matching: verify programme actually supports the requested learning level
+      const programSupportsLevel = (prog, lvl) => {
+        if (!lvl || lvl === 'all') {
+          return true;
+        }
+        const normLvl = lvl === 'beginner' ? 'foundation' : lvl;
+        const statusByLvl = prog.syllabusStatusByLevel && prog.syllabusStatusByLevel[normLvl];
+        if (statusByLvl && ['unavailable', 'hidden', 'none', 'not available'].includes(String(statusByLvl).toLowerCase())) {
+          return false;
+        }
+        const topics = prog.syllabus && Array.isArray(prog.syllabus[normLvl]) ? prog.syllabus[normLvl] : [];
+        if (topics.length > 0) return true;
+        if (statusByLvl === 'Available') return true;
+        if (Array.isArray(prog.levels) && prog.levels.some(l => String(l).toLowerCase().includes(normLvl))) {
+          return true;
+        }
+        return false;
+      };
+      const matchesLevel = programSupportsLevel(p, levelFilter);
 
       return matchesQuery && matchesCategory && matchesLevel;
     });
@@ -3662,7 +3242,7 @@ async function initProgramFilters() {
         if (!programsData || programsData.length === 0) {
           noResultsState.innerHTML = `
             <i class="fa-solid fa-triangle-exclamation empty-filter-icon" style="color: #f59e0b;"></i>
-            <h3>Programs Directory Temporarily Unavailable</h3>
+            <h3>Programmes Directory Temporarily Unavailable</h3>
             <p>We are currently unable to reach the curriculum service. Please check your internet connection or refresh the page.</p>
             <div class="empty-filter-actions">
               <button onclick="window.location.reload()" class="btn btn-outline btn-sm">
@@ -3749,7 +3329,9 @@ async function initProgramFilters() {
 
           const demandText = p.popularityLabel || p.demandLabel || (isPopular ? 'In high demand' : activeLevelName);
           const demandIcon = isPopular ? 'fa-regular fa-star' : 'fa-regular fa-bookmark';
-          const exploreUrl = `${progUrl}#hero`;
+          const levelQueryVal = levelFilter === 'beginner' ? 'foundation' : (levelFilter || 'all');
+          const urlSep = progUrl.includes('?') ? '&' : '?';
+          const exploreUrl = `${progUrl}${urlSep}level=${encodeURIComponent(levelQueryVal)}#hero`;
 
           return `
             <div class="program-card" data-order="${orderNum}" data-slug="${p.slug || ''}" data-category="${p.category || ''}">
@@ -3766,7 +3348,7 @@ async function initProgramFilters() {
                 <div class="program-card-footer">
                   <div class="program-card-actions">
                     <span class="program-demand-indicator"><i class="${demandIcon}"></i> ${demandText}</span>
-                    <a href="${exploreUrl}" class="btn program-explore-btn">Explore program <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="${exploreUrl}" class="btn program-explore-btn">Explore programme <i class="fa-solid fa-arrow-right"></i></a>
                   </div>
                 </div>
               </div>
@@ -3842,7 +3424,7 @@ async function initProgramFilters() {
       filterToggleBtn.setAttribute('aria-expanded', String(isOpen));
       filterToggleBtn.innerHTML = isOpen
         ? '<i class="fa-solid fa-xmark"></i> <span>Close Filters</span>'
-        : '<i class="fa-solid fa-sliders"></i> <span>Filter Programs</span>';
+        : '<i class="fa-solid fa-sliders"></i> <span>Filter Programmes</span>';
     });
   }
 
@@ -3852,17 +3434,22 @@ async function initProgramFilters() {
   if (clearFiltersBtn) clearFiltersBtn.addEventListener('click', resetAllFilters);
   if (personaCloseBtn) personaCloseBtn.addEventListener('click', resetAllFilters);
 
+  const getCurrentCategoryVal = () => {
+    const cr = document.querySelector('input[name="program-category"]:checked');
+    return cr ? cr.value : 'all';
+  };
+
   // Level radio buttons
   document.querySelectorAll('input[name="program-level"]').forEach(radio => {
     radio.addEventListener('change', (e) => {
-      updateUrlParam(e.target.value);
+      updateUrlParam(e.target.value, getCurrentCategoryVal());
       filterPrograms(true);
     });
   });
 
   if (levelSelect) {
     levelSelect.addEventListener('change', () => {
-      updateUrlParam(levelSelect.value);
+      updateUrlParam(levelSelect.value, getCurrentCategoryVal());
       filterPrograms(true);
     });
   }
@@ -4140,7 +3727,7 @@ function updateRelatedPrograms(activeTrack) {
     {
       track: 'surgery',
       badge: 'SURGERY TRACK',
-      title: 'Soft Tissue Surgery Track',
+      title: 'Soft Tissue Surgery',
       desc: 'Intensive surgical workshop covering sterile setup, tissue handling, and suture patterns.',
       duration: '3 Days',
       courseLength: '8 Hours / Day',
@@ -4150,27 +3737,27 @@ function updateRelatedPrograms(activeTrack) {
     {
       track: 'radiology',
       badge: 'DIAGNOSTICS TRACK',
-      title: 'Radiology & Ultrasound Masterclass',
+      title: 'Diagnostic Imaging',
       desc: 'Radiograph reading & hands-on abdominal ultrasound FAST scanning.',
       duration: '3 Days',
       courseLength: '8 Hours / Day',
-      href: 'radiology-ultrasound.html',
+      href: 'diagnostic-imaging.html',
       img: 'assets/images/programs/program-radiology.webp'
     },
     {
       track: 'emergency',
       badge: 'EMERGENCY TRACK',
-      title: 'Pet Emergency & Critical Care',
+      title: 'Emergency and Critical Care',
       desc: 'Handling shock, toxic ingestion, cardiac arrest, fluid resuscitation, and triage.',
       duration: '3 Days',
       courseLength: '8 Hours / Day',
-      href: 'emergency-medicine.html',
+      href: 'emergency-and-critical-care.html',
       img: 'assets/images/programs/program-emergency.webp'
     },
     {
       track: 'medicine',
       badge: 'INTERNAL MEDICINE',
-      title: 'General Medicine & Diagnostics',
+      title: 'General Medicine',
       desc: 'Systematic clinical diagnostic and therapeutic protocols for small animal internal medicine practice.',
       duration: '3 Days',
       courseLength: '8 Hours / Day',
@@ -4180,7 +3767,7 @@ function updateRelatedPrograms(activeTrack) {
     {
       track: 'orthopaedics',
       badge: 'ORTHOPAEDIC SURGERY',
-      title: 'Small Animal Orthopaedics',
+      title: 'Orthopaedics',
       desc: 'Hands-on bone plating, fracture stabilization, pinning, and post-op radiograph evaluation.',
       duration: '3 Days',
       courseLength: '8 Hours / Day',
@@ -4207,7 +3794,7 @@ function updateRelatedPrograms(activeTrack) {
         </div>
         <div class="program-card-footer">
           <div class="program-card-actions">
-            <a class="btn program-explore-btn" href="${item.href}">Explore program <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn program-explore-btn" href="${item.href}">Explore programme <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </div>
       </div>
@@ -4261,7 +3848,7 @@ function initPopularCoursesFilter() {
   if (!pills.length || !cards.length) return;
   const grid = document.querySelector('.popular-courses-grid') || (cards[0] ? cards[0].parentElement : null);
 
-  const MAX_CARDS = 4;
+  const MAX_CARDS = 3;
 
   function filterCards(filter) {
     let matched = 0;
@@ -4380,7 +3967,7 @@ function initPopularCoursesFilter() {
             <p class="popular-course-card-desc">${liveP.shortDescription || liveP.description || ''}</p>
             <div class="popular-course-card-actions">
               <a class="popular-course-btn popular-course-btn-outline popular-course-btn-sm" href="${progUrl}" data-action="enquire" data-program="${liveP.title}">Enquire</a>
-              <a class="popular-course-btn popular-course-btn-primary popular-course-btn-sm" href="${progUrl}">Explore program <i class="fa-solid fa-arrow-right"></i></a>
+              <a class="popular-course-btn popular-course-btn-primary popular-course-btn-sm" href="${progUrl}">Explore programme</a>
             </div>
           </div>
         `;
@@ -5560,10 +5147,10 @@ function initProgramsMegaMenu() {
 
   const roleProgramsData = {
     'fresh-vets': {
-      title: 'Programs for fresh vets',
-      subtitle: 'Every program, at Foundation level',
+      title: 'Programmes for fresh vets',
+      subtitle: 'Every programme, at Foundation level',
       programs: [
-        { name: 'Skill-up program', url: 'veterinary-skill-up.html', featured: true },
+        { name: 'Skill-up programme', url: 'veterinary-skill-up.html', featured: true },
         { name: 'Soft tissue surgery', url: 'soft-tissue-surgery.html' },
         { name: 'Orthopaedics', url: 'orthopaedics.html' },
         { name: 'Ultrasound, X-ray', url: 'radiology-ultrasound.html' },
@@ -5574,8 +5161,8 @@ function initProgramsMegaMenu() {
       ]
     },
     'practising-vets': {
-      title: 'Programs for practising vets',
-      subtitle: 'Every program, at Intermediate level',
+      title: 'Programmes for practising vets',
+      subtitle: 'Every programme, at Intermediate level',
       programs: [
         { name: 'Soft tissue surgery', url: 'soft-tissue-surgery.html', featured: true },
         { name: 'Orthopaedics', url: 'orthopaedics.html' },
@@ -5588,8 +5175,8 @@ function initProgramsMegaMenu() {
       ]
     },
     'specialists': {
-      title: 'Programs for specialists',
-      subtitle: 'Every program, at Advanced level',
+      title: 'Programmes for specialists',
+      subtitle: 'Every programme, at Advanced level',
       programs: [
         { name: 'Advanced orthopaedics', url: 'orthopaedics.html', featured: true },
         { name: 'Advanced soft tissue surgery', url: 'soft-tissue-surgery.html' },
@@ -5602,7 +5189,7 @@ function initProgramsMegaMenu() {
       ]
     },
     'pet-owners': {
-      title: 'Programs for pet owners',
+      title: 'Programmes for pet parents',
       subtitle: 'Hands-on emergency triage, CPR & low-stress handling',
       programs: [
         {

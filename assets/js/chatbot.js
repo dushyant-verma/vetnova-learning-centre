@@ -33,7 +33,7 @@
       { id: 'vet-nurse', name: 'Vet Nurse & Assistant Programme', duration: '3 Days', link: 'vet-nurse-programme.html' }
     ],
     location: {
-      address: 'Gawadewadi, Wagholi, Pune, MH 412207',
+      address: 'Gavadewadi, Wagholi, Pune, MH 412207',
       hours: 'Mon - Sat: 9:00 AM - 6:00 PM',
       phone: '+91 92725 61089',
       whatsapp: '919272561089',
@@ -75,7 +75,7 @@
       return {
         reply: isHi
           ? "आपके बैकग्राउंड के अनुसार, हम हमारे प्रमुख **पशु चिकित्सा स्किल-अप कार्यक्रम** (3 दिन) की अनुशंसा करते हैं। यह विशेष रूप से नए स्नातकों और इंटर्न के लिए कॉलेज के सिद्धांत को वास्तविक क्लिनिकल अभ्यास से जोड़ने हेतु तैयार किया गया है।\n\nक्या आप कार्यक्रम विवरण देखना चाहेंगे या शैक्षणिक काउंसलर से बात करना चाहेंगे?"
-          : "Based on your background, we recommend our flagship **Veterinary Skill-Up Program** (3 Days). It is specifically engineered for fresh graduates and interns to bridge university theory with real-world small animal clinical practice.\n\nWould you like to explore the program details or speak with an academic counsellor?",
+          : "Based on your background, we recommend our flagship **Veterinary Skill-Up Programme** (3 Days). It is specifically engineered for fresh graduates and interns to bridge university theory with real-world small animal clinical practice.\n\nWould you like to explore the programme details or speak with an academic counsellor?",
         ctas: [
           { label: isHi ? 'पशु चिकित्सा स्किल-अप देखें' : 'View Veterinary Skill-Up', action: 'link', link: 'veterinary-skill-up.html' },
           ctaCounselling
@@ -143,7 +143,7 @@
       return {
         reply: isHi
           ? "वेटनोवा कार्यक्रम शुल्क चयनित ट्रैक और अवधि पर निर्भर करता है (3-दिवसीय गहन कार्यशाला से लेकर 4-सप्ताह के पूर्ण क्लिनिकल मॉड्यूल तक)। शुल्क में लैब उपकरण, सर्जिकल सामग्री, पीपीई और पाठ्यक्रम प्रमाणन शामिल हैं।\n\nविस्तृत शुल्क संरचना के लिए कृपया हमारी काउंसलिंग टीम से संपर्क करें।"
-          : "VetNova program fees depend on the selected track and duration (ranging from 3-day intensive workshops to 4-week full clinical mastery modules). Fees include lab equipment, surgical consumables, PPE, and course certification.\n\nPlease connect with our counselling team for detailed fee structures and group registration benefits.",
+          : "VetNova programme fees depend on the selected track and duration (ranging from 3-day intensive workshops to 4-week full clinical mastery modules). Fees include lab equipment, surgical consumables, PPE, and course certification.\n\nPlease connect with our counselling team for detailed fee structures and group registration benefits.",
         ctas: [ctaCounselling, ctaPrograms]
       };
     }
@@ -183,9 +183,9 @@
       return {
         reply: isHi
           ? "वेटनोवा ट्रेनिंग इंस्टीट्यूट यहाँ स्थित है:\n\n📍 **गावडेवाड़ी, वाघोली, पुणे, महाराष्ट्र 412207**\n🕒 खुला: सोम-शनि: सुबह 9:00 – शाम 6:00\n📞 संपर्क: +91 92725 61089\n💬 व्हाट्सएप: +91 92725 61089\n\nहमारे 3,000 वर्ग फुट के व्यावहारिक परिसर में स्टेराइल सर्जिकल सुइट और डायग्नोस्टिक इमेजिंग सुविधाएं हैं।"
-          : "VetNova Training Institute is located at:\n\n📍 **Gawadewadi, Wagholi, Pune, MH 412207**\n🕒 Open Mon-Sat: 9:00 AM – 6:00 PM\n📞 Contact: +91 92725 61089\n💬 WhatsApp: +91 92725 61089\n\nOur campus features a 3,000 sq. ft. practical facility with sterile surgical suites and diagnostic imaging equipment.",
+          : "VetNova Training Institute is located at:\n\n📍 **Gavadewadi, Wagholi, Pune, MH 412207**\n🕒 Open Mon-Sat: 9:00 AM – 6:00 PM\n📞 Contact: +91 92725 61089\n💬 WhatsApp: +91 92725 61089\n\nOur campus features a 3,000 sq. ft. practical facility with sterile surgical suites and diagnostic imaging equipment.",
         ctas: [
-          { label: isHi ? 'दिशा-निर्देश प्राप्त करें (गूगल मैप्स)' : 'Get Directions (Google Maps)', action: 'external', link: 'https://maps.google.com/?q=Gawadewadi+Wagholi+Pune+Maharashtra+412207' },
+          { label: isHi ? 'दिशा-निर्देश प्राप्त करें (गूगल मैप्स)' : 'Get Directions (Google Maps)', action: 'external', link: 'https://maps.google.com/?q=Gavadewadi+Wagholi+Pune+Maharashtra+412207' },
           { label: isHi ? 'व्हाट्सएप पर बात करें' : 'Chat on WhatsApp', action: 'external', link: 'https://wa.me/919272561089' },
           ctaContact
         ]
@@ -198,7 +198,7 @@
       return {
         reply: isHi
           ? "आप कार्यक्रम चयन, बैच उपलब्धता और करियर मार्गदर्शन के लिए हमारी शैक्षणिक टीम के साथ 1-ऑन-1 निःशुल्क सत्र बुक कर सकते हैं।"
-          : "You can book a 1-on-1 session with our academic team to discuss program selection, batch availability, and career pathways.",
+          : "You can book a 1-on-1 session with our academic team to discuss programme selection, batch availability, and career pathways.",
         ctas: [
           ctaCounselling,
           { label: isHi ? 'अभी आवेदन करें' : 'Book Free Counselling', action: 'link', link: 'contact.html' }
@@ -212,7 +212,7 @@
       return {
         reply: isHi
           ? "वेटनोवा पशु चिकित्सालयों, अस्पताल नेटवर्कों और शैक्षणिक संस्थानों के साथ स्टाफ प्रशिक्षण, कौशल उन्नयन और क्लिनिकल साझेदारी के लिए सहयोग करता है।"
-          : "VetNova collaborates with veterinary clinics, hospital networks, and educational organizations for group staff training, skill enhancement programs, and clinical partnerships.",
+          : "VetNova collaborates with veterinary clinics, hospital networks, and educational organizations for group staff training, skill enhancement programmes, and clinical partnerships.",
         ctas: [ctaPartnerships, ctaContact]
       };
     }
@@ -531,8 +531,8 @@
           { q: 'वेटनोवा कहाँ स्थित है?', text: 'वेटनोवा कहाँ स्थित है?' },
           { q: 'परामर्श सत्र बुक करें', text: 'परामर्श सत्र बुक करें' }
         ] : [
-          { q: 'Which program is right for me?', text: 'Which program is right for me?' },
-          { q: 'What programs do you offer?', text: 'What programs do you offer?' },
+          { q: 'Which programme is right for me?', text: 'Which programme is right for me?' },
+          { q: 'What programmes do you offer?', text: 'What programmes do you offer?' },
           { q: 'What are the upcoming batches?', text: 'What are the upcoming batches?' },
           { q: 'Who can apply?', text: 'Who can apply?' },
           { q: 'What are the course fees?', text: 'What are the course fees?' },

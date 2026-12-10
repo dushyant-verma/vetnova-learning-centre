@@ -13517,7 +13517,7 @@ section#faculty-experts,
 .popular-course-btn-sm {
   min-height: var(--btn-min-height-sm, 38px);
   padding: var(--btn-pad-sm, 8px 16px);
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   border-radius: var(--btn-radius-sm, 8px);
 }
 
@@ -13578,7 +13578,7 @@ section#faculty-experts,
 /* Grid & Cards */
 .popular-course-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 28px;
 }
 
@@ -14026,8 +14026,8 @@ section#faculty-experts,
 }
 
 .ps-float-mid-right {
-  top: 50%;
-  right: 18px;
+  top: 92%;
+  right: 31%;
   transform: translateY(-50%);
 }
 
@@ -14798,9 +14798,7 @@ a.btn.btn-primary.btn-block.btn-enquire-now {
   margin-bottom: 10px;
 }
 
-.ps-float-top-right {
-  top: 76px;
-}
+
 
 .ps-float-bottom-left {
   bottom: 56px;

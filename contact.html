@@ -76,9 +76,9 @@
               <div class="contact-card-icon"><i class="fa-solid fa-location-dot"></i></div>
               <h3>Visit Campus</h3>
               <p style="color: var(--muted); font-size: 13px; margin-bottom: 12px;">
-                <a href="https://maps.google.com/?q=Survey+No.+299%2F2%2C+Gat+No.+67%2C+Gavade+Wadi%2C+Wadebolhai%2C+Shirawadi%2C+Pune%2C+Maharashtra+412207"
+                <a href="https://maps.google.com/?q=Survey+No.+299%2F2%2C+Gat+No.+67%2C+Gavade+Wadi%2C+Wadebolai%2C+Shiraswadi%2C+Pune%2C+Maharashtra+412207"
                   target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Survey No.
-                  299/2, Gat No. 67, Gavade Wadi, Wadebolhai, Shirawadi, Pune, Maharashtra – 412207</a>
+                  299/2, Gat No. 67, Gavadewadi, Wadebolai, Shiraswadi, Pune, Maharashtra – 412207</a>
               </p>
               <!-- <strong style="display: block; color: var(--navy-2); font-size: 14px; margin-bottom: 18px;">Pune
                 Campus</strong> -->
@@ -122,7 +122,7 @@
               <div class="persona-selector-wrap" style="margin-bottom: 20px;">
                 <span class="persona-selector-label"
                   style="font-size: 13px; font-weight: 700; color: var(--navy-2); margin-bottom: 8px; display: block;">I
-                  am a... *</span>
+                  am enquiring as a... *</span>
                 <div class="persona-pills" role="radiogroup" aria-label="Select profile">
                   <button type="button" class="persona-pill active" data-persona="practicing_vet" aria-pressed="true"><i
                       class="fa-solid fa-user-doctor"></i> Practising Veterinarian</button>
@@ -191,7 +191,7 @@
                 <div class="form-group">
                   <label for="form-period"
                     style="font-size: 13px; font-weight: 700; color: var(--navy-2); margin-bottom: 6px; display: block;">Preferred
-                    Training Period *</label>
+                    Training Dates or Period *</label>
                   <select id="form-period" required
                     style="width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: var(--radius-md); font-size: 13px;">
                     <option value="" disabled selected>Select Preferred Timeline</option>
@@ -209,20 +209,57 @@
                   <label for="form-program"
                     style="font-size: 13px; font-weight: 700; color: var(--navy-2); margin-bottom: 6px; display: block;">Course
                     Interested In *</label>
-                  <select id="form-program"
+                  <select id="form-program" name="course"
                     style="width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: var(--radius-md); font-size: 13px;">
-                    <option value="skill-up" selected>Veterinary Skill-Up Program (Flagship)</option>
-                    <option value="surgery">Soft Tissue Surgery Track</option>
-                    <option value="radiology">Radiology &amp; Ultrasound Masterclass</option>
-                    <option value="emergency">Pet Emergency Care &amp; ICU Track</option>
-                    <option value="nurse">Vet Nurse &amp; Assistant Programme</option>
+                    <option value="General Medicine" data-slug="general-medicine" selected>General Medicine</option>
+                    <option value="Soft Tissue Surgery" data-slug="soft-tissue-surgery">Soft Tissue Surgery</option>
+                    <option value="Orthopaedics" data-slug="orthopaedics">Orthopaedics</option>
+                    <option value="Veterinary Dermatology" data-slug="veterinary-dermatology">Veterinary Dermatology
+                    </option>
+                    <option value="Infectious Diseases" data-slug="infectious-diseases">Infectious Diseases</option>
+                    <option value="Emergency and Critical Care" data-slug="emergency-and-critical-care">Emergency and
+                      Critical Care</option>
+                    <option value="Anaesthesia and Pain Management" data-slug="anaesthesia-and-pain-management">
+                      Anaesthesia and Pain Management</option>
+                    <option value="Veterinary Cardiology" data-slug="veterinary-cardiology">Veterinary Cardiology
+                    </option>
+                    <option value="Veterinary Neurology" data-slug="veterinary-neurology">Veterinary Neurology</option>
+                    <option value="Veterinary Ophthalmology" data-slug="veterinary-ophthalmology">Veterinary
+                      Ophthalmology</option>
+                    <option value="Veterinary Dentistry" data-slug="veterinary-dentistry">Veterinary Dentistry</option>
+                    <option value="Feline Medicine" data-slug="feline-medicine">Feline Medicine</option>
+                    <option value="Exotic Pet Medicine" data-slug="exotic-pet-medicine">Exotic Pet Medicine</option>
+                    <option value="Diagnostic Imaging" data-slug="diagnostic-imaging">Diagnostic Imaging</option>
+                    <option value="Clinical Pathology" data-slug="clinical-pathology">Clinical Pathology</option>
+                    <option value="Clinical Microbiology" data-slug="clinical-microbiology">Clinical Microbiology
+                    </option>
+                    <option value="Nephrology and Urology" data-slug="nephrology-and-urology">Nephrology and Urology
+                    </option>
+                    <option value="Gastroenterology" data-slug="gastroenterology">Gastroenterology</option>
+                    <option value="Oncology" data-slug="oncology">Oncology</option>
+                    <option value="Endocrinology" data-slug="endocrinology">Endocrinology</option>
+                    <option value="Reproduction and Obstetrics" data-slug="reproduction-and-obstetrics">Reproduction and
+                      Obstetrics</option>
+                    <option value="Veterinary Nutrition" data-slug="veterinary-nutrition">Veterinary Nutrition</option>
+                    <option value="Preventive Medicine and Vaccinology" data-slug="preventive-medicine-and-vaccinology">
+                      Preventive Medicine and Vaccinology</option>
+                    <option value="Behavioural Medicine" data-slug="behavioural-medicine">Behavioural Medicine</option>
+                    <option value="Geriatric Medicine" data-slug="geriatric-medicine">Geriatric Medicine</option>
+                    <option value="Laboratory Diagnostics" data-slug="laboratory-diagnostics">Laboratory Diagnostics
+                    </option>
+                    <option value="Veterinary Physiotherapy and Rehabilitation"
+                      data-slug="veterinary-physiotherapy-and-rehabilitation">Veterinary Physiotherapy and
+                      Rehabilitation</option>
+                    <option value="Veterinary Ethics and Practice Management"
+                      data-slug="veterinary-ethics-and-practice-management">Veterinary Ethics and Practice Management
+                    </option>
                   </select>
                 </div>
 
                 <div class="form-group">
                   <label for="form-experience"
-                    style="font-size: 13px; font-weight: 700; color: var(--navy-2); margin-bottom: 6px; display: block;">Clinical
-                    Experience</label>
+                    style="font-size: 13px; font-weight: 700; color: var(--navy-2); margin-bottom: 6px; display: block;">Years
+                    of Clinical Experience</label>
                   <select id="form-experience"
                     style="width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: var(--radius-md); font-size: 13px;">
                     <option value="Final-Year Intern">Final-Year Intern / Student</option>
@@ -277,7 +314,7 @@
                 <div class="form-group" style="margin-bottom: 12px;">
                   <label for="form-academic-interest"
                     style="font-size: 13px; font-weight: 700; color: var(--navy-2); margin-bottom: 6px; display: block;">Institutional
-                    Program Interest</label>
+                    Programme Interest</label>
                   <select id="form-academic-interest"
                     style="width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: var(--radius-md); font-size: 13px;">
                     <option value="Student Practical Wet-Lab Rotations" selected>Student Practical Wet-Lab Rotations
@@ -285,7 +322,7 @@
                     <option value="Faculty Skill-Up &amp; Advanced Surgical Workshops">Faculty Skill-Up &amp; Advanced
                       Surgical Workshops</option>
                     <option value="University MoU &amp; Joint Certification Program">University MoU &amp; Joint
-                      Certification Program</option>
+                      Certification Programme</option>
                     <option value="Guest Clinical Lectures &amp; Seminars">Guest Clinical Lectures &amp; Seminars
                     </option>
                     <option value="Campus Visit &amp; Surgical Lab Tour">Campus Visit &amp; Surgical Lab Tour</option>
@@ -439,7 +476,7 @@
                 <div class="clarity-item">
                   <div>
                     <b>Campus Address</b>
-                    <span>VetNova Training Institute, Gawadewadi – Wagholi, Pune, Maharashtra 412207.</span>
+                    <span>VetNova Training Institute, Gavadewadi – Wagholi, Pune, Maharashtra 412207.</span>
                   </div>
                 </div>
                 <div class="clarity-item">
@@ -663,6 +700,7 @@
 
   <!-- Interactive JavaScript -->
   <script src="components.js"></script>
+  <script src="assets/js/programs-data.js"></script>
   <script src="assets/js/api.js"></script>
   <script src="assets/js/translator.js"></script>
   <script src="script.js"></script>
