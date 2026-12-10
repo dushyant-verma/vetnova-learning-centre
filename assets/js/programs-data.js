@@ -1506,7 +1506,7 @@ window.VETNOVA_28_PROGRAMS = [
         "Therapeutic ultrasound physics and application for deep tissue joint contractures",
         "Hydrotherapy: underwater treadmill protocols, water height, speed, and water sanitation",
         "Post-operative rehabilitation timelines: cranial cruciate ligament (TPLO/CBLO) and FHO",
-        "Designing structured home exercise programs (HEP) and coaching pet owners"
+        "Designing structured home exercise programs (HEP) and coaching Pet Parents"
       ],
       "advanced": [
         "Neurological rehabilitation for post-spinal surgery (hemilaminectomy) and FCE patients",
@@ -1583,8 +1583,8 @@ window.VETNOVA_28_PROGRAMS = [
 function getProgramBySlug(slugOrId) {
   if (!slugOrId) return null;
   const s = String(slugOrId).toLowerCase().trim().replace(/\.html$/, "");
-  return (window.VETNOVA_28_PROGRAMS || []).find(p => 
-    p.slug === s || 
+  return (window.VETNOVA_28_PROGRAMS || []).find(p =>
+    p.slug === s ||
     p.slug.replace(/-/g, "") === s.replace(/-/g, "") ||
     String(p.order) === s ||
     String(p._id) === s
@@ -1692,8 +1692,8 @@ function renderThreeStageSyllabusHTML(program, preferredLevel) {
             <div class="curriculum-stage-pending" style="padding: 10px 0; color: #64748b; font-style: italic;">
               <i class="fa-solid fa-circle-info" style="color: #0d9488; margin-right: 6px;"></i>
               ${isSpecificLevel
-                ? "This programme does not currently offer a Foundation level curriculum. Explore Intermediate or Advanced levels or contact VetNova admissions."
-                : "Detailed Foundation syllabus coming soon. Please contact VetNova for preliminary course outline."}
+        ? "This programme does not currently offer a Foundation level curriculum. Explore Intermediate or Advanced levels or contact VetNova admissions."
+        : "Detailed Foundation syllabus coming soon. Please contact VetNova for preliminary course outline."}
             </div>
           `}
         </div>
@@ -1720,8 +1720,8 @@ function renderThreeStageSyllabusHTML(program, preferredLevel) {
             <div class="curriculum-stage-pending" style="padding: 10px 0; color: #64748b; font-style: italic;">
               <i class="fa-solid fa-circle-info" style="color: #0d9488; margin-right: 6px;"></i>
               ${isSpecificLevel
-                ? "This programme does not currently offer an Intermediate level curriculum. Explore Foundation or Advanced levels or contact VetNova admissions."
-                : "Detailed Intermediate syllabus coming soon. Please contact VetNova for preliminary course outline."}
+        ? "This programme does not currently offer an Intermediate level curriculum. Explore Foundation or Advanced levels or contact VetNova admissions."
+        : "Detailed Intermediate syllabus coming soon. Please contact VetNova for preliminary course outline."}
             </div>
           `}
         </div>
@@ -1748,8 +1748,8 @@ function renderThreeStageSyllabusHTML(program, preferredLevel) {
             <div class="curriculum-stage-pending" style="padding: 10px 0; color: #64748b; font-style: italic;">
               <i class="fa-solid fa-circle-info" style="color: #0d9488; margin-right: 6px;"></i>
               ${isSpecificLevel
-                ? "This programme does not currently offer an Advanced level curriculum. Explore Foundation or Intermediate levels or contact VetNova admissions."
-                : "Detailed Advanced syllabus coming soon. Please contact VetNova for preliminary course outline."}
+        ? "This programme does not currently offer an Advanced level curriculum. Explore Foundation or Intermediate levels or contact VetNova admissions."
+        : "Detailed Advanced syllabus coming soon. Please contact VetNova for preliminary course outline."}
             </div>
           `}
         </div>
@@ -1769,12 +1769,12 @@ async function syncProgramsWithApi() {
       const rawPrograms = await getPrograms({ status: "Published" });
       const livePrograms = Array.isArray(rawPrograms)
         ? rawPrograms.filter(p => {
-            if (typeof window.isVetNovaDummyProgram === "function" && window.isVetNovaDummyProgram(p)) return false;
-            if (p.isDemo || p.isDummy || !p.title || !p.slug) return false;
-            if (/^(test|dummy|mock|sample|placeholder)\b/i.test(p.title.trim())) return false;
-            if (/^(test|dummy|mock|sample|placeholder)([-_]|$)/i.test(p.slug.trim())) return false;
-            return true;
-          })
+          if (typeof window.isVetNovaDummyProgram === "function" && window.isVetNovaDummyProgram(p)) return false;
+          if (p.isDemo || p.isDummy || !p.title || !p.slug) return false;
+          if (/^(test|dummy|mock|sample|placeholder)\b/i.test(p.title.trim())) return false;
+          if (/^(test|dummy|mock|sample|placeholder)([-_]|$)/i.test(p.slug.trim())) return false;
+          return true;
+        })
         : [];
       if (livePrograms.length > 0) {
         window.VETNOVA_LIVE_PROGRAMS = livePrograms;

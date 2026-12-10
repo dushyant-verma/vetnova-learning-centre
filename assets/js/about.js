@@ -365,9 +365,9 @@ window.loadedAdvisorMap = window.loadedAdvisorMap || {
       'As Director of Scientific Affairs (Waltham) at Mars Petcare, Umesh pioneered the Mars Continuing Veterinary Professional Development (MCVPD) programme, the first structured continuing education initiative of its kind in the region. The programme contributed significantly to veterinary education by providing small animal practitioners with expert-led lectures, hands-on wet laboratories, and practical clinical workshops.',
       'Umesh currently practices as a Small Animal Consultant in Bangalore, India, managing referral cases with special interests in Internal Medicine, Clinical Nutrition, and Dermatology.',
       'A passionate educator and scientific communicator, Umesh has delivered more than 1,250 invited lectures at national and international conferences, continuing education programmes, and specialist meetings. His ability to translate scientific evidence into practical clinical applications has made him a sought-after speaker in India, across Asia, and internationally.',
-      'He serves as President of the NVF Foundation, which organizes Vetopia, one of India’s leading veterinary educational conferences. He has played an important role in developing educational initiatives for veterinarians and pet owners across the region and continues to advise veterinary start-ups and multinational pet companies in the areas of clinical education, professional training, and wet-lab learning.',
+      'He serves as President of the NVF Foundation, which organizes Vetopia, one of India’s leading veterinary educational conferences. He has played an important role in developing educational initiatives for veterinarians and Pet Parents across the region and continues to advise veterinary start-ups and multinational pet companies in the areas of clinical education, professional training, and wet-lab learning.',
       'Umesh has received numerous awards recognizing his contributions to veterinary medicine and education, including the Outstanding Veterinarian Award from the Veterinary Council of India (Government of India), Innovation Award, Best Teacher Award, Guru Ratna Award, Dermatology Teaching Award from the Indian Association of Veterinary Dermatology (IAVD), and Fellowship of the Animal Nutrition Association.',
-      'An advocate of evidence-based medicine, he has authored hundreds of scientific articles, clinical reviews, educational manuals, and research publications for veterinarians and pet owners. He is also an active contributor to print, electronic, and digital media, promoting scientific advances and awareness in companion animal health.',
+      'An advocate of evidence-based medicine, he has authored hundreds of scientific articles, clinical reviews, educational manuals, and research publications for veterinarians and Pet Parents. He is also an active contributor to print, electronic, and digital media, promoting scientific advances and awareness in companion animal health.',
       'Dr. Umesh is an active member of several national and international professional organizations and represents India at international veterinary conferences and professional associations, particularly in the field of veterinary dermatology.'
     ],
     qualifications: [
@@ -458,7 +458,7 @@ async function initAboutPageData() {
     loadFacultySection(),
     loadAdvisoryBoardSection()
   ]);
-  
+
   bindFacultyProfileButtons();
   initFacultyModalEvents();
 }
@@ -537,7 +537,7 @@ function openAdvisorProfileModal(advisorId) {
 
   if (imgEl) {
     imgEl.src = member.image || 'assets/images/about/about-advisor-01.webp';
-    imgEl.onerror = function() { this.onerror = null; this.src = 'assets/images/about/about-advisor-01.webp'; };
+    imgEl.onerror = function () { this.onerror = null; this.src = 'assets/images/about/about-advisor-01.webp'; };
     imgEl.alt = member.name || 'Advisory Board Member';
   }
 
@@ -575,8 +575,8 @@ function openAdvisorProfileModal(advisorId) {
 
   // Construct modal body
   if (bodyEl) {
-    const fullBioParagraphs = Array.isArray(member.fullBio) 
-      ? member.fullBio 
+    const fullBioParagraphs = Array.isArray(member.fullBio)
+      ? member.fullBio
       : (member.fullBio ? [member.fullBio] : [member.bio || '']);
 
     const achievements = Array.isArray(member.achievements) ? member.achievements : [];
@@ -765,7 +765,7 @@ async function loadFacultySection() {
     const spec = escapeHtml(member.department || member.specialization || member.designation || 'Veterinary Specialist');
     const exp = escapeHtml(member.experience || '10+ Yrs Exp');
     const photo = member.image || 'assets/images/about/about-faculty-01.webp';
-    
+
     const tags = (member.department || member.specialization || 'Clinical Care')
       .split(/[,&]/)
       .map(t => t.trim())

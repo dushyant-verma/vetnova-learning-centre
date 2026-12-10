@@ -117,7 +117,7 @@ function initLearningJourney() {
     'pet-care': {
       badge: 'PET OWNER & RESCUER PATHWAY',
       title: 'Pet Care Emergency Response Progression',
-      desc: 'Hands-on emergency response workshop covering canine choking relief, wound bandaging, heatstroke triage, poisoning management, and basic CPR for pet owners.',
+      desc: 'Hands-on emergency response workshop covering canine choking relief, wound bandaging, heatstroke triage, poisoning management, and basic CPR for Pet Parents.',
       image: 'assets/images/counselling-academic-guidance.webp',
       duration: '1 Week',
       hours: '15+ Hours',
@@ -624,7 +624,7 @@ function initPopularCourses() {
       hero: {
         title: 'Pet Parents Emergency First Aid',
         badge: 'PET FIRST AID',
-        desc: 'Hands-on emergency response workshop covering canine choking relief, wound bandaging, heatstroke triage, and basic CPR for pet owners.',
+        desc: 'Hands-on emergency response workshop covering canine choking relief, wound bandaging, heatstroke triage, and basic CPR for Pet Parents.',
         image: 'assets/images/counselling-academic-guidance.webp',
         faculty: 'Dr. Vikram Malhotra',
         hours: '15+ Hours',
