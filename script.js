@@ -2843,11 +2843,11 @@ function getProgramImage(program) {
 window.getProgramImage = getProgramImage;
 
 window.VETNOVA_PROGRAMS_DATA = [
-  // ==================== GENUINE CLINICAL PROGRAMS (DEMOS PURGED) ====================
+  // ==================== GENUINE CLINICAL PROGRAMS ====================
   {
-    id: "real-skill-up",
-    title: "Veterinary Skill-Up Program",
-    slug: "veterinary-skill-up",
+    id: "real-general-medicine",
+    title: "General Medicine",
+    slug: "general-medicine",
     grade: 1,
     gradeCode: "grade-1",
     gradeName: "Basic",
@@ -2855,58 +2855,17 @@ window.VETNOVA_PROGRAMS_DATA = [
     track: "fresh-graduates",
     trackName: "Fresh Graduates & Interns",
     trackLabel: "Fresh Graduates & Interns",
-    description: "Comprehensive 4-week clinical mastery module covering soft tissue surgery, digital radiology, abdominal ultrasound, and emergency triage.",
+    description: "Systematic clinical diagnostic and therapeutic protocols for small animal internal medicine practice, from physical examination through complex multisystem disease management.",
     status: "Admissions Open",
     isDemo: false,
-    url: "veterinary-skill-up.html?grade=grade-1",
+    url: "general-medicine.html?level=foundation",
     deliveryMode: "offline",
-    price: "₹38,000 + GST",
-    duration: "4 Weeks (120+ Hrs)",
-    image: "assets/images/programs/program-skill-up.webp"
-  },
-  {
-    id: "real-first-aid",
-    title: "Pet Emergency First Aid Workshop",
-    slug: "emergency-medicine",
-    grade: 1,
-    gradeCode: "grade-1",
-    gradeName: "Basic",
-    gradeLabel: "Grade 1 — Basic",
-    track: "emergency-care",
-    trackName: "Emergency & Critical Care",
-    trackLabel: "Emergency & Critical Care",
-    description: "Designed for pet parents, rescuers, and clinic staff to stabilize pets during life-threatening choking, bleeding, or heat stroke emergencies.",
-    status: "Admissions Open",
-    isDemo: false,
-    url: "emergency-medicine.html?grade=grade-1",
-    deliveryMode: "workshop",
-    price: "₹3,500 + GST",
-    duration: "1 Day Workshop",
-    image: "assets/images/programs/program-first-aid.webp"
-  },
-  {
-    id: "real-vet-nurse",
-    title: "Vet Nurse Foundation Certificate",
-    slug: "vet-nurse-programme",
-    grade: 1,
-    gradeCode: "grade-1",
-    gradeName: "Basic",
-    gradeLabel: "Grade 1 — Basic",
-    track: "vet-nurse",
-    trackName: "Vet Nurse & Paravet Staff",
-    trackLabel: "Vet Nurse & Paravet Staff",
-    description: "Foundational practical training for clinic assistants and paravet staff covering animal restraint and sterile OR scrub prep.",
-    status: "Admissions Open",
-    isDemo: false,
-    url: "vet-nurse-programme.html?grade=grade-1",
-    deliveryMode: "offline",
-    price: "₹9,500 + GST",
-    duration: "2 Weeks",
-    image: "assets/images/programs/program-nurse.webp"
+    duration: "3 Days",
+    image: "assets/images/programs/program-general-medicine.webp"
   },
   {
     id: "real-soft-tissue-surgery",
-    title: "Soft Tissue Surgery Track",
+    title: "Soft Tissue Surgery",
     slug: "soft-tissue-surgery",
     grade: 2,
     gradeCode: "grade-2",
@@ -2915,19 +2874,18 @@ window.VETNOVA_PROGRAMS_DATA = [
     track: "practicing-vets",
     trackName: "Practicing Veterinarians",
     trackLabel: "Practicing Veterinarians",
-    description: "Intensive hands-on procedural workshop covering sterile OR setup, tissue handling, suture patterns, spay/neuter, and cystotomy.",
+    description: "Comprehensive practical surgical training from surgical asepsis and basic wound closure to life-saving abdominal, reconstructive, and emergency thoracic procedures.",
     status: "Admissions Open",
     isDemo: false,
-    url: "soft-tissue-surgery.html?grade=grade-2",
+    url: "soft-tissue-surgery.html?level=intermediate",
     deliveryMode: "offline",
-    price: "₹18,500 + GST",
-    duration: "1 Week",
+    duration: "3 Days",
     image: "assets/images/programs/program-surgery.webp"
   },
   {
     id: "real-radiology-ultrasound",
-    title: "Radiology & Ultrasound Masterclass",
-    slug: "radiology-ultrasound",
+    title: "Diagnostic Imaging",
+    slug: "diagnostic-imaging",
     grade: 2,
     gradeCode: "grade-2",
     gradeName: "Intermediate",
@@ -2935,19 +2893,18 @@ window.VETNOVA_PROGRAMS_DATA = [
     track: "diagnostic-specialization",
     trackName: "Diagnostic Specialization",
     trackLabel: "Diagnostic Specialization",
-    description: "Systematic abdominal & thoracic radiograph interpretation alongside hands-on abdominal ultrasound probe handling and FAST scanning.",
+    description: "Digital radiography positioning and interpretation, abdominal ultrasound scanning protocols, echocardiography basics, and introductory CT/MRI concepts.",
     status: "Admissions Open",
     isDemo: false,
-    url: "radiology-ultrasound.html?grade=grade-2",
+    url: "diagnostic-imaging.html?level=intermediate",
     deliveryMode: "offline",
-    price: "₹16,000 + GST",
-    duration: "1 Week",
+    duration: "3 Days",
     image: "assets/images/programs/program-radiology.webp"
   },
   {
     id: "real-emergency-medicine",
-    title: "Pet Emergency & Critical Care",
-    slug: "emergency-medicine",
+    title: "Emergency and Critical Care",
+    slug: "emergency-and-critical-care",
     grade: 3,
     gradeCode: "grade-3",
     gradeName: "Competitive",
@@ -2955,7 +2912,7 @@ window.VETNOVA_PROGRAMS_DATA = [
     track: "emergency-care",
     trackName: "Emergency & Critical Care",
     trackLabel: "Emergency & Critical Care",
-    description: "Handling shock, toxic ingestion, cardiac arrest, fluid resuscitation, and multiparameter vitals monitoring.",
+    description: "Intensive training in triage algorithms, shock resuscitation, trauma stabilization, ventilator management, and high-stakes emergency clinical decision-making.",
     status: "Admissions Open",
     isDemo: false,
     url: "emergency-medicine.html?grade=grade-3",
@@ -2997,8 +2954,7 @@ const KNOWN_STATIC_PROGRAMS = new Set([
   'veterinary-neurology',
   'veterinary-nutrition',
   'veterinary-ophthalmology',
-  'veterinary-physiotherapy-and-rehabilitation',
-  'veterinary-skill-up'
+  'veterinary-physiotherapy-and-rehabilitation'
 ]);
 
 function resolveProgramUrl(p) {
@@ -4196,27 +4152,27 @@ function initSingleFocusJourney() {
         '1-on-1 Senior Veterinary Specialist Mentorship',
         'Verified Clinical Certification & Placement Support'
       ],
-      buttonText: 'Explore Flagship Program',
-      buttonLink: 'veterinary-skill-up.html',
+      buttonText: 'Explore General Medicine',
+      buttonLink: 'general-medicine.html',
       progressLabel: 'Foundation'
     },
     {
-      title: 'Radiology & Ultrasound',
+      title: 'Diagnostic Imaging',
       subtitle: 'Practical Diagnostics',
       image: 'assets/images/learning-paths/radiology-ultrasound.webp',
-      alt: 'Radiology & Ultrasound Diagnostic Training',
-      badge: 'DIAGNOSTIC IMAGING',
+      alt: 'Diagnostic Imaging Training',
+      badge: 'DIAGNOSTICS & IMAGING',
       duration: '<i class="fa-regular fa-clock"></i> 3 Days · 8 Hours / Day',
       difficulty: 'Diagnostics',
-      description: 'Hands-on digital X-ray positioning, FAST abdominal ultrasonography, diagnostic image interpretation, and real clinical case reviews.',
+      description: 'Digital radiography positioning and interpretation, abdominal ultrasound scanning protocols, echocardiography basics, and introductory CT/MRI concepts.',
       highlights: [
         'FAST Abdominal & Thoracic Ultrasound Protocol',
         'Digital Radiography Positioning & Artifact Recognition',
         'Real Patient Case Imaging Analysis',
-        'Radiological Reporting Certification'
+        'Diagnostic Imaging Certification'
       ],
-      buttonText: 'Explore Radiology Track',
-      buttonLink: 'radiology-ultrasound.html',
+      buttonText: 'Explore Diagnostic Imaging',
+      buttonLink: 'diagnostic-imaging.html',
       progressLabel: 'Diagnostics'
     },
     {
@@ -4227,54 +4183,54 @@ function initSingleFocusJourney() {
       badge: 'SURGICAL SPECIALIZATION',
       duration: '<i class="fa-regular fa-clock"></i> 3 Days · 8 Hours / Day',
       difficulty: 'Advanced',
-      description: 'Master operating room protocols, aseptic technique, spay/neuter procedures, tissue handling, and tension-free wound closure techniques.',
+      description: 'Comprehensive practical surgical training from surgical asepsis and basic wound closure to life-saving abdominal, reconstructive, and emergency thoracic procedures.',
       highlights: [
         'Aseptic OR Protocols & Instrument Handling',
         'Elective & Emergency Soft Tissue Procedures',
         'Suture Patterns & Knot Tying Mastery',
         'Post-Operative Analgesia & Care'
       ],
-      buttonText: 'Explore Surgery Track',
+      buttonText: 'Explore Soft Tissue Surgery',
       buttonLink: 'soft-tissue-surgery.html',
       progressLabel: 'Surgery'
     },
     {
-      title: 'Emergency Medicine',
-      subtitle: 'Emergency Medicine',
+      title: 'Emergency and Critical Care',
+      subtitle: 'Emergency & Critical Care',
       image: 'assets/images/learning-paths/emergency-medicine.webp',
-      alt: 'Emergency Medicine ICU Training',
+      alt: 'Emergency and Critical Care Training',
       badge: 'CRITICAL CARE',
       duration: '<i class="fa-regular fa-clock"></i> 3 Days · 8 Hours / Day',
       difficulty: 'Advanced',
-      description: 'Rapid triage protocols, CPR interventions, IV fluid resuscitation, shock management, and intensive inpatient ICU monitoring.',
+      description: 'Intensive training in triage algorithms, shock resuscitation, trauma stabilization, ventilator management, and high-stakes emergency clinical decision-making.',
       highlights: [
         'RECOVER CPR & Emergency Triage Algorithms',
         'Vascular Access & Fluid Therapy Calculations',
         'Point-of-Care Blood Gas & Lactate Triage',
         'Critical Care Patient Monitoring'
       ],
-      buttonText: 'Explore Emergency Track',
-      buttonLink: 'emergency-medicine.html',
+      buttonText: 'Explore Emergency & Critical Care',
+      buttonLink: 'emergency-and-critical-care.html',
       progressLabel: 'Critical Care'
     },
     {
-      title: 'Vet Nurse Programme',
-      subtitle: 'Professional Certification',
-      image: 'assets/images/learning-paths/vet-nurse.webp',
-      alt: 'Vet Nurse Certification Track',
-      badge: 'PARAVET CERTIFICATION',
+      title: 'Orthopaedics',
+      subtitle: 'Orthopaedic Surgery',
+      image: 'assets/images/programs/program-orthopaedics.webp',
+      alt: 'Orthopaedics Training',
+      badge: 'SURGERY',
       duration: '<i class="fa-regular fa-clock"></i> 3 Days · 8 Hours / Day',
-      difficulty: 'Certification',
-      description: 'Practical clinical nursing, inpatient care, anesthesia monitoring, catheter placement, and diagnostic laboratory sampling.',
+      difficulty: 'Intermediate',
+      description: 'Hands-on orthopaedic surgery curriculum covering fracture mechanics, splinting, internal/external fixation, joint stabilization, and corrective osteotomies.',
       highlights: [
-        'IV Catheterization & Inpatient Triage',
-        'Surgical Assistant & Sterilization Mastery',
-        'Anesthesia Vital Sign Monitoring',
-        'Certified Vet Nurse Credential'
+        'Fracture Mechanics & Splinting',
+        'Internal & External Fixation Techniques',
+        'Joint Stabilization Procedures',
+        'Post-Op Radiograph Evaluation'
       ],
-      buttonText: 'Explore Nurse Track',
-      buttonLink: 'vet-nurse-programme.html',
-      progressLabel: 'Certification'
+      buttonText: 'Explore Orthopaedics',
+      buttonLink: 'orthopaedics.html',
+      progressLabel: 'Orthopaedics'
     },
     {
       title: 'Pet First Aid',
@@ -5142,42 +5098,41 @@ function initProgramsMegaMenu() {
       title: 'Programmes for fresh vets',
       subtitle: 'Every programme, at Foundation level',
       programs: [
-        { name: 'Skill-up programme', url: 'veterinary-skill-up.html', featured: true },
-        { name: 'Soft tissue surgery', url: 'soft-tissue-surgery.html' },
-        { name: 'Orthopaedics', url: 'orthopaedics.html' },
-        { name: 'Ultrasound, X-ray', url: 'radiology-ultrasound.html' },
-        { name: 'Emergency care', url: 'emergency-medicine.html' },
-        { name: 'General medicine', url: 'general-medicine.html' },
-        { name: 'Cardiology, ECG', url: 'veterinary-cardiology.html' },
-        { name: 'Dermatology', url: 'veterinary-dermatology.html' }
+        { name: 'General Medicine', url: 'general-medicine.html?level=foundation', featured: true },
+        { name: 'Soft Tissue Surgery', url: 'soft-tissue-surgery.html?level=foundation' },
+        { name: 'Orthopaedics', url: 'orthopaedics.html?level=foundation' },
+        { name: 'Diagnostic Imaging', url: 'diagnostic-imaging.html?level=foundation' },
+        { name: 'Emergency and Critical Care', url: 'emergency-and-critical-care.html?level=foundation' },
+        { name: 'Veterinary Cardiology', url: 'veterinary-cardiology.html?level=foundation' },
+        { name: 'Veterinary Dermatology', url: 'veterinary-dermatology.html?level=foundation' }
       ]
     },
     'practising-vets': {
       title: 'Programmes for practising vets',
       subtitle: 'Every programme, at Intermediate level',
       programs: [
-        { name: 'Soft tissue surgery', url: 'soft-tissue-surgery.html', featured: true },
-        { name: 'Orthopaedics', url: 'orthopaedics.html' },
-        { name: 'Ultrasound, X-ray', url: 'radiology-ultrasound.html' },
-        { name: 'Emergency care', url: 'emergency-medicine.html' },
-        { name: 'General medicine', url: 'general-medicine.html' },
-        { name: 'Cardiology, ECG', url: 'veterinary-cardiology.html' },
-        { name: 'Dermatology', url: 'veterinary-dermatology.html' },
-        { name: 'Dentistry & oral surgery', url: 'veterinary-dentistry.html' }
+        { name: 'Soft Tissue Surgery', url: 'soft-tissue-surgery.html?level=intermediate', featured: true },
+        { name: 'Orthopaedics', url: 'orthopaedics.html?level=intermediate' },
+        { name: 'Diagnostic Imaging', url: 'diagnostic-imaging.html?level=intermediate' },
+        { name: 'Emergency and Critical Care', url: 'emergency-and-critical-care.html?level=intermediate' },
+        { name: 'General Medicine', url: 'general-medicine.html?level=intermediate' },
+        { name: 'Veterinary Cardiology', url: 'veterinary-cardiology.html?level=intermediate' },
+        { name: 'Veterinary Dermatology', url: 'veterinary-dermatology.html?level=intermediate' },
+        { name: 'Veterinary Dentistry', url: 'veterinary-dentistry.html?level=intermediate' }
       ]
     },
     'specialists': {
       title: 'Programmes for specialists',
       subtitle: 'Every programme, at Advanced level',
       programs: [
-        { name: 'Advanced orthopaedics', url: 'orthopaedics.html', featured: true },
-        { name: 'Advanced soft tissue surgery', url: 'soft-tissue-surgery.html' },
-        { name: 'Ultrasound, Doppler & CT', url: 'diagnostic-imaging.html' },
-        { name: 'Emergency ICU & critical care', url: 'emergency-medicine.html' },
-        { name: 'Neurology & spine', url: 'veterinary-neurology.html' },
-        { name: 'Cardiology & echocardiography', url: 'veterinary-cardiology.html' },
-        { name: 'Oncology & surgical biopsy', url: 'oncology.html' },
-        { name: 'Ophthalmology & microsurgery', url: 'veterinary-ophthalmology.html' }
+        { name: 'Orthopaedics', url: 'orthopaedics.html?level=advanced', featured: true },
+        { name: 'Soft Tissue Surgery', url: 'soft-tissue-surgery.html?level=advanced' },
+        { name: 'Diagnostic Imaging', url: 'diagnostic-imaging.html?level=advanced' },
+        { name: 'Emergency and Critical Care', url: 'emergency-and-critical-care.html?level=advanced' },
+        { name: 'Veterinary Neurology', url: 'veterinary-neurology.html?level=advanced' },
+        { name: 'Veterinary Cardiology', url: 'veterinary-cardiology.html?level=advanced' },
+        { name: 'Oncology', url: 'oncology.html?level=advanced' },
+        { name: 'Veterinary Ophthalmology', url: 'veterinary-ophthalmology.html?level=advanced' }
       ]
     },
     'pet-owners': {

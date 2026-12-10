@@ -11,35 +11,35 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const PROGRAM_DETAILS_MAP = {
-  'veterinary-skill-up': {
-    title: 'Veterinary Skill-Up Program',
-    meta: '6-Month Comprehensive Track',
-    url: 'veterinary-skill-up.html',
-    icon: 'fa-graduation-cap'
+  'general-medicine': {
+    title: 'General Medicine',
+    meta: '3 Days • 8 Hours / Day',
+    url: 'general-medicine.html',
+    icon: 'fa-stethoscope'
   },
-  'emergency-medicine': {
-    title: 'Emergency & Critical Care',
-    meta: '1-Week Practical Masterclass',
-    url: 'emergency-medicine.html',
+  'emergency-and-critical-care': {
+    title: 'Emergency and Critical Care',
+    meta: '3 Days • 8 Hours / Day',
+    url: 'emergency-and-critical-care.html',
     icon: 'fa-truck-medical'
   },
-  'radiology-ultrasound': {
-    title: 'Radiology & Ultrasound',
-    meta: '4-Day Hands-on Workshop',
-    url: 'radiology-ultrasound.html',
+  'diagnostic-imaging': {
+    title: 'Diagnostic Imaging',
+    meta: '3 Days • 8 Hours / Day',
+    url: 'diagnostic-imaging.html',
     icon: 'fa-wave-square'
   },
   'soft-tissue-surgery': {
-    title: 'Soft Tissue Surgery Track',
-    meta: '1-Week Practical Masterclass',
+    title: 'Soft Tissue Surgery',
+    meta: '3 Days • 8 Hours / Day',
     url: 'soft-tissue-surgery.html',
     icon: 'fa-scalpel'
   },
-  'vet-nurse-programme': {
-    title: 'Vet Nurse Certification',
-    meta: 'Foundation Nursing Track',
-    url: 'vet-nurse-programme.html',
-    icon: 'fa-user-nurse'
+  'orthopaedics': {
+    title: 'Orthopaedics',
+    meta: '3 Days • 8 Hours / Day',
+    url: 'orthopaedics.html',
+    icon: 'fa-bone'
   }
 };
 
@@ -346,14 +346,13 @@ function renderRelatedPrograms(blog) {
   if (assignedSlugs.length === 0) {
     const catStr = (blog.category || (Array.isArray(blog.categories) ? blog.categories[0] : '') || '').toLowerCase();
     if (catStr.includes('surgery')) assignedSlugs = ['soft-tissue-surgery'];
-    else if (catStr.includes('radiology') || catStr.includes('imaging')) assignedSlugs = ['radiology-ultrasound'];
-    else if (catStr.includes('emergency')) assignedSlugs = ['emergency-medicine'];
-    else if (catStr.includes('nurse')) assignedSlugs = ['vet-nurse-programme'];
-    else assignedSlugs = ['veterinary-skill-up'];
+    else if (catStr.includes('radiology') || catStr.includes('imaging')) assignedSlugs = ['diagnostic-imaging'];
+    else if (catStr.includes('emergency')) assignedSlugs = ['emergency-and-critical-care'];
+    else assignedSlugs = ['general-medicine'];
   }
 
   const cardsHtml = assignedSlugs.map((slug) => {
-    const p = PROGRAM_DETAILS_MAP[slug] || PROGRAM_DETAILS_MAP['veterinary-skill-up'];
+    const p = PROGRAM_DETAILS_MAP[slug] || PROGRAM_DETAILS_MAP['general-medicine'];
     return `
       <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px border-dashed #e2e8f0;">
         <div style="width: 40px; height: 40px; border-radius: 8px; background-color: var(--mint); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;">

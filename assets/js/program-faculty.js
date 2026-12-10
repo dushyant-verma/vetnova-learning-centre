@@ -27,7 +27,7 @@ async function initProgramFaculty() {
   let programSlug = urlParams.get('slug') || rawFile.replace('.html', '');
 
   if (programSlug === 'index' || programSlug === 'programs' || programSlug === 'programs-single') {
-    programSlug = 'veterinary-skill-up';
+    programSlug = 'general-medicine';
   }
 
   // Fetch published faculty from API

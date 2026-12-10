@@ -6,7 +6,11 @@
     { "source": "/for/pet-owners/", "destination": "/for/pet-parents", "permanent": true },
     { "source": "/for/for-pet-owners.html", "destination": "/for/pet-parents", "permanent": true },
     { "source": "/for-pet-owners", "destination": "/for/pet-parents", "permanent": true },
-    { "source": "/for-pet-owners/", "destination": "/for/pet-parents", "permanent": true }
+    { "source": "/for-pet-owners/", "destination": "/for/pet-parents", "permanent": true },
+    { "source": "/veterinary-skill-up", "destination": "/programs", "permanent": true },
+    { "source": "/veterinary-skill-up.html", "destination": "/programs", "permanent": true },
+    { "source": "/vet-nurse-programme", "destination": "/programs", "permanent": true },
+    { "source": "/vet-nurse-programme.html", "destination": "/programs", "permanent": true }
   ],
   "rewrites": [
     { "source": "/for/fresh-vets", "destination": "/for-fresh-vets.html" },
