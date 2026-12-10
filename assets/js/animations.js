@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VetNova – Scroll-Reveal, Hero Stat Count-Up & Dynamic Entrance Controller
+   VetNova – Website-Wide Scroll-Reveal, Stat Count-Up, Marquee & Dynamic Controller
    Pure vanilla JS; non-destructive, once-only IntersectionObserver, CLS-safe.
    ========================================================================== */
 (function () {
@@ -63,8 +63,8 @@
         });
       },
       {
-        threshold: 0.1,
-        rootMargin: '0px 0px -36px 0px'
+        threshold: 0.08,
+        rootMargin: '0px 0px -32px 0px'
       }
     );
 
@@ -73,6 +73,7 @@
 
   function registerTarget(el, type, delayMs) {
     if (!el || el.dataset.vnBound === '1') return;
+    // Skip elements explicitly hidden (e.g. display:none cards waiting for filter)
     el.dataset.vnBound = '1';
     el.setAttribute('data-vn-reveal', type || 'fade-up');
     if (typeof delayMs === 'number' && delayMs > 0) {
@@ -84,9 +85,8 @@
       return;
     }
 
-    // Immediate check if already inside initial viewport to avoid waiting unnecessarily
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+    if (rect.height > 0 && rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
       requestAnimationFrame(() => revealElement(el));
       return;
     }
@@ -96,60 +96,104 @@
   }
 
   function staggerList(nodes, type, stepMs, maxDelayMs) {
-    const step = stepMs || (window.innerWidth <= 768 ? 75 : 90);
-    const cap = maxDelayMs || 450;
+    const step = stepMs || (window.innerWidth <= 768 ? 70 : 85);
+    const cap = maxDelayMs || 420;
     nodes.forEach((node, idx) => {
       registerTarget(node, type, Math.min(idx * step, cap));
     });
   }
 
-  function tagHomepageSections() {
-    // 1. Section headings & eyebrow labels (excluding hero, which has load animation)
+  function tagSectionsAndElements() {
+    // 1. Section headings, eyebrows & lead descriptions across all pages
     document
       .querySelectorAll(
         '.section-head .eyebrow, .section-head h2, .section-head p, ' +
         '.popular-course-header-copy .popular-course-eyebrow, .popular-course-header-copy .popular-course-title, .popular-course-header-copy .popular-course-desc, ' +
-        '.faq-left-col .eyebrow, .faq-left-col h2, .faq-left-col .faq-description'
+        '.faq-left-col .eyebrow, .faq-left-col h2, .faq-left-col .faq-description, ' +
+        '.single-section-head .eyebrow, .single-section-head h2, .single-section-head p'
       )
       .forEach((el, idx) => {
-        // Group stagger slightly within each section-head by child order
         const parent = el.parentElement;
         const pos = parent ? Array.from(parent.children).indexOf(el) : idx;
-        registerTarget(el, 'fade-up', Math.min(Math.max(pos, 0) * 70, 210));
+        registerTarget(el, 'fade-up', Math.min(Math.max(pos, 0) * 65, 195));
       });
 
-    // 2. USP strip cards below hero
-    staggerList(document.querySelectorAll('.usp-stats-container .usp-stat-item'), 'fade-up', 85);
+    // 2. Two-column & split layouts (gentle left/right reveal on desktop, fade-up on mobile)
+    document.querySelectorAll('.two-column-layout').forEach((layout) => {
+      const children = Array.from(layout.children);
+      if (children[0]) registerTarget(children[0], 'fade-left', 0);
+      if (children[1]) registerTarget(children[1], 'fade-right', 90);
+    });
 
-    // 3. Pathway cards (BVSc, Clinicians, Specialists, Pet First Aid)
-    staggerList(document.querySelectorAll('#who-should-apply .path-card'), 'fade-up', 95);
+    // 3. Summary & USP stat strips
+    staggerList(document.querySelectorAll('.usp-stats-container .usp-stat-item'), 'fade-up', 80);
+    staggerList(document.querySelectorAll('.program-summary-bar .summary-item'), 'fade-up', 75);
 
-    // 4. Why Choose VetNova & Partnership cards (fade-in with subtle scale 0.95 -> 1)
-    staggerList(document.querySelectorAll('#why-choose-vetnova .trust-signal-card'), 'fade-scale', 95);
-    staggerList(document.querySelectorAll('#industry-partners .partner-compact-card'), 'fade-scale', 85);
+    // 4. Pathway, Programme, Course & Blog cards (staggered fade-up)
+    staggerList(document.querySelectorAll('#who-should-apply .path-card'), 'fade-up', 90);
+    staggerList(document.querySelectorAll('#popular-courses .popular-course-card'), 'fade-up', 85, 340);
+    staggerList(document.querySelectorAll('.program-card'), 'fade-up', 85, 360);
+    staggerList(document.querySelectorAll('.blog-card'), 'fade-up', 85, 360);
 
-    // 5. Course / program cards (staggered fade-up 80-100ms delay)
-    staggerList(document.querySelectorAll('#popular-courses .popular-course-card'), 'fade-up', 90, 360);
+    // 5. Why Choose VetNova, Partnerships, Advisory & Feature grids (subtle scale + fade-up)
+    staggerList(document.querySelectorAll('#why-choose-vetnova .trust-signal-card'), 'fade-scale', 90);
+    staggerList(document.querySelectorAll('#industry-partners .partner-compact-card'), 'fade-scale', 80);
+    staggerList(document.querySelectorAll('.partner-benefit-card, .partner-area-card, .partner-model-card, .partner-persona-card, .collaboration-domain-card, .partner-logo-card'), 'fade-scale', 85, 425);
+    staggerList(document.querySelectorAll('.advisor-card, .expert-card'), 'fade-up', 90, 420);
+    staggerList(document.querySelectorAll('.feature-card-item, .approach-card, .mission-vision-card, .core-value-card, .facility-feature-card, .facility-main-card, .facility-side-card, .gallery-item-card, .resource-card, .wi-card, .wi-impact-card, .workshop-highlight-card, .workshop-spotlight-card, .contact-card-item, .single-batch-card, .ba-card, .clarity-item, .level-card, .grade-card, .ps-outcome-item'), 'fade-up', 80, 400);
 
-    // 6. FAQ items & section CTAs
-    staggerList(document.querySelectorAll('#faq .faq-item'), 'fade-up', 70, 350);
+    // 6. Curriculum accordion items, FAQ items, CTA banners & Form cards
+    staggerList(document.querySelectorAll('.curriculum-list .curriculum-item'), 'fade-up', 80, 320);
+    staggerList(document.querySelectorAll('#faq .faq-item, .faq-accordion .faq-item'), 'fade-up', 65, 325);
     document
-      .querySelectorAll('.partner-compact-cta-wrap, #why-choose-vetnova .section-head, .finder-progress')
+      .querySelectorAll('.dark-cta-card, .popular-course-cta-card, .partner-compact-cta-wrap, .finder-progress, .contact-form-card, .persona-inquiry-box, .single-batch-card')
       .forEach((el) => registerTarget(el, 'fade-up', 60));
 
-    // 7. Section images (gentle zoom-in scale 1.08 -> 1, excluding tiny avatars & hero image)
+    // 7. Images inside content/card frames (gentle zoom-in scale 1.07 -> 1)
     document
-      .querySelectorAll('#who-should-apply .path-card .photo img, #popular-courses .popular-course-image')
+      .querySelectorAll(
+        '#who-should-apply .path-card .photo img, ' +
+        '#popular-courses .popular-course-image, ' +
+        '.program-card .program-card-media img, ' +
+        '.blog-card .blog-card-media img, ' +
+        '.advisor-card .advisor-photo img, ' +
+        '.facility-main-card img, .facility-side-card img, ' +
+        '.gallery-item-card img, .two-column-media img, ' +
+        '.wi-card-media img, .ba-card img'
+      )
       .forEach((img) => registerTarget(img, 'img-zoom', 0));
   }
 
   /* ========================================================================
-     Hero Stats Count-Up Animation (3,000+, 150+, 98%, 4.9 / 5)
+     Continuous Horizontal Marquee Initializer (Seamless + Pause on Hover)
      ======================================================================== */
-  function parseHeroStat(rawText) {
+  function initMarquees() {
+    if (prefersReducedMotion) return;
+
+    const wrappers = document.querySelectorAll('.expertise-marquee-wrapper, [data-vn-marquee]');
+    wrappers.forEach((wrapper) => {
+      if (wrapper.dataset.vnMarqueeInit === '1') return;
+      const track = wrapper.querySelector('.expertise-chips-track, .vn-marquee-track');
+      if (!track || track.children.length < 3) return;
+
+      wrapper.dataset.vnMarqueeInit = '1';
+      const originalItems = Array.from(track.children);
+      originalItems.forEach((node) => {
+        const clone = node.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        track.appendChild(clone);
+      });
+      track.classList.add('vn-marquee-track');
+      wrapper.classList.add('vn-marquee-active');
+    });
+  }
+
+  /* ========================================================================
+     Genuine Numerical Stats Count-Up Animation
+     ======================================================================== */
+  function parseStatText(rawText) {
     const text = (rawText || '').trim();
 
-    // Rating pattern: "4.9 / 5"
     const ratingMatch = text.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+)$/);
     if (ratingMatch) {
       return {
@@ -160,7 +204,6 @@
       };
     }
 
-    // Integer with optional comma and suffix: "3,000+", "150+", "98%"
     const numMatch = text.match(/^([\d,]+)(.*)$/);
     if (numMatch) {
       return {
@@ -174,12 +217,12 @@
     return null;
   }
 
-  function animateHeroStatValue(el) {
+  function animateStatValue(el) {
     if (!el || el.dataset.vnCountDone === '1') return;
     el.dataset.vnCountDone = '1';
 
     const originalText = el.textContent.trim();
-    const parsed = parseHeroStat(originalText);
+    const parsed = parseStatText(originalText);
     if (!parsed || isNaN(parsed.target)) return;
 
     if (prefersReducedMotion) {
@@ -187,19 +230,17 @@
       return;
     }
 
-    // Lock minimum width briefly to prevent horizontal layout jitter while digits tick
     const rect = el.getBoundingClientRect();
     if (rect.width > 0) {
       el.style.display = 'inline-block';
       el.style.minWidth = `${Math.ceil(rect.width)}px`;
     }
 
-    const duration = 1300;
+    const duration = 1250;
     const start = performance.now();
 
     function frame(now) {
       const progress = Math.min((now - start) / duration, 1);
-      // easeOutExpo-like curve
       const eased = 1 - Math.pow(1 - progress, 3);
 
       if (parsed.kind === 'decimal') {
@@ -222,32 +263,49 @@
     requestAnimationFrame(frame);
   }
 
-  function initHeroStatCountUp() {
-    const statEls = document.querySelectorAll('.hero-trust-bar .trust-stat strong, .hero-trust-bar .rating-score');
-    if (!statEls.length) return;
+  function initStatCountUps() {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
 
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      return;
+    // 1. Homepage Hero Proof Bar
+    const trustBar = document.querySelector('.hero-trust-bar');
+    if (trustBar) {
+      const statEls = trustBar.querySelectorAll('.trust-stat strong, .rating-score');
+      if (statEls.length) {
+        const heroObs = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                statEls.forEach((el) => animateStatValue(el));
+                obs.disconnect();
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+        heroObs.observe(trustBar);
+      }
     }
 
-    const obs = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            statEls.forEach((el) => animateHeroStatValue(el));
-            observer.disconnect();
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    const trustBar = document.querySelector('.hero-trust-bar');
-    if (trustBar) obs.observe(trustBar);
+    // 2. Any dedicated stat number elements (e.g. .stat-number, .about-stat-num) that are pure numeric values
+    const extraStats = document.querySelectorAll('.stat-number, .about-stat-num, .trust-signal-highlight[data-editable-stat="practical-learning"]');
+    if (extraStats.length) {
+      const statObs = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateStatValue(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      extraStats.forEach((el) => statObs.observe(el));
+    }
   }
 
   /* ========================================================================
-     Dynamic Content Animations (Batches, Popular Courses & Finder Results)
+     Dynamic Content Animations (Batches, Programmes, Finder, Blogs, Faculty)
      ======================================================================== */
   function animateDynamicBatchRows(container) {
     const rows = container.querySelectorAll('tbody tr');
@@ -259,21 +317,24 @@
     });
   }
 
-  function animateDynamicCards(container) {
-    const cards = container.querySelectorAll('.popular-course-card, .finder-match-card, .finder-result-card, .program-card');
+  function animateDynamicContainerCards(container) {
+    const cards = container.querySelectorAll(
+      '.popular-course-card, .finder-match-card, .program-card, .blog-card, .partner-logo-card, .expert-card, .curriculum-item'
+    );
     cards.forEach((card, idx) => {
       if (card.dataset.vnBound === '1') return;
-      registerTarget(card, 'fade-up', Math.min(idx * 85, 340));
-      const img = card.querySelector('.popular-course-image');
-      if (img) registerTarget(img, 'img-zoom', 0);
+      registerTarget(card, 'fade-up', Math.min(idx * 80, 320));
+      const img = card.querySelector('img');
+      if (img && !img.closest('.expert-header')) {
+        registerTarget(img, 'img-zoom', 0);
+      }
     });
   }
 
   function initDynamicObservers() {
     if (prefersReducedMotion || typeof MutationObserver !== 'function') return;
 
-    const batchIds = ['panel-upcoming-batches', 'panel-ongoing-batches'];
-    batchIds.forEach((id) => {
+    ['panel-upcoming-batches', 'panel-ongoing-batches'].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
       animateDynamicBatchRows(el);
@@ -281,35 +342,48 @@
       mo.observe(el, { childList: true, subtree: true });
     });
 
-    const cardContainerSelectors = ['.popular-course-grid', '#finder-matches-grid'];
-    cardContainerSelectors.forEach((sel) => {
+    const cardContainers = [
+      '.popular-course-grid',
+      '#finder-matches-grid',
+      '#programs-dynamic-grid',
+      '#related-programs-grid',
+      '#blog-dynamic-grid',
+      '.blog-cards-grid',
+      '#cms-partner-logos-grid',
+      '#faculty-experts .faculty-cards-grid',
+      '#three-stage-syllabus-container'
+    ];
+
+    cardContainers.forEach((sel) => {
       const el = document.querySelector(sel);
       if (!el) return;
-      animateDynamicCards(el);
-      const mo = new MutationObserver(() => animateDynamicCards(el));
-      mo.observe(el, { childList: true, subtree: false });
+      animateDynamicContainerCards(el);
+      const mo = new MutationObserver(() => animateDynamicContainerCards(el));
+      mo.observe(el, { childList: true, subtree: true });
     });
   }
 
   /* ========================================================================
-     Initialization & Fallback Safety Guarantee
+     Initialization & Visibility Safety Guarantee
      ======================================================================== */
+  function revealVisibleElementsFallback() {
+    document.querySelectorAll('[data-vn-reveal]:not(.vn-revealed)').forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.height > 0 && rect.top < window.innerHeight && rect.bottom > 0) {
+        revealElement(el);
+        if (revealObserver) revealObserver.unobserve(el);
+      }
+    });
+  }
+
   function init() {
-    tagHomepageSections();
-    initHeroStatCountUp();
+    tagSectionsAndElements();
+    initMarquees();
+    initStatCountUps();
     initDynamicObservers();
 
-    // Safety fallback: ensure nothing below or near scroll fails to appear
     if ('IntersectionObserver' in window && !prefersReducedMotion) {
-      window.setTimeout(() => {
-        document.querySelectorAll('[data-vn-reveal]:not(.vn-revealed)').forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight && rect.bottom > 0) {
-            revealElement(el);
-            if (revealObserver) revealObserver.unobserve(el);
-          }
-        });
-      }, 600);
+      window.setTimeout(revealVisibleElementsFallback, 550);
     }
   }
 
