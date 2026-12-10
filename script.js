@@ -1159,7 +1159,7 @@ function initProgramFinder() {
           level: 'Foundation',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Sept 25, 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'soft-tissue-surgery.html'
         },
         {
@@ -1167,7 +1167,7 @@ function initProgramFinder() {
           level: 'Foundation',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'October 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'orthopaedics.html'
         },
         {
@@ -1185,7 +1185,7 @@ function initProgramFinder() {
           level: 'Foundation',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'October 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'orthopaedics.html'
         },
         {
@@ -1211,7 +1211,7 @@ function initProgramFinder() {
           level: 'Foundation',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Nov 12, 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'diagnostic-imaging.html'
         },
         {
@@ -1237,7 +1237,7 @@ function initProgramFinder() {
           level: 'Foundation',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Oct 15, 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'emergency-and-critical-care.html'
         },
         {
@@ -1263,7 +1263,7 @@ function initProgramFinder() {
           level: 'Foundation',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Sept 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'general-medicine.html'
         },
         {
@@ -1292,7 +1292,7 @@ function initProgramFinder() {
           level: 'Intermediate',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Oct 28, 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'soft-tissue-surgery.html'
         },
         {
@@ -1318,7 +1318,7 @@ function initProgramFinder() {
           level: 'Intermediate',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Nov 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'orthopaedics.html'
         },
         {
@@ -1336,7 +1336,7 @@ function initProgramFinder() {
           level: 'Intermediate',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Oct 14, 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'radiology-ultrasound.html'
         },
         {
@@ -1362,7 +1362,7 @@ function initProgramFinder() {
           level: 'Intermediate',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Oct 15, 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'emergency-and-critical-care.html'
         },
         {
@@ -1409,7 +1409,7 @@ function initProgramFinder() {
           level: 'Advanced',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Nov 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'soft-tissue-surgery.html'
         },
         {
@@ -1417,7 +1417,7 @@ function initProgramFinder() {
           level: 'Advanced',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Dec 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'orthopaedics.html'
         }
       ],
@@ -1427,7 +1427,7 @@ function initProgramFinder() {
           level: 'Advanced',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Nov 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'orthopaedics.html'
         },
         {
@@ -1445,7 +1445,7 @@ function initProgramFinder() {
           level: 'Advanced',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Nov 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'diagnostic-imaging.html'
         },
         {
@@ -1463,7 +1463,7 @@ function initProgramFinder() {
           level: 'Advanced',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Oct 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'emergency-and-critical-care.html'
         }
       ],
@@ -1473,7 +1473,7 @@ function initProgramFinder() {
           level: 'Advanced',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Nov 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'veterinary-cardiology.html'
         },
         {
@@ -1481,7 +1481,7 @@ function initProgramFinder() {
           level: 'Advanced',
           duration: '3 Days',
           courseLength: '8 Hours / Day',
-          nextBatch: 'Dec 2026',
+          nextBatch: 'New Batch Dates Coming Soon',
           url: 'veterinary-neurology.html'
         },
         {
@@ -2321,7 +2321,7 @@ function initEnquiryModal() {
     if (path.includes('specialist') || path.includes('experienced-vets') || path.includes('advanced')) {
       return 'Specialists & Experienced Vets';
     }
-    if (path.includes('pet-first-aid') || path.includes('pet-owners') || path.includes('rescuer')) {
+    if (path.includes('pet-first-aid') || path.includes('pet-owners') || path.includes('pet-parents') || path.includes('rescuer')) {
       return 'Pet Owners & Rescuers';
     }
 
@@ -2578,9 +2578,11 @@ function initEnquiryModal() {
         const isApplyNow = candidateBtn.matches('.btn-apply-now, [data-action="apply-now"], .btn-apply') || text === 'apply now' || text.includes('apply now');
 
         // On single program pages: catch .btn-apply-now or links to contact.html?program=
+        // Never intercept plain Contact links in main navigation, mobile drawer, or footer
         const onProgPage = isSingleProgramPage();
+        const isNavContactLink = !!candidateBtn.closest('#global-header .nav, .drawer-menu, footer, .site-footer') && !hasExplicitClass && !hasCounsellingText && !isApplyNow;
         const hasProgramCtaClass = candidateBtn.classList.contains('btn-apply-now');
-        const hasProgramContactLink = href.includes('contact.html') && (href.includes('program=') || onProgPage);
+        const hasProgramContactLink = !isNavContactLink && href.includes('contact.html') && (href.includes('program=') || onProgPage);
 
         if (isPopularCourseEnquire || hasExplicitClass || hasCounsellingText || isFloatingApplyNow || isApplyNow || (onProgPage && (hasProgramCtaClass || hasProgramContactLink))) {
           // If on contact.html itself and clicking an in-page anchor (#contact-form, #enquiry), allow natural in-page scrolling unless in header or floating button
@@ -5618,7 +5620,8 @@ function initProgramsMegaMenu() {
     'fresh-vets': 'for/fresh-vets',
     'practising-vets': 'for/practising-vets',
     'specialists': 'for/specialists',
-    'pet-owners': 'for/pet-owners'
+    'pet-owners': 'for/pet-parents',
+    'pet-parents': 'for/pet-parents'
   };
 
   let activeRoleId = 'fresh-vets';

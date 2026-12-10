@@ -1,0 +1,291 @@
+/* ==========================================================================
+   VetNova – Shared Scroll, Entrance & Micro-Interaction Animations
+   Animation-only layer: preserves existing layout, typography, colors & JS.
+   ========================================================================== */
+
+:root {
+  --vn-anim-duration: 0.65s;
+  --vn-anim-duration-hero: 0.72s;
+  --vn-anim-duration-img: 0.78s;
+  --vn-anim-duration-micro: 0.25s;
+  --vn-anim-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --vn-stagger-step: 90ms;
+  --vn-reveal-distance: 24px;
+  --vn-card-hover-lift: -6px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --vn-anim-duration: 0.52s;
+    --vn-anim-duration-hero: 0.58s;
+    --vn-anim-duration-img: 0.62s;
+    --vn-stagger-step: 75ms;
+    --vn-reveal-distance: 16px;
+  }
+}
+
+/* Smooth anchor scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent accidental horizontal scrollbars during subtle translate/scale reveals */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* ==========================================================================
+   1. Scroll-Reveal Initial & Revealed States (only when .vn-anim-js is present)
+   Content remains 100% visible if JS is disabled or fails to load.
+   ========================================================================== */
+html.vn-anim-js [data-vn-reveal]:not(.vn-revealed):not([data-vn-done="true"]) {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+html.vn-anim-js [data-vn-reveal="fade-up"]:not(.vn-revealed):not([data-vn-done="true"]) {
+  transform: translate3d(0, var(--vn-reveal-distance), 0);
+}
+
+html.vn-anim-js [data-vn-reveal="fade-scale"]:not(.vn-revealed):not([data-vn-done="true"]) {
+  transform: scale(0.95);
+}
+
+html.vn-anim-js [data-vn-reveal="img-zoom"]:not(.vn-revealed):not([data-vn-done="true"]) {
+  transform: scale(1.08);
+}
+
+html.vn-anim-js [data-vn-reveal].vn-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity var(--vn-anim-duration) var(--vn-anim-ease) var(--vn-delay, 0ms),
+    transform var(--vn-anim-duration) var(--vn-anim-ease) var(--vn-delay, 0ms);
+}
+
+html.vn-anim-js [data-vn-reveal="img-zoom"].vn-revealed {
+  transition:
+    opacity var(--vn-anim-duration-img) var(--vn-anim-ease) var(--vn-delay, 0ms),
+    transform var(--vn-anim-duration-img) var(--vn-anim-ease) var(--vn-delay, 0ms);
+}
+
+/* Once transition finishes, data-vn-done="true" yields control back to native :hover rules */
+html.vn-anim-js [data-vn-reveal][data-vn-done="true"] {
+  will-change: auto;
+}
+
+/* Ensure image containers keep zoom inside frame */
+.path-card .photo,
+.popular-course-image-frame,
+.hero-main-frame {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   2. Hero Section Initial Load Entrance
+   ========================================================================== */
+@keyframes vnHeroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vnHeroImgZoomIn {
+  from {
+    opacity: 0.72;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+html.vn-anim-js .hero-editorial-left .hero-title {
+  animation: vnHeroFadeUp var(--vn-anim-duration-hero) var(--vn-anim-ease) 40ms backwards;
+}
+
+html.vn-anim-js .hero-editorial-left .hero-lead {
+  animation: vnHeroFadeUp var(--vn-anim-duration-hero) var(--vn-anim-ease) 150ms backwards;
+}
+
+html.vn-anim-js .hero-editorial-left .hero-cta-group > .btn:nth-child(1) {
+  animation: vnHeroFadeUp var(--vn-anim-duration-hero) var(--vn-anim-ease) 240ms backwards;
+}
+
+html.vn-anim-js .hero-editorial-left .hero-cta-group > .btn:nth-child(2) {
+  animation: vnHeroFadeUp var(--vn-anim-duration-hero) var(--vn-anim-ease) 330ms backwards;
+}
+
+html.vn-anim-js .hero-editorial-left .hero-trust-bar {
+  animation: vnHeroFadeUp var(--vn-anim-duration-hero) var(--vn-anim-ease) 420ms backwards;
+}
+
+html.vn-anim-js .hero-main-frame .hero-main-img {
+  animation: vnHeroImgZoomIn 0.85s var(--vn-anim-ease) 100ms backwards;
+}
+
+/* ==========================================================================
+   3. Sticky Header Shadow & Subtle Shrink Polish
+   ========================================================================== */
+.topbar {
+  transition:
+    background-color 0.3s var(--vn-anim-ease),
+    box-shadow 0.3s var(--vn-anim-ease),
+    border-color 0.3s var(--vn-anim-ease),
+    transform 0.3s var(--vn-anim-ease);
+}
+
+.topbar.scrolled,
+.topbar.header-scrolled,
+#global-header.header-scrolled .topbar {
+  box-shadow: 0 8px 26px rgba(10, 25, 47, 0.08);
+}
+
+.topbar .nav {
+  transition: height 0.28s var(--vn-anim-ease);
+}
+
+.topbar .brand-logo {
+  transition: width 0.28s var(--vn-anim-ease), transform 0.28s var(--vn-anim-ease);
+}
+
+/* ==========================================================================
+   4. Micro-Interactions (Cards, Images, Buttons, FAQ, Program Finder)
+   ========================================================================== */
+
+/* Unified hover lift for interactive cards once reveal completes (or without JS) */
+.path-card[data-vn-done="true"],
+.popular-course-card[data-vn-done="true"],
+.trust-signal-card[data-vn-done="true"],
+.partner-compact-card[data-vn-done="true"] {
+  transition:
+    transform 0.28s var(--vn-anim-ease),
+    box-shadow 0.28s var(--vn-anim-ease),
+    border-color 0.28s var(--vn-anim-ease);
+}
+
+.path-card:hover,
+.popular-course-card:hover,
+.trust-signal-card:hover,
+.partner-compact-card:hover {
+  transform: translate3d(0, var(--vn-card-hover-lift), 0);
+  box-shadow: 0 14px 32px rgba(10, 25, 47, 0.1);
+}
+
+/* Subtle zoom on card images inside overflow-hidden containers */
+.path-card .photo img,
+.popular-course-card .popular-course-image {
+  transition: transform 0.45s var(--vn-anim-ease);
+}
+
+.path-card:hover .photo img,
+.popular-course-card:hover .popular-course-image {
+  transform: scale(1.05);
+}
+
+/* Smooth button hover & press feedback */
+.btn,
+.program-explore-btn,
+.popular-course-btn {
+  transition:
+    transform var(--vn-anim-duration-micro) var(--vn-anim-ease),
+    box-shadow var(--vn-anim-duration-micro) var(--vn-anim-ease),
+    background-color var(--vn-anim-duration-micro) ease,
+    border-color var(--vn-anim-duration-micro) ease,
+    color var(--vn-anim-duration-micro) ease;
+}
+
+.btn:active,
+.program-explore-btn:active,
+.popular-course-btn:active {
+  transform: scale(0.98);
+}
+
+/* FAQ accordion smooth height + opacity expansion */
+#faq .faq-answer {
+  transition:
+    max-height 0.42s var(--vn-anim-ease),
+    opacity 0.34s var(--vn-anim-ease);
+}
+
+#faq .faq-icon {
+  transition:
+    transform 0.32s var(--vn-anim-ease),
+    background-color 0.28s ease,
+    color 0.28s ease;
+}
+
+/* Program Finder smooth step transitions */
+.finder-step-box.active {
+  animation: vnFinderStepIn 0.46s var(--vn-anim-ease) forwards;
+}
+
+@keyframes vnFinderStepIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Subtle row entrance for dynamically loaded batch table rows */
+@keyframes vnBatchRowIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+html.vn-anim-js .vn-dynamic-row-enter {
+  animation: vnBatchRowIn 0.45s var(--vn-anim-ease) var(--vn-delay, 0ms) backwards;
+}
+
+/* ==========================================================================
+   5. Reduced Motion Accessibility Support
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  html.vn-anim-js [data-vn-reveal]:not(.vn-revealed):not([data-vn-done="true"]) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html.vn-anim-js [data-vn-reveal].vn-revealed,
+  .hero-editorial-left .hero-title,
+  .hero-editorial-left .hero-lead,
+  .hero-editorial-left .hero-cta-group > .btn,
+  .hero-editorial-left .hero-trust-bar,
+  .hero-main-frame .hero-main-img,
+  .finder-step-box.active,
+  html.vn-anim-js .vn-dynamic-row-enter {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .path-card:hover,
+  .popular-course-card:hover,
+  .trust-signal-card:hover,
+  .partner-compact-card:hover,
+  .btn:active {
+    transform: none !important;
+  }
+}

@@ -1,6 +1,13 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/for/pet-owners", "destination": "/for/pet-parents", "permanent": true },
+    { "source": "/for/pet-owners/", "destination": "/for/pet-parents", "permanent": true },
+    { "source": "/for/for-pet-owners.html", "destination": "/for/pet-parents", "permanent": true },
+    { "source": "/for-pet-owners", "destination": "/for/pet-parents", "permanent": true },
+    { "source": "/for-pet-owners/", "destination": "/for/pet-parents", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/for/fresh-vets", "destination": "/for-fresh-vets.html" },
     { "source": "/for/fresh-vets/", "destination": "/for-fresh-vets.html" },
@@ -11,11 +18,11 @@
     { "source": "/for/specialists", "destination": "/for-specialists.html" },
     { "source": "/for/specialists/", "destination": "/for-specialists.html" },
     { "source": "/for/for-specialists.html", "destination": "/for-specialists.html" },
-    { "source": "/for/pet-owners", "destination": "/pet-first-aid.html" },
-    { "source": "/for/pet-owners/", "destination": "/pet-first-aid.html" },
-    { "source": "/for/for-pet-owners.html", "destination": "/pet-first-aid.html" },
-    { "source": "/for-pet-owners", "destination": "/pet-first-aid.html" },
-    { "source": "/for-pet-owners/", "destination": "/pet-first-aid.html" },
+    { "source": "/for/pet-parents", "destination": "/pet-first-aid.html" },
+    { "source": "/for/pet-parents/", "destination": "/pet-first-aid.html" },
+    { "source": "/for/for-pet-parents.html", "destination": "/pet-first-aid.html" },
+    { "source": "/for-pet-parents", "destination": "/pet-first-aid.html" },
+    { "source": "/for-pet-parents/", "destination": "/pet-first-aid.html" },
     { "source": "/pet-first-aid", "destination": "/pet-first-aid.html" },
     { "source": "/pet-first-aid/", "destination": "/pet-first-aid.html" },
     { "source": "/programs", "destination": "/programs.html" },

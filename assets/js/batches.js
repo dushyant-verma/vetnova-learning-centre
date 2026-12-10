@@ -221,7 +221,7 @@ function formatBatchDate(dateString) {
  * Format date range (e.g., Nov 23 – Nov 25, 2026)
  */
 function formatBatchDateRange(startDate, endDate) {
-  if (!startDate) return 'Dates Announced Soon';
+  if (!startDate) return 'Schedule to Be Announced';
   const start = new Date(startDate);
   if (isNaN(start.getTime())) return startDate;
 
@@ -269,7 +269,7 @@ function renderUpcomingBatches(batches, container, isDemoFallback = false) {
   const rowsHtml = batches.map((batch, index) => {
     const isOdd = index % 2 === 1;
     const bgStyle = isOdd ? 'background-color: #fafcfd;' : '';
-    const dateRange = formatBatchDateRange(batch.startDate, batch.endDate);
+    const dateRange = 'Schedule to Be Announced';
     const duration = escapeBatchHtml(batch.duration || '3 Days');
     const faculty = escapeBatchHtml(batch.facultyName || 'Senior Faculty Mentor');
     const program = escapeBatchHtml(batch.programName || 'Clinical Program');
@@ -365,7 +365,7 @@ function renderOngoingBatches(batches, container, isDemoFallback = false) {
   const rowsHtml = batches.map((batch, index) => {
     const isOdd = index % 2 === 1;
     const bgStyle = isOdd ? 'background-color: #fafcfd;' : '';
-    const dateRange = formatBatchDateRange(batch.startDate, batch.endDate);
+    const dateRange = 'Batch Currently in Progress';
     const duration = escapeBatchHtml(batch.duration || '3 Days');
     const faculty = escapeBatchHtml(batch.facultyName || 'Senior Faculty Mentor');
     const program = escapeBatchHtml(batch.programName || 'Clinical Program');
