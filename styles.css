@@ -14825,7 +14825,15 @@ a.btn.btn-primary.btn-block.btn-enquire-now {
   }
 
   .advisor-photo {
-    height: auto !important;
+    height: 300px !important;
+  }
+
+  .btn-apply-now {
+    padding: 15px 31px;
+  }
+
+  .about-prose-text {
+    text-align: left !important;
   }
 
   /* hero-flagship spacing & typography */
@@ -17139,8 +17147,16 @@ span.partner-cta-badge i,
 
   #main-content img {
     max-width: 100% !important;
-    height: auto;
+    height: 100% !important;
     object-fit: cover !important;
+  }
+
+  .mission-vision-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .core-values-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
   }
 
   .gallery-item-card img {
@@ -23523,7 +23539,7 @@ section#final-cta-program {
 .vetnova-chatbot-wrap {
   position: fixed;
   right: 24px;
-  bottom: 24px;
+  bottom: 90px;
   z-index: 1000;
   font-family: var(--font-primary);
 }
@@ -23959,9 +23975,17 @@ section#final-cta-program {
 
 /* Mobile Responsive Adjustments */
 @media (max-width: 768px) {
+  .glass-body {
+    align-items: flex-start;
+  }
+
+  .popular-course-btn-sm {
+    font-size: 0.77rem;
+  }
+
   .vetnova-chatbot-wrap {
     right: 16px;
-    bottom: 76px;
+    bottom: 90px;
     /* Sits above mobile sticky action bar */
     z-index: 1000;
   }
@@ -25099,7 +25123,7 @@ body {
   .whatsapp-float-widget,
   .whatsapp {
     display: inline-flex !important;
-    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(90px + env(safe-area-inset-bottom, 0px)) !important;
     left: calc(14px + env(safe-area-inset-left, 0px)) !important;
     right: auto !important;
     padding: 10px 16px 10px 14px !important;
