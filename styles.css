@@ -13740,7 +13740,6 @@ section#faculty-experts,
 }
 
 .popular-course-card-actions .popular-course-btn {
-  flex: 1;
   text-align: center;
   border-radius: 12px;
 }
@@ -14499,6 +14498,10 @@ section#faculty-experts,
   letter-spacing: 0.08em;
   color: var(--teal-dark, #0d9488);
   margin-bottom: 8px;
+}
+
+a.popular-course-btn.popular-course-btn-outline.popular-course-btn-sm {
+  display: none;
 }
 
 .partnership-form-section .section-head h2 {
